@@ -48,7 +48,8 @@ namespace VixForgeEditor.Helpers
             {
                 Material m = materials[i];
                 if (m == null || !m.HasProperty(property) || !m.HasProperty(twin) || ShaderOptimizer.IsMaterialLocked(m)) continue;
-                Vector4 delta = Rate(property, before[i]) - Rate(property, Read(m, property, isVector));
+                Vector4 now = Rate(property, Read(m, property, isVector));
+                Vector4 delta = Rate(property, before[i]) - now;
                 if (delta == Vector4.zero) continue;
                 float t = SharedClockTime(m);
                 if (t < 0f)
@@ -57,9 +58,58 @@ namespace VixForgeEditor.Helpers
                     t = time;
                 }
                 Undo.RecordObject(m, Undo.GetCurrentGroupName());
-                if (isVector) m.SetVector(twin, m.GetVector(twin) + delta * t);
-                else m.SetFloat(twin, m.GetFloat(twin) + delta.x * t);
+                if (isVector) m.SetVector(twin, AtRest(m.GetVector(twin) + delta * t, now));
+                else m.SetFloat(twin, now.x == 0f ? 0f : m.GetFloat(twin) + delta.x * t);
             }
+        }
+
+        public static int ClearStale(System.Collections.Generic.IEnumerable<Material> materials)
+        {
+            if (materials == null || AnimationMode.InAnimationMode()) return 0;
+            int total = 0;
+            foreach (Material m in materials)
+            {
+                if (m == null || m.shader == null || ShaderOptimizer.IsMaterialLocked(m) || !AssetDatabase.IsOpenForEdit(m)) continue;
+                Shader shader = m.shader;
+                int count = shader.GetPropertyCount();
+                int cleared = 0;
+                for (int p = 0; p < count; p++)
+                {
+                    string twin = shader.GetPropertyName(p);
+                    if (!twin.EndsWith(Suffix, System.StringComparison.Ordinal)) continue;
+                    string property = twin.Substring(0, twin.Length - Suffix.Length);
+                    int baseIndex = shader.FindPropertyIndex(property);
+                    if (baseIndex < 0) continue;
+                    bool twinVector = shader.GetPropertyType(p) == UnityEngine.Rendering.ShaderPropertyType.Vector;
+                    bool baseVector = shader.GetPropertyType(baseIndex) == UnityEngine.Rendering.ShaderPropertyType.Vector;
+                    if (twinVector != baseVector) continue;
+                    if (twinVector)
+                    {
+                        Vector4 phase = m.GetVector(twin);
+                        Vector4 rest = AtRest(phase, Rate(property, m.GetVector(property)));
+                        if (rest == phase) continue;
+                        m.SetVector(twin, rest);
+                    }
+                    else
+                    {
+                        if (m.GetFloat(twin) == 0f || m.GetFloat(property) != 0f) continue;
+                        m.SetFloat(twin, 0f);
+                    }
+                    cleared++;
+                }
+                if (cleared == 0) continue;
+                EditorUtility.SetDirty(m);
+                total += cleared;
+                VixForgeLogger.LogDetail($"[Motion] {m.name}: reset {cleared} stuck position{(cleared == 1 ? "" : "s")} left by a speed set back to 0.");
+            }
+            return total;
+        }
+
+        private static Vector4 AtRest(Vector4 phase, Vector4 rate)
+        {
+            for (int c = 0; c < 4; c++)
+                if (rate[c] == 0f) phase[c] = 0f;
+            return phase;
         }
 
         private static float SharedClockTime(Material m)

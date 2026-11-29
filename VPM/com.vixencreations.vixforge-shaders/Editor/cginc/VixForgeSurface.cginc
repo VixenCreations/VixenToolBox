@@ -628,23 +628,99 @@
             #endif
             //endex
 
+            //ifex _UseDetailNormal==0
+            #ifdef VF_DETAILNORMAL
+            #if defined(VF_TEX_DETAILMASK) || defined(VF_DETAIL_N_GM)
+            float vfDetNM = 1.0;
+            #define VF_DETNORM_MASK * vfDetNM
+            #endif
+            #ifdef VF_TEX_DETAILMASK
+            float2 vfDetMask = 1.0;
+            [branch] if (_UseDetailNormal > 0.5)
+            {
+                float2 vfDmUV = ((_DetailMaskUV > 0.5) ? IN.uv2_MainTex : VF_AOUnST(IN.uv_MainTex, _MainTex_ST)) * _DetailMask_ST.xy + _DetailMask_ST.zw;
+                vfDetMask = SAMPLE_MATCAP_TEX(_DetailMask, sampler_linear_repeat, vfDmUV + (_DetailMaskPan.xy * VF_TIME + _DetailMaskPan_Ph.xy) * 0.05).rg;
+                vfDetNM = vfDetMask.y;
+            }
+            #endif
+            #if defined(VF_DETAIL_TEX_GM) || defined(VF_DETAIL_N_GM)
+            float4 vfDetGM = 1.0;
+            #ifdef VF_TEX_GLOBALMASK0
+            [branch] if (_UseDetailNormal > 0.5)
+                vfDetGM = SAMPLE_MATCAP_TEX(_GlobalMaskTexture0, sampler_linear_repeat, ((_GlobalMaskTexture0UV > 0.5) ? IN.uv2_MainTex : VF_AOUnST(IN.uv_MainTex, _MainTex_ST)) * _GlobalMaskTexture0_ST.xy + _GlobalMaskTexture0_ST.zw);
+            #endif
+            #endif
+            #ifdef VF_DETAIL_N_GM
+            [branch] if (_UseDetailNormal > 0.5 && _DetailNormalGlobalMask > 0.5)
+                vfDetNM = VF_AOMaskBlend(vfDetNM, VF_AOMaskPick(vfDetGM, _DetailNormalGlobalMask), _DetailNormalGlobalMaskBlendType);
+            #endif
+            #ifdef VF_TEX_DETAILTEX
+            [branch] if (_UseDetailNormal > 0.5 && _DetailTexIntensity + _AL_DetailTex_Mod > 0.0)
+            {
+                float2 vfDtUV = ((_DetailTexUV > 0.5) ? IN.uv2_MainTex : VF_AOUnST(IN.uv_MainTex, _MainTex_ST)) * _DetailTex_ST.xy + _DetailTex_ST.zw;
+                float3 vfDt = SAMPLE_MATCAP_TEX(_DetailTex, sampler_linear_repeat, vfDtUV + (_DetailTexPan.xy * VF_TIME + _DetailTexPan_Ph.xy) * 0.05).rgb * _DetailTint.rgb;
+                float vfDtM = 1.0;
+                #ifdef VF_TEX_DETAILMASK
+                vfDtM = vfDetMask.x;
+                #endif
+                #ifdef VF_DETAIL_TEX_GM
+                [branch] if (_DetailTexGlobalMask > 0.5)
+                    vfDtM = VF_AOMaskBlend(vfDtM, VF_AOMaskPick(vfDetGM, _DetailTexGlobalMask), _DetailTexGlobalMaskBlendType);
+                #endif
+                float vfDtI = _DetailTexIntensity + amp_det * _AL_DetailTex_Mod * thumpMask;
+                c.rgb *= lerp(1.0, vfDt * _DetailBrightness * unity_ColorSpaceDouble.rgb, vfDtM * vfDtI);
+            }
+            #endif
+            #endif
+            //endex
+
             //ifex _RGBMaskEnabled==0
             #ifdef VF_RGBMASK
             float3 vfRgbaEmis = 0.0;
+            float4 vfRgbaM = 1.0;
+            float4 vfRgbaGM = 1.0;
             [branch] if (_RGBMaskEnabled > 0.5)
-                VF_RGBAMask(c.rgb, vfRgbaEmis, VF_AOUnST(IN.uv_MainTex, _MainTex_ST), IN.uv2_MainTex);
+            {
+                #ifdef VF_RGBA_VCOL
+                float4 vfRgbaVc = IN.vfVColor;
+                #else
+                float4 vfRgbaVc = 1.0;
+                #endif
+                vfRgbaM = VF_RGBAMaskRaw(VF_AOUnST(IN.uv_MainTex, _MainTex_ST), IN.uv2_MainTex, vfRgbaVc);
+                #if defined(VF_RGBA_ANY_GM) && defined(VF_TEX_GLOBALMASK0)
+                vfRgbaGM = SAMPLE_MATCAP_TEX(_GlobalMaskTexture0, sampler_linear_repeat, ((_GlobalMaskTexture0UV > 0.5) ? IN.uv2_MainTex : VF_AOUnST(IN.uv_MainTex, _MainTex_ST)) * _GlobalMaskTexture0_ST.xy + _GlobalMaskTexture0_ST.zw);
+                #endif
+                VF_RGBAMask(c.rgb, vfRgbaEmis, vfRgbaM, vfRgbaGM, VF_AOUnST(IN.uv_MainTex, _MainTex_ST), IN.uv2_MainTex);
+            }
+            #endif
+            //endex
+            //ifex _UseMain2ndTex==0 && _UseMain3rdTex==0
+            #if defined(VF_MAIN2ND) || defined(VF_MAIN3RD)
+            float3 vfLayT  = float3(IN.internalSurfaceTtoW0.x, IN.internalSurfaceTtoW1.x, IN.internalSurfaceTtoW2.x);
+            float3 vfLayB  = float3(IN.internalSurfaceTtoW0.y, IN.internalSurfaceTtoW1.y, IN.internalSurfaceTtoW2.y);
+            float3 vfLayN  = VF_SafeNormalize(float3(IN.internalSurfaceTtoW0.z, IN.internalSurfaceTtoW1.z, IN.internalSurfaceTtoW2.z));
+            float  vfLayRH = (dot(cross(vfLayN, vfLayT), vfLayB) > 0.0) ? 1.0 : 0.0;
+            float  vfLayNV = saturate(dot(vfLayN, VF_SafeNormalize(_WorldSpaceCameraPos - IN.worldPos)));
+            float2 vfLayMat = mul((float3x3)UNITY_MATRIX_V, vfLayN).xy * 0.5 + 0.5;
+            #ifdef VF_LAYER_UV23
+            float4 vfLayUV23 = IN.vfUV23;
+            #else
+            float4 vfLayUV23 = 0.0;
+            #endif
             #endif
             //endex
             //ifex _UseMain2ndTex==0
             #ifdef VF_MAIN2ND
+            float3 vfLay2ndEmis = 0.0;
             [branch] if (_UseMain2ndTex > 0.5)
-                VF_Main2nd(c.rgb, VF_AOUnST(IN.uv_MainTex, _MainTex_ST), IN.uv2_MainTex, finalUV, IN.facing, IN.worldPos);
+                VF_Main2nd(c, vfLay2ndEmis, VF_AOUnST(IN.uv_MainTex, _MainTex_ST), IN.uv2_MainTex, vfLayUV23, vfLayMat, finalUV, IN.facing, IN.worldPos, vfLayNV, vfLayRH, _Mode);
             #endif
             //endex
             //ifex _UseMain3rdTex==0
             #ifdef VF_MAIN3RD
+            float3 vfLay3rdEmis = 0.0;
             [branch] if (_UseMain3rdTex > 0.5)
-                VF_Main3rd(c.rgb, VF_AOUnST(IN.uv_MainTex, _MainTex_ST), IN.uv2_MainTex, finalUV, IN.facing, IN.worldPos);
+                VF_Main3rd(c, vfLay3rdEmis, VF_AOUnST(IN.uv_MainTex, _MainTex_ST), IN.uv2_MainTex, vfLayUV23, vfLayMat, finalUV, IN.facing, IN.worldPos, vfLayNV, vfLayRH, _Mode);
             #endif
             //endex
 
@@ -1014,6 +1090,13 @@
             //endex
             pbrSmooth *= _GlobalSmoothness;
 
+            //ifex _RGBMaskEnabled==0
+            #if defined(VF_RGBMASK) && defined(VF_RGBA_PBR)
+            [branch] if (_RGBMaskEnabled > 0.5)
+                VF_RGBAPBR(pbrMet, pbrSmooth, vfRgbaM, VF_AOUnST(IN.uv_MainTex, _MainTex_ST), IN.uv2_MainTex);
+            #endif
+            //endex
+
             o.Metallic      = saturate(pbrMet);
             o.Smoothness    = saturate(pbrSmooth);
             o.BaseRoughness = 1.0 - o.Smoothness;
@@ -1297,9 +1380,19 @@
                 #else
                 float3 detN  = UnpackNormal(VF_FB_BUMP);
                 #endif
-                detN = vw_TurnTS(vw_NormalStrength(detN, clamp(_Det_Strength + amp_det * _AL_Detail_Mod * thumpMask, 0.0, 5.0)), nTurnSC);
+                #ifndef VF_DETNORM_MASK
+                #define VF_DETNORM_MASK
+                #endif
+                detN = vw_TurnTS(vw_NormalStrength(detN, clamp(_Det_Strength + amp_det * _AL_Detail_Mod * thumpMask, 0.0, 5.0) VF_DETNORM_MASK), nTurnSC);
                 normalTS = normalize(float3(normalTS.xy + detN.xy, normalTS.z * detN.z));
             }
+            #endif
+            //endex
+
+            //ifex _RGBMaskEnabled==0
+            #if defined(VF_RGBMASK) && defined(VF_RGBA_NORMALS)
+            [branch] if (_RGBMaskEnabled > 0.5)
+                normalTS = VF_RGBANormals(normalTS, vfRgbaM, vfRgbaGM, VF_AOUnST(IN.uv_MainTex, _MainTex_ST), IN.uv2_MainTex);
             #endif
             //endex
 
@@ -2719,6 +2812,18 @@
             //ifex _RGBMaskEnabled==0
             #ifdef VF_RGBMASK
             emisBase += vfRgbaEmis;
+            #endif
+            //endex
+            //ifex _UseMain2ndTex==0
+            #ifdef VF_MAIN2ND
+            [branch] if (_UseMain2ndTex > 0.5 && _Main2ndDissolveParams.x > 0.5)
+                emisBase += vfLay2ndEmis;
+            #endif
+            //endex
+            //ifex _UseMain3rdTex==0
+            #ifdef VF_MAIN3RD
+            [branch] if (_UseMain3rdTex > 0.5 && _Main3rdDissolveParams.x > 0.5)
+                emisBase += vfLay3rdEmis;
             #endif
             //endex
             o.Emission = emisBase + mcEmis;

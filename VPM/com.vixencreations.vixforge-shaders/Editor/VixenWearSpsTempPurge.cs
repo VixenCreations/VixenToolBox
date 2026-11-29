@@ -11,6 +11,7 @@
 // Known limit: a project with BOTH SDKs installed defines UDON, so the purge switches itself off
 // there. It only ever collects VRCFury's leftovers, and VRCFury is avatars-only, so the loss is small.
 #if VRC_SDK_VRCSDK3 && !UDON
+using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
@@ -19,11 +20,11 @@ using VRC.SDK3A.Editor;     // IVRCSdkAvatarBuilderApi - lives in com.vrchat.ava
 
 // Purges the SPS-patched shaders VRCFury leaves behind, once the SDK reports a successful upload.
 //
-// VRCFury's SpsPatcher writes a patched copy of the shader to Packages/com.vrcfury.temp/SPS/{hash}.shader
-// per material and force-synchronously imports it. Its own TmpFilePackage.Cleanup() only purges the
-// builds/ subfolder, so nothing ever collects the SPS/ ones -- and because the hash is an MD5 of the
-// shader contents, EVERY edit to a VixenWear shader (or any material re-lock, which bakes property values
-// into the shader) mints a brand new one. They accumulate and Unity re-imports all of them.
+// VRCFury's SpsPatcher writes a patched copy of the shader per material into Packages/com.vrcfury.temp:
+// SPS/{hash}.shader up to 1.1525.0, SPS-<HashBuster>/{hash}.asset since 1.1526.0 (.shader in its SPS dev
+// mode). Its TmpFilePackage.Cleanup() deletes the cache folders of other versions but never an entry of the
+// current one, and because the hash covers the shader contents, EVERY edit to a VixenWear shader (or any
+// material re-lock, which bakes property values into the shader) mints a brand new one. They accumulate.
 //
 // After a successful upload these are orphans: VRCFury patches a clone of the avatar at build time, so
 // the scene's own materials still reference the unpatched shaders.
@@ -34,7 +35,7 @@ using VRC.SDK3A.Editor;     // IVRCSdkAvatarBuilderApi - lives in com.vrchat.ava
 [InitializeOnLoad]
 public static class VixenWearSpsTempPurge
 {
-    private const string SpsTempDir = "Packages/com.vrcfury.temp/SPS";
+    private const string TempPackageDir = "Packages/com.vrcfury.temp";
 
     static VixenWearSpsTempPurge()
     {
@@ -56,22 +57,24 @@ public static class VixenWearSpsTempPurge
         Purge(verbose: true);
     }
 
-    // Manual fallback: covers the case where the builder was rebuilt (panel closed/reopened) after we
-    // subscribed, and lets the orphans be collected without doing an upload. Reached from the Shader Hub's
-    // Material Tools menu, which calls Purge(verbose: true) directly.
-
+    // Public so another editor tool can run it without an upload.
     public static void Purge(bool verbose)
     {
-        if (!Directory.Exists(SpsTempDir))
+        List<string> shaders = new List<string>();
+        if (Directory.Exists(TempPackageDir))
         {
-            if (verbose) Debug.Log($"[Vixen Wear] No VRCFury SPS temp folder at {SpsTempDir} - nothing to purge.");
-            return;
+            foreach (string dir in Directory.GetDirectories(TempPackageDir, "SPS*", SearchOption.TopDirectoryOnly))
+            {
+                string name = Path.GetFileName(dir);
+                if (name != "SPS" && !name.StartsWith("SPS-", System.StringComparison.Ordinal)) continue;
+                shaders.AddRange(Directory.GetFiles(dir, "*.shader", SearchOption.TopDirectoryOnly));
+                shaders.AddRange(Directory.GetFiles(dir, "*.asset", SearchOption.TopDirectoryOnly));
+            }
         }
 
-        string[] shaders = Directory.GetFiles(SpsTempDir, "*.shader", SearchOption.TopDirectoryOnly);
-        if (shaders.Length == 0)
+        if (shaders.Count == 0)
         {
-            if (verbose) Debug.Log("[Vixen Wear] No orphaned VRCFury SPS shaders to purge.");
+            if (verbose) Debug.Log($"[Vixen Wear] No orphaned VRCFury SPS shaders to purge in {TempPackageDir}.");
             return;
         }
 
@@ -87,8 +90,8 @@ public static class VixenWearSpsTempPurge
         if (removed > 0) AssetDatabase.Refresh();
 
         if (verbose)
-            Debug.Log($"[Vixen Wear] Purged {removed}/{shaders.Length} orphaned VRCFury SPS shader(s) " +
-                      $"({bytes / 1024} KB) from {SpsTempDir}.");
+            Debug.Log($"[Vixen Wear] Purged {removed}/{shaders.Count} orphaned VRCFury SPS shader(s) " +
+                      $"({bytes / 1024} KB) from {TempPackageDir}.");
     }
 }
 #endif

@@ -310,6 +310,13 @@ public partial class VixenWearHub
                     },
                     new HubAction
                     {
+                        Label = "Set SDF Face Direction", Alt = true,
+                        Tooltip = "Points Face Forward and Face Side on the selected avatar's SDF face materials the way the avatar "
+                            + "faces, so the face shadow map lines up. Run it after setting Shadow Map Type to SDF.",
+                        Run = VixForgeSDFFace.SetFromSelection,
+                    },
+                    new HubAction
+                    {
                         Label = "Check For Quad Meshes On Upload",
                         Tooltip = "On by default. Checks for quad meshes when you press the SDK's Build button.",
                         GetToggle = () => VixForgeMeshFixes.AutoCheckEnabled,

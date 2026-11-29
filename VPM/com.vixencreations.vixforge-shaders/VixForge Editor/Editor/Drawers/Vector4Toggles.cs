@@ -6,6 +6,18 @@ namespace VixForgeEditor.Drawers
 {
     public class VixForgeVector4TogglesDrawer : MaterialPropertyDrawer
     {
+        private readonly string[] _labels;
+
+        public VixForgeVector4TogglesDrawer()
+        {
+            _labels = null;
+        }
+
+        public VixForgeVector4TogglesDrawer(string x, string y, string z, string w)
+        {
+            _labels = new[] { x, y, z, w };
+        }
+
         public override void OnGUI(Rect position, MaterialProperty prop, GUIContent label, MaterialEditor editor)
         {
             EditorGUI.BeginChangeCheck();
@@ -13,16 +25,17 @@ namespace VixForgeEditor.Drawers
             EditorGUI.LabelField(position, label);
             position.x += EditorGUIUtility.labelWidth;
             position.width = (position.width - EditorGUIUtility.labelWidth) / 4;
-            bool b1 = GUI.Toggle(position, prop.vectorValue.x == 1, "");
-            position.x += position.width;
-            bool b2 = GUI.Toggle(position, prop.vectorValue.y == 1, "");
-            position.x += position.width;
-            bool b3 = GUI.Toggle(position, prop.vectorValue.z == 1, "");
-            position.x += position.width;
-            bool b4 = GUI.Toggle(position, prop.vectorValue.w == 1, "");
+            Vector4 v = prop.vectorValue;
+            bool[] b = { v.x == 1, v.y == 1, v.z == 1, v.w == 1 };
+            for (int i = 0; i < 4; i++)
+            {
+                if (_labels == null || _labels[i] != "NA")
+                    b[i] = GUI.Toggle(position, b[i], _labels == null ? "" : _labels[i]);
+                position.x += position.width;
+            }
             if (EditorGUI.EndChangeCheck())
             {
-                prop.vectorValue = new Vector4(b1 ? 1 : 0, b2 ? 1 : 0, b3 ? 1 : 0, b4 ? 1 : 0);
+                prop.vectorValue = new Vector4(b[0] ? 1 : 0, b[1] ? 1 : 0, b[2] ? 1 : 0, b[3] ? 1 : 0);
             }
         }
 

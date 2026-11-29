@@ -33,6 +33,10 @@ float4 _ShadowStrengthMask_ST;
 float  _ShadowStrengthMaskUV;
 float  _ShadowFlatBorder;
 float  _ShadowFlatBlur;
+//ifex _ShadowMaskType!=2
+float4 _ShadowSDFForward;
+float4 _ShadowSDFRight;
+//endex
 float  _ShadowBorderMapToggle;
 float4 _ShadowBorderMask_ST;
 float  _ShadowBorderMaskUV;
@@ -83,6 +87,9 @@ struct VFMLMaps
     half3 border;
     half3 blur;
     half  strength;
+    //ifex _ShadowMaskType!=2
+    half4 sdf;
+    //endex
 };
 
 struct VFMLCtx
@@ -97,6 +104,9 @@ struct VFMLCtx
     half3 blur;
     half  strengthMask;
     half3 albedo;
+    //ifex _ShadowMaskType!=2
+    half4 sdf;
+    //endex
 };
 
 inline float3 VF_MLNorm(float3 v)
@@ -124,6 +134,9 @@ VFMLMaps VF_MLSample(float2 uv0, float2 uv1)
     m.border = 1.0;
     m.blur = 1.0;
     m.strength = 1.0;
+    //ifex _ShadowMaskType!=2
+    m.sdf = 1.0;
+    //endex
     #if !defined(UNITY_PASS_FORWARDADD)
     #ifdef VF_TEX_SHADOWCOLORTEX
     m.c1 = SAMPLE_MATCAP_TEX(_ShadowColorTex, sampler_linear_repeat, VF_MLUV(uv0, uv1, _ShadowColorTexUV, _ShadowColorTex_ST));
@@ -139,6 +152,9 @@ VFMLMaps VF_MLSample(float2 uv0, float2 uv1)
     #endif
     #ifdef VF_TEX_SHADOWSTRENGTHMASK
     m.strength = SAMPLE_MATCAP_TEX(_ShadowStrengthMask, sampler_linear_repeat, VF_MLUV(uv0, uv1, _ShadowStrengthMaskUV, _ShadowStrengthMask_ST)).r;
+    //ifex _ShadowMaskType!=2
+    m.sdf = SAMPLE_MATCAP_TEX(_ShadowStrengthMask, sampler_linear_repeat, VF_MLUV(uv0, uv1, _ShadowStrengthMaskUV, _ShadowStrengthMask_ST));
+    //endex
     #endif
     [branch] if (_ShadowBorderMapToggle > 0.5)
     {
@@ -180,6 +196,9 @@ VFMLCtx VF_MLMakeCtx(VFMLMaps m, float3 geomN, float3 N, half3 albedo)
     c.blur = m.blur;
     c.strengthMask = m.strength;
     c.albedo = albedo;
+    //ifex _ShadowMaskType!=2
+    c.sdf = m.sdf;
+    //endex
     return c;
 }
 
@@ -209,6 +228,24 @@ void VF_MLFactors(VFMLCtx c, float3 L, half atten, bool useFw, half3 ambient, ou
     lm.x = saturate(dot(L, c.N1) * 0.5 + 0.5) * lerp(1.0, atten, _ShadowReceive);
     lm.y = saturate(dot(L, c.N2) * 0.5 + 0.5) * lerp(1.0, atten, _Shadow2ndReceive);
     lm.z = saturate(dot(L, c.N3) * 0.5 + 0.5) * lerp(1.0, atten, _Shadow3rdReceive);
+    //ifex _ShadowMaskType!=2
+    #if !defined(UNITY_PASS_FORWARDADD)
+    [branch] if (_ShadowMaskType > 1.5)
+    {
+        half3 att = half3(lerp(1.0, atten, _ShadowReceive), lerp(1.0, atten, _Shadow2ndReceive), lerp(1.0, atten, _Shadow3rdReceive));
+        float3 faceR = mul((float3x3)unity_ObjectToWorld, _ShadowSDFRight.xyz);
+        half sdf = (dot(L.xz, faceR.xz) < 0.0) ? c.sdf.g : c.sdf.r;
+        float3 faceF = mul((float3x3)unity_ObjectToWorld, _ShadowSDFForward.xyz);
+        faceF.y *= _ShadowFlatBlur;
+        float3 faceL = L;
+        faceL.y *= _ShadowFlatBlur;
+        half lnSDF = dot(VF_MLNorm(faceL), VF_MLNorm(faceF));
+        lm = lerp(saturate(lnSDF * 0.5 + sdf * 0.5 + 0.25) * att, lm, c.sdf.b);
+        useFw = false;
+        c.strengthMask = c.sdf.a;
+    }
+    #endif
+    //endex
     bool borderMap = _ShadowBorderMapToggle > 0.5;
     if (borderMap && _ShadowPostAO < 0.5) lm *= c.border;
 
@@ -225,7 +262,7 @@ void VF_MLFactors(VFMLCtx c, float3 L, half atten, bool useFw, half3 ambient, ou
     lns = saturate(lns);
 
     half strength = _ShadowStrength;
-    if (_ShadowMaskType > 0.5)
+    if (_ShadowMaskType > 0.5 && _ShadowMaskType < 1.5)
     {
         float3 flatN = VF_MLNorm(mul((float3x3)unity_ObjectToWorld, float3(0.0, 0.25, 1.0)));
         half lnFlat = saturate((dot(flatN, L) + _ShadowFlatBorder) / max(_ShadowFlatBlur, 1e-3));

@@ -402,8 +402,18 @@
             float4 vfDis2;
             float4 vfDis3;
             #endif
+            //endex
             #ifdef VF_STRETCH
             float3 vfRest;
+            #endif
+            //ifex _RGBMaskEnabled==0 || _RGBMaskType==0
+            #ifdef VF_RGBMASK
+            float4 vfVColor;
+            #endif
+            //endex
+            //ifex (_UseMain2ndTex==0 || _Main2ndTex_UVMode<2 || _Main2ndTex_UVMode>3) && (_UseMain3rdTex==0 || _Main3rdTex_UVMode<2 || _Main3rdTex_UVMode>3)
+            #if defined(VF_MAIN2ND) || defined(VF_MAIN3RD)
+            float4 vfUV23;
             #endif
             //endex
             INTERNAL_DATA
@@ -493,6 +503,34 @@
         #ifdef VF_TEX_DETAILNORMALMAP
         UNITY_DECLARE_TEX2D_NOSAMPLER(_DetailNormalMap);
         #endif
+        #ifdef VF_TEX_DETAILTEX
+        float4 _DetailTint;
+        float  _DetailTexIntensity;
+        float  _DetailBrightness;
+        float  _DetailTexUV;
+        float4 _DetailTex_ST;
+        float4 _DetailTexPan;
+        float4 _DetailTexPan_Ph;
+        float  _AL_DetailTex_Mod;
+        UNITY_DECLARE_TEX2D_NOSAMPLER(_DetailTex);
+        //ifex _DetailTexGlobalMask==0
+        float  _DetailTexGlobalMask;
+        float  _DetailTexGlobalMaskBlendType;
+        #define VF_DETAIL_TEX_GM 1
+        //endex
+        #endif
+        #ifdef VF_TEX_DETAILMASK
+        float  _DetailMaskUV;
+        float4 _DetailMask_ST;
+        float4 _DetailMaskPan;
+        float4 _DetailMaskPan_Ph;
+        UNITY_DECLARE_TEX2D_NOSAMPLER(_DetailMask);
+        #endif
+        //ifex _DetailNormalGlobalMask==0
+        float  _DetailNormalGlobalMask;
+        float  _DetailNormalGlobalMaskBlendType;
+        #define VF_DETAIL_N_GM 1
+        //endex
         #endif
         //endex
         //ifex _UseNormal2==0

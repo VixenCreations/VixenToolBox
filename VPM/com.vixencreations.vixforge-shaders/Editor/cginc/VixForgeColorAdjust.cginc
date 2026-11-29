@@ -273,6 +273,31 @@ UNITY_DECLARE_TEX2D_NOSAMPLER(_MainTintTexture);
 UNITY_DECLARE_TEX2D_NOSAMPLER(_MainGradationTex);
 float4 _MainGradationTex_TexelSize;
 #endif
+//ifex _MainGradationNight==0
+float  _MainGradationNight;
+float4 _MainGradationHours;
+#ifdef VF_TEX_GRADATION2
+UNITY_DECLARE_TEX2D_NOSAMPLER(_MainGradation2Tex);
+float4 _MainGradation2Tex_TexelSize;
+#endif
+#ifndef VF_VRC_TIME_DECLARED
+#define VF_VRC_TIME_DECLARED
+#ifndef VRCTIME_CGINC
+uint _VRChatTimeEncoded1;
+#endif
+#endif
+
+float VF_GradeNightWeight()
+{
+    uint t1 = asuint(_VRChatTimeEncoded1);
+    float h = (float)((t1 >> 17) & 0x1Fu) + (float)((t1 >> 22) & 0x3Fu) / 60.0 + (float)((t1 >> 11) & 0x3Fu) / 3600.0;
+    float span = frac((_MainGradationHours.y - _MainGradationHours.x) / 24.0) * 24.0;
+    float into = frac((h - _MainGradationHours.x) / 24.0) * 24.0;
+    float soft = clamp(_MainGradationHours.z, 1.0e-3, max(span * 0.5, 1.0e-3));
+    float inWin = (span < 1.0e-3) ? 1.0 : smoothstep(0.0, soft, into) * (1.0 - smoothstep(span - soft, span, into));
+    return inWin * saturate(_MainGradationNight);
+}
+//endex
 
 float3 VF_CAChromatize(float3 lin, float amount)
 {
@@ -384,6 +409,9 @@ float3 VF_ColorAdjust(float3 col, float2 uv)
     [branch] if (_MainGradationStrength > 0.0 && _ColorGradingToggle > 0.5)
     {
         float3 g = (_MainGradationExactSRGB > 0.5) ? VF_ToGammaExact(col) : VF_ToGamma(col);
+        //ifex _MainGradationNight==0
+        float3 gNight = g;
+        //endex
         #ifdef VF_TEX_GRADATION
         float hx = 0.5 * _MainGradationTex_TexelSize.x;
         g.r = SAMPLE_TEX_LOD(_MainGradationTex, sampler_linear_repeat, float2(clamp(g.r, hx, 1.0 - hx), 0.5), 0).r;
@@ -392,6 +420,20 @@ float3 VF_ColorAdjust(float3 col, float2 uv)
         #else
         g = VF_FB_WHITE.rgb;
         #endif
+        //ifex _MainGradationNight==0
+        [branch] if (_MainGradationNight > 0.0)
+        {
+            #ifdef VF_TEX_GRADATION2
+            float hn = 0.5 * _MainGradation2Tex_TexelSize.x;
+            gNight.r = SAMPLE_TEX_LOD(_MainGradation2Tex, sampler_linear_repeat, float2(clamp(gNight.r, hn, 1.0 - hn), 0.5), 0).r;
+            gNight.g = SAMPLE_TEX_LOD(_MainGradation2Tex, sampler_linear_repeat, float2(clamp(gNight.g, hn, 1.0 - hn), 0.5), 0).g;
+            gNight.b = SAMPLE_TEX_LOD(_MainGradation2Tex, sampler_linear_repeat, float2(clamp(gNight.b, hn, 1.0 - hn), 0.5), 0).b;
+            #else
+            gNight = g;
+            #endif
+            g = lerp(g, gNight, VF_GradeNightWeight());
+        }
+        //endex
         g = (_MainGradationExactSRGB > 0.5) ? VF_FromGammaExact(g) : VF_FromGamma(g);
         int gc = (int)_MainGradationMaskChannel;
         float gm = (gc == 1) ? m.r : (gc == 2) ? m.g : (gc == 3) ? m.b : (gc == 4) ? m.a : 1.0;
@@ -452,6 +494,12 @@ float3 VF_ColorAdjust(float3 col, float2 uv)
 #ifdef VF_RGBMASK
 float  _RGBMaskEnabled;
 float  _RGBMaskUV;
+float4 _RGBMaskPan;
+float4 _RGBMaskPan_Ph;
+//ifex _RGBMaskType==0
+float  _RGBMaskType;
+#define VF_RGBA_VCOL 1
+//endex
 #ifdef VF_TEX_RGBMASK
 float4 _RGBMask_ST;
 UNITY_DECLARE_TEX2D_NOSAMPLER(_RGBMask);
@@ -465,10 +513,46 @@ float  _RGBARedBlendType;
 float  _RedAlphaAdd;
 float  _RgbRedMaskChannel;
 float  _RGBARedEmissionStrength;
+float4 _RedTexturePan;
+float4 _RedTexturePan_Ph;
 #ifdef VF_TEX_REDTEXTURE
 float4 _RedTexture_ST;
 UNITY_DECLARE_TEX2D_NOSAMPLER(_RedTexture);
 #endif
+//ifex _RgbRedGlobalMaskChannel==0
+float  _RgbRedGlobalMaskChannel;
+float  _RgbRedGlobalMaskBlendType;
+#define VF_RGBA_GM_R 1
+//endex
+//ifex _RgbNormalRScale==0
+#ifdef VF_TEX_RGBNORMALR
+float  _RgbNormalRScale;
+float  _RgbNormalRUV;
+float4 _RgbNormalR_ST;
+float4 _RgbNormalRPan;
+float4 _RgbNormalRPan_Ph;
+float  _RgbNormalRMaskChannel;
+float4 _RgbNormalRBlendSources;
+UNITY_DECLARE_TEX2D_NOSAMPLER(_RgbNormalR);
+#define VF_RGBA_N_R 1
+//ifex _RgbNormalRGlobalMaskChannel==0
+float  _RgbNormalRGlobalMaskChannel;
+float  _RgbNormalRGlobalMaskBlendType;
+#define VF_RGBA_NGM_R 1
+//endex
+#endif
+//endex
+//ifex _RGBAPBRRedEnabled==0
+float  _RGBAPBRRedEnabled;
+float  _RGBARedMetallicInvert;
+float  _RGBARedSmoothnessInvert;
+float  _RGBARedPBRSplitMaskSample;
+float4 _RGBARedPBRMaskScaleTiling;
+float  _RGBARedPBRUV;
+float4 _RGBARedPBRMasksPan;
+float4 _RGBARedPBRMasksPan_Ph;
+#define VF_RGBA_PBR_R 1
+//endex
 //endex
 //ifex _RGBAGreenEnable==0
 float  _RGBAGreenEnable;
@@ -479,10 +563,46 @@ float  _RGBAGreenBlendType;
 float  _GreenAlphaAdd;
 float  _RgbGreenMaskChannel;
 float  _RGBAGreenEmissionStrength;
+float4 _GreenTexturePan;
+float4 _GreenTexturePan_Ph;
 #ifdef VF_TEX_GREENTEXTURE
 float4 _GreenTexture_ST;
 UNITY_DECLARE_TEX2D_NOSAMPLER(_GreenTexture);
 #endif
+//ifex _RgbGreenGlobalMaskChannel==0
+float  _RgbGreenGlobalMaskChannel;
+float  _RgbGreenGlobalMaskBlendType;
+#define VF_RGBA_GM_G 1
+//endex
+//ifex _RgbNormalGScale==0
+#ifdef VF_TEX_RGBNORMALG
+float  _RgbNormalGScale;
+float  _RgbNormalGUV;
+float4 _RgbNormalG_ST;
+float4 _RgbNormalGPan;
+float4 _RgbNormalGPan_Ph;
+float  _RgbNormalGMaskChannel;
+float4 _RgbNormalGBlendSources;
+UNITY_DECLARE_TEX2D_NOSAMPLER(_RgbNormalG);
+#define VF_RGBA_N_G 1
+//ifex _RgbNormalGGlobalMaskChannel==0
+float  _RgbNormalGGlobalMaskChannel;
+float  _RgbNormalGGlobalMaskBlendType;
+#define VF_RGBA_NGM_G 1
+//endex
+#endif
+//endex
+//ifex _RGBAPBRGreenEnabled==0
+float  _RGBAPBRGreenEnabled;
+float  _RGBAGreenMetallicInvert;
+float  _RGBAGreenSmoothnessInvert;
+float  _RGBAGreenPBRSplitMaskSample;
+float4 _RGBAGreenPBRMaskScaleTiling;
+float  _RGBAGreenPBRUV;
+float4 _RGBAGreenPBRMasksPan;
+float4 _RGBAGreenPBRMasksPan_Ph;
+#define VF_RGBA_PBR_G 1
+//endex
 //endex
 //ifex _RGBABlueEnable==0
 float  _RGBABlueEnable;
@@ -493,10 +613,46 @@ float  _RGBABlueBlendType;
 float  _BlueAlphaAdd;
 float  _RgbBlueMaskChannel;
 float  _RGBABlueEmissionStrength;
+float4 _BlueTexturePan;
+float4 _BlueTexturePan_Ph;
 #ifdef VF_TEX_BLUETEXTURE
 float4 _BlueTexture_ST;
 UNITY_DECLARE_TEX2D_NOSAMPLER(_BlueTexture);
 #endif
+//ifex _RgbBlueGlobalMaskChannel==0
+float  _RgbBlueGlobalMaskChannel;
+float  _RgbBlueGlobalMaskBlendType;
+#define VF_RGBA_GM_B 1
+//endex
+//ifex _RgbNormalBScale==0
+#ifdef VF_TEX_RGBNORMALB
+float  _RgbNormalBScale;
+float  _RgbNormalBUV;
+float4 _RgbNormalB_ST;
+float4 _RgbNormalBPan;
+float4 _RgbNormalBPan_Ph;
+float  _RgbNormalBMaskChannel;
+float4 _RgbNormalBBlendSources;
+UNITY_DECLARE_TEX2D_NOSAMPLER(_RgbNormalB);
+#define VF_RGBA_N_B 1
+//ifex _RgbNormalBGlobalMaskChannel==0
+float  _RgbNormalBGlobalMaskChannel;
+float  _RgbNormalBGlobalMaskBlendType;
+#define VF_RGBA_NGM_B 1
+//endex
+#endif
+//endex
+//ifex _RGBAPBRBlueEnabled==0
+float  _RGBAPBRBlueEnabled;
+float  _RGBABlueMetallicInvert;
+float  _RGBABlueSmoothnessInvert;
+float  _RGBABluePBRSplitMaskSample;
+float4 _RGBABluePBRMaskScaleTiling;
+float  _RGBABluePBRUV;
+float4 _RGBABluePBRMasksPan;
+float4 _RGBABluePBRMasksPan_Ph;
+#define VF_RGBA_PBR_B 1
+//endex
 //endex
 //ifex _RGBAAlphaEnable==0
 float  _RGBAAlphaEnable;
@@ -507,11 +663,88 @@ float  _RGBAAlphaBlendType;
 float  _AlphaAlphaAdd;
 float  _RgbAlphaMaskChannel;
 float  _RGBAAlphaEmissionStrength;
+float4 _AlphaTexturePan;
+float4 _AlphaTexturePan_Ph;
 #ifdef VF_TEX_ALPHATEXTURE
 float4 _AlphaTexture_ST;
 UNITY_DECLARE_TEX2D_NOSAMPLER(_AlphaTexture);
 #endif
+//ifex _RgbAlphaGlobalMaskChannel==0
+float  _RgbAlphaGlobalMaskChannel;
+float  _RgbAlphaGlobalMaskBlendType;
+#define VF_RGBA_GM_A 1
 //endex
+//ifex _RgbNormalAScale==0
+#ifdef VF_TEX_RGBNORMALA
+float  _RgbNormalAScale;
+float  _RgbNormalAUV;
+float4 _RgbNormalA_ST;
+float4 _RgbNormalAPan;
+float4 _RgbNormalAPan_Ph;
+float  _RgbNormalAMaskChannel;
+float4 _RgbNormalABlendSources;
+UNITY_DECLARE_TEX2D_NOSAMPLER(_RgbNormalA);
+#define VF_RGBA_N_A 1
+//ifex _RgbNormalAGlobalMaskChannel==0
+float  _RgbNormalAGlobalMaskChannel;
+float  _RgbNormalAGlobalMaskBlendType;
+#define VF_RGBA_NGM_A 1
+//endex
+#endif
+//endex
+//ifex _RGBAPBRAlphaEnabled==0
+float  _RGBAPBRAlphaEnabled;
+float  _RGBAAlphaMetallicInvert;
+float  _RGBAAlphaSmoothnessInvert;
+float  _RGBAAlphaPBRSplitMaskSample;
+float4 _RGBAAlphaPBRMaskScaleTiling;
+float  _RGBAAlphaPBRUV;
+float4 _RGBAAlphaPBRMasksPan;
+float4 _RGBAAlphaPBRMasksPan_Ph;
+#define VF_RGBA_PBR_A 1
+//endex
+//endex
+#ifdef VF_TEX_RGBAMETALLICMAPS
+float4 _RGBAMetallicMaps_ST;
+float  _RGBAMetallicMapsUV;
+float4 _RGBAMetallicMapsPan;
+float4 _RGBAMetallicMapsPan_Ph;
+UNITY_DECLARE_TEX2D_NOSAMPLER(_RGBAMetallicMaps);
+#endif
+#ifdef VF_TEX_RGBASMOOTHNESSMAPS
+float4 _RGBASmoothnessMaps_ST;
+float  _RGBASmoothnessMapsUV;
+float4 _RGBASmoothnessMapsPan;
+float4 _RGBASmoothnessMapsPan_Ph;
+UNITY_DECLARE_TEX2D_NOSAMPLER(_RGBASmoothnessMaps);
+#endif
+#if defined(VF_RGBA_PBR_R) || defined(VF_RGBA_PBR_G) || defined(VF_RGBA_PBR_B) || defined(VF_RGBA_PBR_A)
+#if defined(VF_TEX_RGBAMETALLICMAPS) || defined(VF_TEX_RGBASMOOTHNESSMAPS)
+#define VF_RGBA_PBR 1
+#endif
+#endif
+
+float2 VF_RGBAPan(float2 uv, float4 pan, float4 ph)
+{
+    return uv + (pan.xy * VF_TIME + ph.xy) * 0.05;
+}
+
+#if defined(VF_RGBA_GM_R) || defined(VF_RGBA_GM_G) || defined(VF_RGBA_GM_B) || defined(VF_RGBA_GM_A) || defined(VF_RGBA_NGM_R) || defined(VF_RGBA_NGM_G) || defined(VF_RGBA_NGM_B) || defined(VF_RGBA_NGM_A)
+#define VF_RGBA_ANY_GM 1
+float VF_RGBAGlobalBlend(float b, float4 gm, float idx, float type)
+{
+    float m = (idx < 1.5) ? gm.r : (idx < 2.5) ? gm.g : (idx < 3.5) ? gm.b : gm.a;
+    float r = m;
+    [branch] if (type == 1)  r = b - m;
+    else if (type == 2)      r = b * m;
+    else if (type == 3)      r = b / max(m, 1.0e-4);
+    else if (type == 4)      r = min(b, m);
+    else if (type == 5)      r = max(b, m);
+    else if (type == 6)      r = (b + m) * 0.5;
+    else if (type == 7)      r = b + m;
+    return saturate(r);
+}
+#endif
 
 float3 VF_RGBABlend(float3 base, float3 c, float mode)
 {
@@ -533,23 +766,41 @@ void VF_RGBAChannel(inout float3 col, inout float3 emis, float mask, float4 c, f
     emis += c.rgb * (emisStr * a);
 }
 
-void VF_RGBAMask(inout float3 col, inout float3 emis, float2 uv0, float2 uv1)
+float4 VF_RGBAMaskRaw(float2 uv0, float2 uv1, float4 vcol)
 {
-    #ifdef VF_TEX_RGBMASK
-    float2 mUV = ((_RGBMaskUV > 0.5) ? uv1 : uv0) * _RGBMask_ST.xy + _RGBMask_ST.zw;
-    float4 m = SAMPLE_MATCAP_TEX(_RGBMask, sampler_linear_repeat, mUV);
-    #else
-    float4 m = VF_FB_WHITE;
+    float4 m;
+    #ifdef VF_RGBA_VCOL
+    [branch] if (_RGBMaskType > 0.5)
+        m = vcol;
+    else
     #endif
+    {
+        #ifdef VF_TEX_RGBMASK
+        float2 mUV = VF_RGBAPan(((_RGBMaskUV > 0.5) ? uv1 : uv0) * _RGBMask_ST.xy + _RGBMask_ST.zw, _RGBMaskPan, _RGBMaskPan_Ph);
+        m = SAMPLE_MATCAP_TEX(_RGBMask, sampler_linear_repeat, mUV);
+        #else
+        m = VF_FB_WHITE;
+        #endif
+    }
+    return m;
+}
+
+void VF_RGBAMask(inout float3 col, inout float3 emis, float4 m, float4 gm, float2 uv0, float2 uv1)
+{
     //ifex _RGBARedEnable==0
     [branch] if (_RGBARedEnable > 0.5)
     {
         float4 c = _RedColor;
         #ifdef VF_TEX_REDTEXTURE
-        float2 tUV = ((_RedTextureUV > 0.5) ? uv1 : uv0) * (_RedTexture_ST.xy * _RGBARedScaleOffset.xy) + (_RedTexture_ST.zw + _RGBARedScaleOffset.zw);
+        float2 tUV = VF_RGBAPan(((_RedTextureUV > 0.5) ? uv1 : uv0) * (_RedTexture_ST.xy * _RGBARedScaleOffset.xy) + (_RedTexture_ST.zw + _RGBARedScaleOffset.zw), _RedTexturePan, _RedTexturePan_Ph);
         c *= SAMPLE_MATCAP_TEX(_RedTexture, sampler_linear_repeat, tUV);
         #endif
-        VF_RGBAChannel(col, emis, m[(int)_RgbRedMaskChannel], c, _RGBARedEmissionStrength, _RGBARedBlendType, _RedAlphaAdd);
+        float mk = m[(int)_RgbRedMaskChannel];
+        #ifdef VF_RGBA_GM_R
+        [branch] if (_RgbRedGlobalMaskChannel > 0.5)
+            mk = VF_RGBAGlobalBlend(mk, gm, _RgbRedGlobalMaskChannel, _RgbRedGlobalMaskBlendType);
+        #endif
+        VF_RGBAChannel(col, emis, mk, c, _RGBARedEmissionStrength, _RGBARedBlendType, _RedAlphaAdd);
     }
     //endex
     //ifex _RGBAGreenEnable==0
@@ -557,10 +808,15 @@ void VF_RGBAMask(inout float3 col, inout float3 emis, float2 uv0, float2 uv1)
     {
         float4 c = _GreenColor;
         #ifdef VF_TEX_GREENTEXTURE
-        float2 tUV = ((_GreenTextureUV > 0.5) ? uv1 : uv0) * (_GreenTexture_ST.xy * _RGBAGreenScaleOffset.xy) + (_GreenTexture_ST.zw + _RGBAGreenScaleOffset.zw);
+        float2 tUV = VF_RGBAPan(((_GreenTextureUV > 0.5) ? uv1 : uv0) * (_GreenTexture_ST.xy * _RGBAGreenScaleOffset.xy) + (_GreenTexture_ST.zw + _RGBAGreenScaleOffset.zw), _GreenTexturePan, _GreenTexturePan_Ph);
         c *= SAMPLE_MATCAP_TEX(_GreenTexture, sampler_linear_repeat, tUV);
         #endif
-        VF_RGBAChannel(col, emis, m[(int)_RgbGreenMaskChannel], c, _RGBAGreenEmissionStrength, _RGBAGreenBlendType, _GreenAlphaAdd);
+        float mk = m[(int)_RgbGreenMaskChannel];
+        #ifdef VF_RGBA_GM_G
+        [branch] if (_RgbGreenGlobalMaskChannel > 0.5)
+            mk = VF_RGBAGlobalBlend(mk, gm, _RgbGreenGlobalMaskChannel, _RgbGreenGlobalMaskBlendType);
+        #endif
+        VF_RGBAChannel(col, emis, mk, c, _RGBAGreenEmissionStrength, _RGBAGreenBlendType, _GreenAlphaAdd);
     }
     //endex
     //ifex _RGBABlueEnable==0
@@ -568,10 +824,15 @@ void VF_RGBAMask(inout float3 col, inout float3 emis, float2 uv0, float2 uv1)
     {
         float4 c = _BlueColor;
         #ifdef VF_TEX_BLUETEXTURE
-        float2 tUV = ((_BlueTextureUV > 0.5) ? uv1 : uv0) * (_BlueTexture_ST.xy * _RGBABlueScaleOffset.xy) + (_BlueTexture_ST.zw + _RGBABlueScaleOffset.zw);
+        float2 tUV = VF_RGBAPan(((_BlueTextureUV > 0.5) ? uv1 : uv0) * (_BlueTexture_ST.xy * _RGBABlueScaleOffset.xy) + (_BlueTexture_ST.zw + _RGBABlueScaleOffset.zw), _BlueTexturePan, _BlueTexturePan_Ph);
         c *= SAMPLE_MATCAP_TEX(_BlueTexture, sampler_linear_repeat, tUV);
         #endif
-        VF_RGBAChannel(col, emis, m[(int)_RgbBlueMaskChannel], c, _RGBABlueEmissionStrength, _RGBABlueBlendType, _BlueAlphaAdd);
+        float mk = m[(int)_RgbBlueMaskChannel];
+        #ifdef VF_RGBA_GM_B
+        [branch] if (_RgbBlueGlobalMaskChannel > 0.5)
+            mk = VF_RGBAGlobalBlend(mk, gm, _RgbBlueGlobalMaskChannel, _RgbBlueGlobalMaskBlendType);
+        #endif
+        VF_RGBAChannel(col, emis, mk, c, _RGBABlueEmissionStrength, _RGBABlueBlendType, _BlueAlphaAdd);
     }
     //endex
     //ifex _RGBAAlphaEnable==0
@@ -579,13 +840,225 @@ void VF_RGBAMask(inout float3 col, inout float3 emis, float2 uv0, float2 uv1)
     {
         float4 c = _AlphaColor;
         #ifdef VF_TEX_ALPHATEXTURE
-        float2 tUV = ((_AlphaTextureUV > 0.5) ? uv1 : uv0) * (_AlphaTexture_ST.xy * _RGBAAlphaScaleOffset.xy) + (_AlphaTexture_ST.zw + _RGBAAlphaScaleOffset.zw);
+        float2 tUV = VF_RGBAPan(((_AlphaTextureUV > 0.5) ? uv1 : uv0) * (_AlphaTexture_ST.xy * _RGBAAlphaScaleOffset.xy) + (_AlphaTexture_ST.zw + _RGBAAlphaScaleOffset.zw), _AlphaTexturePan, _AlphaTexturePan_Ph);
         c *= SAMPLE_MATCAP_TEX(_AlphaTexture, sampler_linear_repeat, tUV);
         #endif
-        VF_RGBAChannel(col, emis, m[(int)_RgbAlphaMaskChannel], c, _RGBAAlphaEmissionStrength, _RGBAAlphaBlendType, _AlphaAlphaAdd);
+        float mk = m[(int)_RgbAlphaMaskChannel];
+        #ifdef VF_RGBA_GM_A
+        [branch] if (_RgbAlphaGlobalMaskChannel > 0.5)
+            mk = VF_RGBAGlobalBlend(mk, gm, _RgbAlphaGlobalMaskChannel, _RgbAlphaGlobalMaskBlendType);
+        #endif
+        VF_RGBAChannel(col, emis, mk, c, _RGBAAlphaEmissionStrength, _RGBAAlphaBlendType, _AlphaAlphaAdd);
     }
     //endex
 }
+
+#if defined(VF_RGBA_N_R) || defined(VF_RGBA_N_G) || defined(VF_RGBA_N_B) || defined(VF_RGBA_N_A)
+#define VF_RGBA_NORMALS 1
+float3 VF_RGBAUnpack(float4 p, float s)
+{
+    float3 n = UnpackNormal(p);
+    n.xy *= s;
+    n.z = sqrt(1.0 - saturate(dot(n.xy, n.xy)));
+    return n;
+}
+
+float3 VF_RGBANBlend(float3 a, float3 b)
+{
+    return float3(a.xy + b.xy, a.z * b.z);
+}
+
+float3 VF_RGBANormals(float3 nTS, float4 m, float4 gm, float2 uv0, float2 uv1)
+{
+    float3 orig = nTS;
+    float3 nFlat = float3(0.0, 0.0, 1.0);
+    float3 nR = nFlat;
+    float3 nG = nFlat;
+    float3 nB = nFlat;
+    float mR = 0.0;
+    float mG = 0.0;
+    float mB = 0.0;
+    #ifdef VF_RGBA_N_R
+    [branch] if (_RgbNormalRScale > 0.0 && _RGBARedEnable > 0.5)
+    {
+        float mk = m[(int)_RgbNormalRMaskChannel];
+        #ifdef VF_RGBA_NGM_R
+        [branch] if (_RgbNormalRGlobalMaskChannel > 0.5)
+            mk = VF_RGBAGlobalBlend(mk, gm, _RgbNormalRGlobalMaskChannel, _RgbNormalRGlobalMaskBlendType);
+        #endif
+        float2 uv = VF_RGBAPan(((_RgbNormalRUV > 0.5) ? uv1 : uv0) * (_RgbNormalR_ST.xy * _RGBARedScaleOffset.xy) + (_RgbNormalR_ST.zw + _RGBARedScaleOffset.zw), _RgbNormalRPan, _RgbNormalRPan_Ph);
+        float3 n = VF_RGBAUnpack(SAMPLE_MATCAP_TEX(_RgbNormalR, sampler_linear_repeat, uv), _RgbNormalRScale);
+        float4 srcs = _RgbNormalRBlendSources;
+        float3 from = (srcs.x > 0.5) ? orig : nFlat;
+        nTS = lerp(nTS, (srcs.x > 0.5) ? VF_RGBANBlend(from, n) : n, mk);
+        nR = n;
+        mR = mk;
+    }
+    #endif
+    #ifdef VF_RGBA_N_G
+    [branch] if (_RgbNormalGScale > 0.0 && _RGBAGreenEnable > 0.5)
+    {
+        float mk = m[(int)_RgbNormalGMaskChannel];
+        #ifdef VF_RGBA_NGM_G
+        [branch] if (_RgbNormalGGlobalMaskChannel > 0.5)
+            mk = VF_RGBAGlobalBlend(mk, gm, _RgbNormalGGlobalMaskChannel, _RgbNormalGGlobalMaskBlendType);
+        #endif
+        float2 uv = VF_RGBAPan(((_RgbNormalGUV > 0.5) ? uv1 : uv0) * (_RgbNormalG_ST.xy * _RGBAGreenScaleOffset.xy) + (_RgbNormalG_ST.zw + _RGBAGreenScaleOffset.zw), _RgbNormalGPan, _RgbNormalGPan_Ph);
+        float3 n = VF_RGBAUnpack(SAMPLE_MATCAP_TEX(_RgbNormalG, sampler_linear_repeat, uv), _RgbNormalGScale);
+        float4 srcs = _RgbNormalGBlendSources;
+        float3 from = (srcs.x > 0.5) ? orig : nFlat;
+        if (srcs.y > 0.5)
+            from = lerp(from, VF_RGBANBlend(from, nR), mR);
+        nTS = lerp(nTS, (srcs.x > 0.5 || srcs.y > 0.5) ? VF_RGBANBlend(from, n) : n, mk);
+        nG = n;
+        mG = mk;
+    }
+    #endif
+    #ifdef VF_RGBA_N_B
+    [branch] if (_RgbNormalBScale > 0.0 && _RGBABlueEnable > 0.5)
+    {
+        float mk = m[(int)_RgbNormalBMaskChannel];
+        #ifdef VF_RGBA_NGM_B
+        [branch] if (_RgbNormalBGlobalMaskChannel > 0.5)
+            mk = VF_RGBAGlobalBlend(mk, gm, _RgbNormalBGlobalMaskChannel, _RgbNormalBGlobalMaskBlendType);
+        #endif
+        float2 uv = VF_RGBAPan(((_RgbNormalBUV > 0.5) ? uv1 : uv0) * (_RgbNormalB_ST.xy * _RGBABlueScaleOffset.xy) + (_RgbNormalB_ST.zw + _RGBABlueScaleOffset.zw), _RgbNormalBPan, _RgbNormalBPan_Ph);
+        float3 n = VF_RGBAUnpack(SAMPLE_MATCAP_TEX(_RgbNormalB, sampler_linear_repeat, uv), _RgbNormalBScale);
+        float4 srcs = _RgbNormalBBlendSources;
+        float3 from = (srcs.x > 0.5) ? orig : nFlat;
+        if (srcs.y > 0.5)
+            from = lerp(from, VF_RGBANBlend(from, nR), mR);
+        if (srcs.z > 0.5)
+            from = lerp(from, VF_RGBANBlend(from, nG), mG);
+        nTS = lerp(nTS, (srcs.x > 0.5 || srcs.y > 0.5 || srcs.z > 0.5) ? VF_RGBANBlend(from, n) : n, mk);
+        nB = n;
+        mB = mk;
+    }
+    #endif
+    #ifdef VF_RGBA_N_A
+    [branch] if (_RgbNormalAScale > 0.0 && _RGBAAlphaEnable > 0.5)
+    {
+        float mk = m[(int)_RgbNormalAMaskChannel];
+        #ifdef VF_RGBA_NGM_A
+        [branch] if (_RgbNormalAGlobalMaskChannel > 0.5)
+            mk = VF_RGBAGlobalBlend(mk, gm, _RgbNormalAGlobalMaskChannel, _RgbNormalAGlobalMaskBlendType);
+        #endif
+        float2 uv = VF_RGBAPan(((_RgbNormalAUV > 0.5) ? uv1 : uv0) * (_RgbNormalA_ST.xy * _RGBAAlphaScaleOffset.xy) + (_RgbNormalA_ST.zw + _RGBAAlphaScaleOffset.zw), _RgbNormalAPan, _RgbNormalAPan_Ph);
+        float3 n = VF_RGBAUnpack(SAMPLE_MATCAP_TEX(_RgbNormalA, sampler_linear_repeat, uv), _RgbNormalAScale);
+        float4 srcs = _RgbNormalABlendSources;
+        float3 from = (srcs.x > 0.5) ? orig : nFlat;
+        if (srcs.y > 0.5)
+            from = lerp(from, VF_RGBANBlend(from, nR), mR);
+        if (srcs.z > 0.5)
+            from = lerp(from, VF_RGBANBlend(from, nG), mG);
+        if (srcs.w > 0.5)
+            from = lerp(from, VF_RGBANBlend(from, nB), mB);
+        nTS = lerp(nTS, (srcs.x > 0.5 || srcs.y > 0.5 || srcs.z > 0.5 || srcs.w > 0.5) ? VF_RGBANBlend(from, n) : n, mk);
+    }
+    #endif
+    return normalize(nTS);
+}
+#endif
+
+#ifdef VF_RGBA_PBR
+void VF_RGBAPBR(inout float met, inout float sm, float4 m, float2 uv0, float2 uv1)
+{
+    #ifdef VF_TEX_RGBASMOOTHNESSMAPS
+    float4 sMaps = SAMPLE_MATCAP_TEX(_RGBASmoothnessMaps, sampler_linear_repeat, VF_RGBAPan(((_RGBASmoothnessMapsUV > 0.5) ? uv1 : uv0) * _RGBASmoothnessMaps_ST.xy + _RGBASmoothnessMaps_ST.zw, _RGBASmoothnessMapsPan, _RGBASmoothnessMapsPan_Ph));
+    #endif
+    #ifdef VF_TEX_RGBAMETALLICMAPS
+    float4 mMaps = SAMPLE_MATCAP_TEX(_RGBAMetallicMaps, sampler_linear_repeat, VF_RGBAPan(((_RGBAMetallicMapsUV > 0.5) ? uv1 : uv0) * _RGBAMetallicMaps_ST.xy + _RGBAMetallicMaps_ST.zw, _RGBAMetallicMapsPan, _RGBAMetallicMapsPan_Ph));
+    #endif
+    #ifdef VF_RGBA_PBR_R
+    [branch] if (_RGBAPBRRedEnabled > 0.5 && _RGBARedEnable > 0.5)
+    {
+        float mk = m[(int)_RgbRedMaskChannel];
+        [branch] if (_RGBARedPBRSplitMaskSample > 0.5)
+        {
+            float2 uv = VF_RGBAPan(((_RGBARedPBRUV > 0.5) ? uv1 : uv0) * (_RGBARedPBRMaskScaleTiling.xy * _RGBARedScaleOffset.xy) + (_RGBARedPBRMaskScaleTiling.zw + _RGBARedScaleOffset.zw), _RGBARedPBRMasksPan, _RGBARedPBRMasksPan_Ph);
+            #ifdef VF_TEX_RGBASMOOTHNESSMAPS
+            sMaps.r = SAMPLE_MATCAP_TEX(_RGBASmoothnessMaps, sampler_linear_repeat, uv).r;
+            #endif
+            #ifdef VF_TEX_RGBAMETALLICMAPS
+            mMaps.r = SAMPLE_MATCAP_TEX(_RGBAMetallicMaps, sampler_linear_repeat, uv).r;
+            #endif
+        }
+        #ifdef VF_TEX_RGBASMOOTHNESSMAPS
+        sm = lerp(sm, (_RGBARedSmoothnessInvert > 0.5) ? 1.0 - sMaps.r : sMaps.r, mk);
+        #endif
+        #ifdef VF_TEX_RGBAMETALLICMAPS
+        met = lerp(met, (_RGBARedMetallicInvert > 0.5) ? 1.0 - mMaps.r : mMaps.r, mk);
+        #endif
+    }
+    #endif
+    #ifdef VF_RGBA_PBR_G
+    [branch] if (_RGBAPBRGreenEnabled > 0.5 && _RGBAGreenEnable > 0.5)
+    {
+        float mk = m[(int)_RgbGreenMaskChannel];
+        [branch] if (_RGBAGreenPBRSplitMaskSample > 0.5)
+        {
+            float2 uv = VF_RGBAPan(((_RGBAGreenPBRUV > 0.5) ? uv1 : uv0) * (_RGBAGreenPBRMaskScaleTiling.xy * _RGBAGreenScaleOffset.xy) + (_RGBAGreenPBRMaskScaleTiling.zw + _RGBAGreenScaleOffset.zw), _RGBAGreenPBRMasksPan, _RGBAGreenPBRMasksPan_Ph);
+            #ifdef VF_TEX_RGBASMOOTHNESSMAPS
+            sMaps.g = SAMPLE_MATCAP_TEX(_RGBASmoothnessMaps, sampler_linear_repeat, uv).g;
+            #endif
+            #ifdef VF_TEX_RGBAMETALLICMAPS
+            mMaps.g = SAMPLE_MATCAP_TEX(_RGBAMetallicMaps, sampler_linear_repeat, uv).g;
+            #endif
+        }
+        #ifdef VF_TEX_RGBASMOOTHNESSMAPS
+        sm = lerp(sm, (_RGBAGreenSmoothnessInvert > 0.5) ? 1.0 - sMaps.g : sMaps.g, mk);
+        #endif
+        #ifdef VF_TEX_RGBAMETALLICMAPS
+        met = lerp(met, (_RGBAGreenMetallicInvert > 0.5) ? 1.0 - mMaps.g : mMaps.g, mk);
+        #endif
+    }
+    #endif
+    #ifdef VF_RGBA_PBR_B
+    [branch] if (_RGBAPBRBlueEnabled > 0.5 && _RGBABlueEnable > 0.5)
+    {
+        float mk = m[(int)_RgbBlueMaskChannel];
+        [branch] if (_RGBABluePBRSplitMaskSample > 0.5)
+        {
+            float2 uv = VF_RGBAPan(((_RGBABluePBRUV > 0.5) ? uv1 : uv0) * (_RGBABluePBRMaskScaleTiling.xy * _RGBABlueScaleOffset.xy) + (_RGBABluePBRMaskScaleTiling.zw + _RGBABlueScaleOffset.zw), _RGBABluePBRMasksPan, _RGBABluePBRMasksPan_Ph);
+            #ifdef VF_TEX_RGBASMOOTHNESSMAPS
+            sMaps.b = SAMPLE_MATCAP_TEX(_RGBASmoothnessMaps, sampler_linear_repeat, uv).b;
+            #endif
+            #ifdef VF_TEX_RGBAMETALLICMAPS
+            mMaps.b = SAMPLE_MATCAP_TEX(_RGBAMetallicMaps, sampler_linear_repeat, uv).b;
+            #endif
+        }
+        #ifdef VF_TEX_RGBASMOOTHNESSMAPS
+        sm = lerp(sm, (_RGBABlueSmoothnessInvert > 0.5) ? 1.0 - sMaps.b : sMaps.b, mk);
+        #endif
+        #ifdef VF_TEX_RGBAMETALLICMAPS
+        met = lerp(met, (_RGBABlueMetallicInvert > 0.5) ? 1.0 - mMaps.b : mMaps.b, mk);
+        #endif
+    }
+    #endif
+    #ifdef VF_RGBA_PBR_A
+    [branch] if (_RGBAPBRAlphaEnabled > 0.5 && _RGBAAlphaEnable > 0.5)
+    {
+        float mk = m[(int)_RgbAlphaMaskChannel];
+        [branch] if (_RGBAAlphaPBRSplitMaskSample > 0.5)
+        {
+            float2 uv = VF_RGBAPan(((_RGBAAlphaPBRUV > 0.5) ? uv1 : uv0) * (_RGBAAlphaPBRMaskScaleTiling.xy * _RGBAAlphaScaleOffset.xy) + (_RGBAAlphaPBRMaskScaleTiling.zw + _RGBAAlphaScaleOffset.zw), _RGBAAlphaPBRMasksPan, _RGBAAlphaPBRMasksPan_Ph);
+            #ifdef VF_TEX_RGBASMOOTHNESSMAPS
+            sMaps.a = SAMPLE_MATCAP_TEX(_RGBASmoothnessMaps, sampler_linear_repeat, uv).a;
+            #endif
+            #ifdef VF_TEX_RGBAMETALLICMAPS
+            mMaps.a = SAMPLE_MATCAP_TEX(_RGBAMetallicMaps, sampler_linear_repeat, uv).a;
+            #endif
+        }
+        #ifdef VF_TEX_RGBASMOOTHNESSMAPS
+        sm = lerp(sm, (_RGBAAlphaSmoothnessInvert > 0.5) ? 1.0 - sMaps.a : sMaps.a, mk);
+        #endif
+        #ifdef VF_TEX_RGBAMETALLICMAPS
+        met = lerp(met, (_RGBAAlphaMetallicInvert > 0.5) ? 1.0 - mMaps.a : mMaps.a, mk);
+        #endif
+    }
+    #endif
+}
+#endif
 #endif
 //endex
 
@@ -599,6 +1072,22 @@ float  _Main2ndTex_Cull;
 float4 _Main2ndDistanceFade;
 float  _Main2ndALBand;
 float  _Main2ndALAmount;
+float  _Main2ndTexAngle;
+float4 _Main2ndTex_ScrollRotate;
+float4 _Main2ndTex_ScrollRotate_Ph;
+float  _Main2ndTexIsDecal;
+float  _Main2ndTexIsLeftOnly;
+float  _Main2ndTexIsRightOnly;
+float  _Main2ndTexShouldCopy;
+float  _Main2ndTexShouldFlipMirror;
+float  _Main2ndTexShouldFlipCopy;
+float  _Main2ndTexAlphaMode;
+float4 _Main2ndDissolveParams;
+float4 _Main2ndDissolvePos;
+float4 _Main2ndDissolveColor;
+float  _Main2ndDissolveNoiseStrength;
+float4 _Main2ndDissolveNoiseMask_ScrollRotate;
+float4 _Main2ndDissolveNoiseMask_ScrollRotate_Ph;
 #ifdef VF_TEX_MAIN2NDTEX
 float4 _Main2ndTex_ST;
 UNITY_DECLARE_TEX2D_NOSAMPLER(_Main2ndTex);
@@ -606,6 +1095,19 @@ UNITY_DECLARE_TEX2D_NOSAMPLER(_Main2ndTex);
 #ifdef VF_TEX_MAIN2NDBLENDMASK
 UNITY_DECLARE_TEX2D_NOSAMPLER(_Main2ndBlendMask);
 #endif
+#ifdef VF_TEX_MAIN2NDDISSOLVEMASK
+float4 _Main2ndDissolveMask_ST;
+UNITY_DECLARE_TEX2D_NOSAMPLER(_Main2ndDissolveMask);
+#endif
+#ifdef VF_TEX_MAIN2NDDISSOLVENOISEMASK
+float4 _Main2ndDissolveNoiseMask_ST;
+UNITY_DECLARE_TEX2D_NOSAMPLER(_Main2ndDissolveNoiseMask);
+#endif
+//ifex _Main2ndEnableLighting==1
+float  _Main2ndEnableLighting;
+#define VF_MAIN2ND_POST 1
+static float4 vfMain2ndPost = 0.0;
+//endex
 #endif
 //endex
 //ifex _UseMain3rdTex==0
@@ -618,6 +1120,22 @@ float  _Main3rdTex_Cull;
 float4 _Main3rdDistanceFade;
 float  _Main3rdALBand;
 float  _Main3rdALAmount;
+float  _Main3rdTexAngle;
+float4 _Main3rdTex_ScrollRotate;
+float4 _Main3rdTex_ScrollRotate_Ph;
+float  _Main3rdTexIsDecal;
+float  _Main3rdTexIsLeftOnly;
+float  _Main3rdTexIsRightOnly;
+float  _Main3rdTexShouldCopy;
+float  _Main3rdTexShouldFlipMirror;
+float  _Main3rdTexShouldFlipCopy;
+float  _Main3rdTexAlphaMode;
+float4 _Main3rdDissolveParams;
+float4 _Main3rdDissolvePos;
+float4 _Main3rdDissolveColor;
+float  _Main3rdDissolveNoiseStrength;
+float4 _Main3rdDissolveNoiseMask_ScrollRotate;
+float4 _Main3rdDissolveNoiseMask_ScrollRotate_Ph;
 #ifdef VF_TEX_MAIN3RDTEX
 float4 _Main3rdTex_ST;
 UNITY_DECLARE_TEX2D_NOSAMPLER(_Main3rdTex);
@@ -625,6 +1143,19 @@ UNITY_DECLARE_TEX2D_NOSAMPLER(_Main3rdTex);
 #ifdef VF_TEX_MAIN3RDBLENDMASK
 UNITY_DECLARE_TEX2D_NOSAMPLER(_Main3rdBlendMask);
 #endif
+#ifdef VF_TEX_MAIN3RDDISSOLVEMASK
+float4 _Main3rdDissolveMask_ST;
+UNITY_DECLARE_TEX2D_NOSAMPLER(_Main3rdDissolveMask);
+#endif
+#ifdef VF_TEX_MAIN3RDDISSOLVENOISEMASK
+float4 _Main3rdDissolveNoiseMask_ST;
+UNITY_DECLARE_TEX2D_NOSAMPLER(_Main3rdDissolveNoiseMask);
+#endif
+//ifex _Main3rdEnableLighting==1
+float  _Main3rdEnableLighting;
+#define VF_MAIN3RD_POST 1
+static float4 vfMain3rdPost = 0.0;
+//endex
 #endif
 //endex
 
@@ -651,42 +1182,220 @@ float VF_LayerAlpha(float a, float4 fade, float cull, float facing, float3 world
         a *= lerp(1.0, AL_Band((int)alBand), alAmt);
     return a;
 }
+
+float2 VF_LilRotate(float2 uv, float angle)
+{
+    float si, co;
+    sincos(angle, si, co);
+    float2 o = uv - 0.5;
+    return float2(o.x * co - o.y * si, o.x * si + o.y * co) + 0.5;
+}
+
+float2 VF_LilDecalUV(float2 uv, float4 st, float4 sr, float4 ph, float angle, float leftOnly, float rightOnly, float copy, float flipMirror, float flipCopy, float rightHand)
+{
+    st.zw += sr.xy * VF_TIME + ph.xy;
+    float ang = angle + sr.z + sr.w * VF_TIME + ph.w;
+    float2 o = uv;
+    if (copy > 0.5) o.x = abs(o.x - 0.5) + 0.5;
+    o = o * st.xy + st.zw;
+    if (flipCopy > 0.5 && uv.x < 0.5) o.x = 1.0 - o.x;
+    if (flipMirror > 0.5 && rightHand > 0.5) o.x = 1.0 - o.x;
+    if (leftOnly > 0.5 && rightHand > 0.5) o.x = -1.0;
+    if (rightOnly > 0.5 && rightHand < 0.5) o.x = -1.0;
+    [branch] if (ang != 0.0)
+    {
+        float2 s = float2((abs(st.x) > 1.0e-6) ? st.x : 1.0e-6, (abs(st.y) > 1.0e-6) ? st.y : 1.0e-6);
+        o = VF_LilRotate((o - st.zw) / s, ang) * st.xy + st.zw;
+    }
+    return o;
+}
+
+float VF_LilIn01(float f, float nv)
+{
+    float v = 0.5 - abs(f - 0.5);
+    return saturate(v / clamp(fwidth(v), 0.0001, max(nv, 0.0001)));
+}
+
+void VF_LilDissolve(inout float a, inout float dA, float2 uv, float3 worldPos, float4 p, float4 pos, float mask, float noise, float withNoise)
+{
+    p.xy = round(p.xy);
+    float mv = mask;
+    float blur = max(abs(p.w), 1.0e-4);
+    [branch] if (p.x == 1.0)
+    {
+        dA = 1.0 - saturate(abs(mv + noise - p.z) / blur);
+        mv = (mv + noise > p.z) ? 1.0 : 0.0;
+    }
+    else if (p.x == 2.0)
+    {
+        float2 dir = pos.xy * rsqrt(max(dot(pos.xy, pos.xy), 1.0e-8));
+        float d = (p.y == 1.0) ? ((withNoise > 0.5) ? dot(uv, dir) : VF_LilRotate(uv, pos.w).x) : distance(uv, pos.xy);
+        d += noise;
+        mv *= (d > p.z) ? 1.0 : 0.0;
+        dA = 1.0 - saturate(abs(d - p.z) / blur);
+    }
+    else if (p.x == 3.0)
+    {
+        float3 posOS = mul(unity_WorldToObject, float4(worldPos, 1.0)).xyz;
+        float d = (p.y == 1.0) ? dot(posOS, VF_SafeNormalize(pos.xyz)) : distance(posOS, pos.xyz);
+        d += noise;
+        mv *= (d > p.z) ? 1.0 : 0.0;
+        dA = 1.0 - saturate(abs(d - p.z) / blur);
+    }
+    a *= mv;
+}
 #endif
+
+//ifex (_UseMain2ndTex==0 || _Main2ndTex_UVMode<2 || _Main2ndTex_UVMode>3) && (_UseMain3rdTex==0 || _Main3rdTex_UVMode<2 || _Main3rdTex_UVMode>3)
+#if defined(VF_MAIN2ND) || defined(VF_MAIN3RD)
+#define VF_LAYER_UV23 1
+#endif
+//endex
 
 //ifex _UseMain2ndTex==0
 #ifdef VF_MAIN2ND
-void VF_Main2nd(inout float3 col, float2 uv0, float2 uv1, float2 uvMain, float facing, float3 worldPos)
+void VF_Main2nd(inout float4 c, inout float3 emis, float2 uv0, float2 uv1, float4 uv23, float2 uvMat, float2 uvMain, float facing, float3 worldPos, float nv, float rightHand, float renderMode)
 {
-    float4 c = _Color2nd;
+    float4 l = _Color2nd;
+    float2 uv = uv0;
+    if (_Main2ndTex_UVMode == 1) uv = uv1;
+    else if (_Main2ndTex_UVMode == 2) uv = uv23.xy;
+    else if (_Main2ndTex_UVMode == 3) uv = uv23.zw;
+    else if (_Main2ndTex_UVMode == 4) uv = uvMat;
     #ifdef VF_TEX_MAIN2NDTEX
-    float2 uv = ((_Main2ndTex_UVMode > 0.5) ? uv1 : uv0) * _Main2ndTex_ST.xy + _Main2ndTex_ST.zw;
-    c *= SAMPLE_MATCAP_TEX(_Main2ndTex, sampler_linear_repeat, uv);
+    float2 suv = VF_LilDecalUV(uv, _Main2ndTex_ST, _Main2ndTex_ScrollRotate, _Main2ndTex_ScrollRotate_Ph, _Main2ndTexAngle, _Main2ndTexIsLeftOnly, _Main2ndTexIsRightOnly, _Main2ndTexShouldCopy, _Main2ndTexShouldFlipMirror, _Main2ndTexShouldFlipCopy, rightHand);
+    l *= SAMPLE_MATCAP_TEX(_Main2ndTex, sampler_linear_repeat, suv);
+    float in01 = VF_LilIn01(suv.x, saturate(nv - 0.05)) * VF_LilIn01(suv.y, saturate(nv - 0.05));
+    l.a *= (_Main2ndTexIsDecal > 0.5) ? in01 : 1.0;
     #endif
     #ifdef VF_TEX_MAIN2NDBLENDMASK
-    c.a *= SAMPLE_MATCAP_TEX(_Main2ndBlendMask, sampler_linear_repeat, uvMain).r;
+    l.a *= SAMPLE_MATCAP_TEX(_Main2ndBlendMask, sampler_linear_repeat, uvMain).r;
     #endif
-    c.a = VF_LayerAlpha(c.a, _Main2ndDistanceFade, _Main2ndTex_Cull, facing, worldPos, _Main2ndALBand, _Main2ndALAmount);
-    col = VF_LilBlend(col, c.rgb, c.a, _Main2ndTexBlendMode);
+    [branch] if (_Main2ndDissolveParams.x > 0.5)
+    {
+        float dMask = 1.0;
+        #ifdef VF_TEX_MAIN2NDDISSOLVEMASK
+        [branch] if (round(_Main2ndDissolveParams.x) == 1.0)
+            dMask = SAMPLE_MATCAP_TEX(_Main2ndDissolveMask, sampler_linear_repeat, uv0 * _Main2ndDissolveMask_ST.xy + _Main2ndDissolveMask_ST.zw).r;
+        #endif
+        float dNoise = 0.0;
+        float withNoise = 0.0;
+        #ifdef VF_TEX_MAIN2NDDISSOLVENOISEMASK
+        float2 nUV = uv0 * _Main2ndDissolveNoiseMask_ST.xy + _Main2ndDissolveNoiseMask_ST.zw + frac(_Main2ndDissolveNoiseMask_ScrollRotate.xy * VF_TIME + _Main2ndDissolveNoiseMask_ScrollRotate_Ph.xy);
+        dNoise = (SAMPLE_MATCAP_TEX(_Main2ndDissolveNoiseMask, sampler_linear_repeat, nUV).r - 0.5) * _Main2ndDissolveNoiseStrength;
+        withNoise = 1.0;
+        #endif
+        float dA = 0.0;
+        VF_LilDissolve(l.a, dA, uv0, worldPos, _Main2ndDissolveParams, _Main2ndDissolvePos, dMask, dNoise, withNoise);
+        emis += _Main2ndDissolveColor.rgb * dA;
+    }
+    l.a = VF_LayerAlpha(l.a, _Main2ndDistanceFade, _Main2ndTex_Cull, facing, worldPos, _Main2ndALBand, _Main2ndALAmount);
+    [branch] if (renderMode > 0.5 && _Main2ndTexAlphaMode > 0.5)
+    {
+        if (_Main2ndTexAlphaMode == 1) c.a = l.a;
+        else if (_Main2ndTexAlphaMode == 2) c.a = c.a * l.a;
+        else if (_Main2ndTexAlphaMode == 3) c.a = saturate(c.a + l.a);
+        else if (_Main2ndTexAlphaMode == 4) c.a = saturate(c.a - l.a);
+        l.a = 1.0;
+    }
+    float el = 1.0;
+    #ifdef VF_MAIN2ND_POST
+    el = _Main2ndEnableLighting;
+    vfMain2ndPost = float4(l.rgb, l.a - l.a * el);
+    #endif
+    c.rgb = VF_LilBlend(c.rgb, l.rgb, l.a * el, _Main2ndTexBlendMode);
 }
 #endif
 //endex
 
 //ifex _UseMain3rdTex==0
 #ifdef VF_MAIN3RD
-void VF_Main3rd(inout float3 col, float2 uv0, float2 uv1, float2 uvMain, float facing, float3 worldPos)
+void VF_Main3rd(inout float4 c, inout float3 emis, float2 uv0, float2 uv1, float4 uv23, float2 uvMat, float2 uvMain, float facing, float3 worldPos, float nv, float rightHand, float renderMode)
 {
-    float4 c = _Color3rd;
+    float4 l = _Color3rd;
+    float2 uv = uv0;
+    if (_Main3rdTex_UVMode == 1) uv = uv1;
+    else if (_Main3rdTex_UVMode == 2) uv = uv23.xy;
+    else if (_Main3rdTex_UVMode == 3) uv = uv23.zw;
+    else if (_Main3rdTex_UVMode == 4) uv = uvMat;
     #ifdef VF_TEX_MAIN3RDTEX
-    float2 uv = ((_Main3rdTex_UVMode > 0.5) ? uv1 : uv0) * _Main3rdTex_ST.xy + _Main3rdTex_ST.zw;
-    c *= SAMPLE_MATCAP_TEX(_Main3rdTex, sampler_linear_repeat, uv);
+    float2 suv = VF_LilDecalUV(uv, _Main3rdTex_ST, _Main3rdTex_ScrollRotate, _Main3rdTex_ScrollRotate_Ph, _Main3rdTexAngle, _Main3rdTexIsLeftOnly, _Main3rdTexIsRightOnly, _Main3rdTexShouldCopy, _Main3rdTexShouldFlipMirror, _Main3rdTexShouldFlipCopy, rightHand);
+    l *= SAMPLE_MATCAP_TEX(_Main3rdTex, sampler_linear_repeat, suv);
+    float in01 = VF_LilIn01(suv.x, saturate(nv - 0.05)) * VF_LilIn01(suv.y, saturate(nv - 0.05));
+    l.a *= (_Main3rdTexIsDecal > 0.5) ? in01 : 1.0;
     #endif
     #ifdef VF_TEX_MAIN3RDBLENDMASK
-    c.a *= SAMPLE_MATCAP_TEX(_Main3rdBlendMask, sampler_linear_repeat, uvMain).r;
+    l.a *= SAMPLE_MATCAP_TEX(_Main3rdBlendMask, sampler_linear_repeat, uvMain).r;
     #endif
-    c.a = VF_LayerAlpha(c.a, _Main3rdDistanceFade, _Main3rdTex_Cull, facing, worldPos, _Main3rdALBand, _Main3rdALAmount);
-    col = VF_LilBlend(col, c.rgb, c.a, _Main3rdTexBlendMode);
+    [branch] if (_Main3rdDissolveParams.x > 0.5)
+    {
+        float dMask = 1.0;
+        #ifdef VF_TEX_MAIN3RDDISSOLVEMASK
+        [branch] if (round(_Main3rdDissolveParams.x) == 1.0)
+            dMask = SAMPLE_MATCAP_TEX(_Main3rdDissolveMask, sampler_linear_repeat, uv0 * _Main3rdDissolveMask_ST.xy + _Main3rdDissolveMask_ST.zw).r;
+        #endif
+        float dNoise = 0.0;
+        float withNoise = 0.0;
+        #ifdef VF_TEX_MAIN3RDDISSOLVENOISEMASK
+        float2 nUV = uv0 * _Main3rdDissolveNoiseMask_ST.xy + _Main3rdDissolveNoiseMask_ST.zw + frac(_Main3rdDissolveNoiseMask_ScrollRotate.xy * VF_TIME + _Main3rdDissolveNoiseMask_ScrollRotate_Ph.xy);
+        dNoise = (SAMPLE_MATCAP_TEX(_Main3rdDissolveNoiseMask, sampler_linear_repeat, nUV).r - 0.5) * _Main3rdDissolveNoiseStrength;
+        withNoise = 1.0;
+        #endif
+        float dA = 0.0;
+        VF_LilDissolve(l.a, dA, uv0, worldPos, _Main3rdDissolveParams, _Main3rdDissolvePos, dMask, dNoise, withNoise);
+        emis += _Main3rdDissolveColor.rgb * dA;
+    }
+    l.a = VF_LayerAlpha(l.a, _Main3rdDistanceFade, _Main3rdTex_Cull, facing, worldPos, _Main3rdALBand, _Main3rdALAmount);
+    [branch] if (renderMode > 0.5 && _Main3rdTexAlphaMode > 0.5)
+    {
+        if (_Main3rdTexAlphaMode == 1) c.a = l.a;
+        else if (_Main3rdTexAlphaMode == 2) c.a = c.a * l.a;
+        else if (_Main3rdTexAlphaMode == 3) c.a = saturate(c.a + l.a);
+        else if (_Main3rdTexAlphaMode == 4) c.a = saturate(c.a - l.a);
+        l.a = 1.0;
+    }
+    float el = 1.0;
+    #ifdef VF_MAIN3RD_POST
+    el = _Main3rdEnableLighting;
+    vfMain3rdPost = float4(l.rgb, l.a - l.a * el);
+    #endif
+    c.rgb = VF_LilBlend(c.rgb, l.rgb, l.a * el, _Main3rdTexBlendMode);
 }
 #endif
 //endex
+
+#if defined(VF_MAIN2ND_POST) || defined(VF_MAIN3RD_POST)
+void VF_LayersPostBase(inout float3 col)
+{
+    //ifex _UseMain2ndTex==0
+    #ifdef VF_MAIN2ND_POST
+    [branch] if (_UseMain2ndTex > 0.5)
+        col = VF_LilBlend(col, vfMain2ndPost.rgb, vfMain2ndPost.a, _Main2ndTexBlendMode);
+    #endif
+    //endex
+    //ifex _UseMain3rdTex==0
+    #ifdef VF_MAIN3RD_POST
+    [branch] if (_UseMain3rdTex > 0.5)
+        col = VF_LilBlend(col, vfMain3rdPost.rgb, vfMain3rdPost.a, _Main3rdTexBlendMode);
+    #endif
+    //endex
+}
+
+void VF_LayersPostAdd(inout float3 col)
+{
+    //ifex _UseMain2ndTex==0
+    #ifdef VF_MAIN2ND_POST
+    [branch] if (_UseMain2ndTex > 0.5)
+        col = lerp(col, 0.0, vfMain2ndPost.a);
+    #endif
+    //endex
+    //ifex _UseMain3rdTex==0
+    #ifdef VF_MAIN3RD_POST
+    [branch] if (_UseMain3rdTex > 0.5)
+        col = lerp(col, 0.0, vfMain3rdPost.a);
+    #endif
+    //endex
+}
+#endif
 
 #endif

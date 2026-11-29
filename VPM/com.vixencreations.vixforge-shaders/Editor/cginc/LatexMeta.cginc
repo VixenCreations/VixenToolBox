@@ -39,6 +39,16 @@ struct v2f_meta_surf
   float4 vfDis3 : TEXCOORD10;
 #endif
 //endex
+//ifex _RGBMaskEnabled==0 || _RGBMaskType==0
+#ifdef VF_RGBMASK
+  float4 vfVColor : TEXCOORD11;
+#endif
+//endex
+//ifex (_UseMain2ndTex==0 || _Main2ndTex_UVMode<2 || _Main2ndTex_UVMode>3) && (_UseMain3rdTex==0 || _Main3rdTex_UVMode<2 || _Main3rdTex_UVMode>3)
+#if defined(VF_MAIN2ND) || defined(VF_MAIN3RD)
+  float4 vfUV23 : TEXCOORD12;
+#endif
+//endex
 };
 
 v2f_meta_surf vert_meta_surf (appdata_full v)
@@ -62,6 +72,16 @@ v2f_meta_surf vert_meta_surf (appdata_full v)
 //ifex _EnableDissolve==0
 #ifdef VF_DISSOLVE
   VF_DisTransfer(v.vertex.xyz, v.texcoord, v.texcoord1, v.texcoord2, v.texcoord3, v.color, o.vfDis0, o.vfDis1, o.vfDis2, o.vfDis3);
+#endif
+//endex
+//ifex _RGBMaskEnabled==0 || _RGBMaskType==0
+#ifdef VF_RGBMASK
+  o.vfVColor = v.color;
+#endif
+//endex
+//ifex (_UseMain2ndTex==0 || _Main2ndTex_UVMode<2 || _Main2ndTex_UVMode>3) && (_UseMain3rdTex==0 || _Main3rdTex_UVMode<2 || _Main3rdTex_UVMode>3)
+#if defined(VF_MAIN2ND) || defined(VF_MAIN3RD)
+  o.vfUV23 = float4(v.texcoord2.xy, v.texcoord3.xy);
 #endif
 //endex
 
@@ -124,6 +144,16 @@ float4 frag_meta_surf (v2f_meta_surf IN) : SV_Target
   surfIN.vfDis1 = IN.vfDis1;
   surfIN.vfDis2 = IN.vfDis2;
   surfIN.vfDis3 = IN.vfDis3;
+#endif
+//endex
+//ifex _RGBMaskEnabled==0 || _RGBMaskType==0
+#ifdef VF_RGBMASK
+  surfIN.vfVColor = IN.vfVColor;
+#endif
+//endex
+//ifex (_UseMain2ndTex==0 || _Main2ndTex_UVMode<2 || _Main2ndTex_UVMode>3) && (_UseMain3rdTex==0 || _Main3rdTex_UVMode<2 || _Main3rdTex_UVMode>3)
+#if defined(VF_MAIN2ND) || defined(VF_MAIN3RD)
+  surfIN.vfUV23 = IN.vfUV23;
 #endif
 //endex
   surfIN.facing = 1.0;

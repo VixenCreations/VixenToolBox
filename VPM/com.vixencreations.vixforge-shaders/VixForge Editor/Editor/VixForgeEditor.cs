@@ -491,6 +491,7 @@ namespace VixForgeEditor
 
             //get material targets
             Materials = Editor.targets.Select(o => o as Material).ToArray();
+            MotionPhase.ClearStale(Materials);
 
             SetShader(Materials[0].shader, LastShader);
 

@@ -51,7 +51,7 @@ Changes the colour of your Albedo before any lighting. It works like Poiyomi's C
 * **Brightness** and **Gamma** darken or lift the colour. **Clamp** keeps the result between black and white. Turn on **Keep Hue** and colours that go past white fade toward white instead of turning a neighbouring hue.
 * **Tint** recolours the material toward its **Color** and keeps the material's own light and dark. The colour's alpha sets how strongly.
 * **Hue Shift** turns the colour round the wheel: by hand with **Shift**, over time with **Speed**, or with the music through **Beat Hue Run**. **Color Space** picks how: *OKLab* keeps the brightness even, *HSV* is the classic wheel, and *Okhsv* keeps every colour as vivid as it was, so a strong red becomes an equally strong blue. With Okhsv, **Colorize** lets greys, whites and pale colours take the hue too. A hue shift can't colour black, so a colour picker texture that runs through black and grey only changes where it has colour.
-* **Color Grading** remaps the colour through a **Gradient Map** strip. **Exact sRGB** reads the strip exactly, so a plain black to white strip changes nothing; leave it off to keep the look your maps already have.
+* **Color Grading** remaps the colour through a **Gradient Map** strip. **Exact sRGB** reads the strip exactly, so a plain black to white strip changes nothing; leave it off to keep the look your maps already have. **Night Amount** swaps in a **Night Gradient Map** during the **Night Hours**, on the clock of each viewer, so your night look shows in their evening. The editor reads midnight, so you see the night look while you work.
 * Real Fur takes the adjusted colour too, except for **Beat Hue Run**.
 
 ### RGBA Color Masking
@@ -63,7 +63,10 @@ Recolours up to four parts of the material from one mask. Paint the **Masks** te
 * **Color Blend** chooses how the colour sits on the material: Replace, Darken, Multiply, Lighten, Screen, Subtract, Add or Overlay.
 * **Alpha Add** pushes a part fully on or pulls it back. **Mask Channel** picks which channel of the mask marks the part.
 * **Emission Strength** makes the part glow in its own colour.
-* **UV** and **Texture UV** pick UV0 or UV1. Poiyomi's per-part normal maps, metallic and smoothness maps, panning and Vertex Color mask are not carried over yet.
+* **UV** and **Texture UV** pick UV0 or UV1. **Mask Type** reads the parts from **Masks** or from the vertex colours painted on the mesh, and **Mask Panning** and **Texture Panning** slide the mask and textures.
+* **Global Mask** lets a channel of the Global Mask shape a part too.
+* **Normal Map** gives a part its own normal map. **Blend Onto** lays it over the material's normal map, or over an earlier part's, instead of replacing it.
+* **Metallics And Smoothness** takes a part's metallic and smoothness from **Metallic Maps** and **Smoothness Maps**, one channel per part. **Custom Sampling** gives the part its own tiling for them.
 
 ### Second and Third Color Layers
 
@@ -76,7 +79,12 @@ Lay up to two more colours or textures over the Albedo, before any lighting. Eac
 * **Sides** shows the layer on both sides of the mesh, the back only, or the front only.
 * **Distance Fade** fades the layer by distance from the camera, in metres: fully shown at **Start**, gone at **End**, by **Amount**. An **End** smaller than **Start** fades the layer out as the camera comes close.
 * **AudioLink Band** and **Beat Amount** let the music drive the layer. At 1 it shows only as loud as the band.
-* Not carried over from lilToon yet: scrolling and rotating, the UV2, UV3 and MatCap UV modes, decal mode, per-layer dissolve, alpha mode and Enable Lighting.
+* **Angle** turns the texture, and **Scroll And Spin** moves it over time. **UV** can also be UV2, UV3 or MatCap, which wraps the layer around the model by the view.
+* **Decal** shows the texture once, as a sticker, with **Left Only**, **Right Only**, **Copy** and the two flips for mirrored meshes.
+* **Dissolve** eats the layer away by a mask, across the UV or across the model, with a glowing **Edge Color**.
+* **Alpha Mode** lets the layer change the transparency of a Cutout or Transparent material.
+* **Lighting** sets how much room light falls on the layer. At 0 it keeps its full colour in the dark.
+* Not carried over from lilToon yet: MSDF text and decal animation.
 
 ### UV Tile Discard
 
@@ -116,6 +124,9 @@ Bake a bent normal map next to your AO in Substance, Marmoset or Blender, then d
 ### Micro Detail
 
 A second, much finer normal map tiled far tighter than the main one, for pores, weave and grain seen up close. **UV Tiling** sets how many times it repeats, and **Strength** how strongly it shapes the light. With AudioLink, **Raise** lets the beat push the detail up on the **Band** you pick.
+
+* **Detail Texture** adds a tiled colour detail over the Albedo. Mid grey changes nothing, and lighter or darker areas brighten or darken your colour. **Tint**, **Intensity** and **Brightness** shape it, **Beat Raise** lets the music push it on the same Band, and **Panning** slides it. It works like Poiyomi's detail texture and uses the same property names.
+* **Detail Mask** limits where the detail shows: red for the detail texture, green for the detail normal map. Each can also follow a **Global Mask** channel.
 
 ---
 
@@ -206,6 +217,7 @@ At the top of **SHADING**. Turn on **Enable** and pick a **Style** for a stylise
 
 * **Border** colours the thin band where light turns to shadow, and **Width** sets how far it reaches.
 * **Shadow Map** fades the shadow where its map is dark. With **Flat** it swaps in a flat shadow facing forward there instead, which suits faces.
+* With **SDF** the Shadow Map is a face shadow map, so the shadow line sweeps cleanly across the face as the light turns. Red holds the shadow for light from the **Face Side**, green for light from the other side, blue at black uses the face map and at white keeps the usual shading, and alpha sets the shadow strength. **Face Forward** and **Face Side** say which way the face looks, in the mesh's own space: **Set SDF Face Direction** (Shader Hub, Tools, Mesh Fixes) fills them in from your avatar. **Flat Blur** sets how much the light's height counts. SDF follows the main light; other pixel lights shade the face as usual.
 * **Shadow Border Map** moves each layer's shadow with a map, like ambient occlusion: red, green and blue for layers 1 to 3. **Shift** remaps it for each layer.
 * **Blur Map** scales each layer's blur per pixel.
 * **Base Color Blend** tints the shadows with your base colour, and **Ambient Lift** lets the world's ambient light lift them.
@@ -837,15 +849,13 @@ Lets the beat roughen the clear coat and pulse the thin film. **Digital Glitch**
 
 ## RENDERING
 
-Leave this section alone unless you know you need it.
+Leave this section alone unless you know you need it. It has five groups.
 
-* **Cull** picks which sides draw. Set it to **Off** to see both sides of a single-sided part.
-* **Alpha To Coverage** smooths cut-out edges in Cutout mode.
-* **Noise Pattern:** *Classic* keeps random patterns like glitch slices and car paint flakes exactly as they are. *Fast* makes a locked material a little lighter to draw, but every pattern comes out in a new arrangement.
-* **Luma:** how colours fade to grey in **Saturation**, glitter and the music colour. *Classic* keeps your current look. *Rec.709* matches how bright each colour really is, so blues fade darker and greens lighter.
-* **Enable GPU Instancing** lets Unity draw many copies of a mesh together.
-* **Blending** and **Stencil** are the raw render state, for effects like see-through masks.
-* **Shadow & Depth** sets how the shadow draws. **Match Rendering** keeps it in step with the settings above. **Ignore Fog** keeps your own colour in a foggy world instead of fading with everything else.
+* **Sides & Depth:** **Cull** picks which sides draw. Set it to **Off** to see both sides of a single-sided part, and turn on **Flip Backface Normals** so the back shades right. **Depth Test**, **Z Clip** and the two **Offset** controls set how the mesh sorts against what is already drawn.
+* **Blending:** **Alpha To Coverage** smooths cut-out edges in Cutout mode. **Color Mask** and the blend settings are the raw render state, for effects like see-through masks.
+* **Stencil** is raw render state too, for portals and masked windows.
+* **Shadow & Depth** sets how the shadow draws. **Match Rendering** keeps it in step with **Sides & Depth**.
+* **General:** **Noise Pattern** *Classic* keeps random patterns like glitch slices and car paint flakes exactly as they are, and *Fast* makes a locked material a little lighter to draw but gives every pattern a new arrangement. **Luma** sets how colours fade to grey in **Saturation**, glitter and the music colour: *Classic* keeps your current look, *Rec.709* matches how bright each colour really is. **Shared Clock** runs moving effects on the clock everyone in the instance shares. **Ignore Fog** keeps your own colour in a foggy world. **Enable GPU Instancing** lets Unity draw many copies of a mesh together.
 
 ---
 

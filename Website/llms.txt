@@ -14,7 +14,7 @@
 
 ## Start here
 
-- [Products and pricing](https://vixencreations.github.io/VixenToolBox/products.html): all four shaders, what each one is for, where to get it, and the questions people ask before buying.
+- [Products and pricing](https://vixencreations.github.io/VixenToolBox/products.html): all four shaders, what each one is for, where to get it, the questions people ask before buying, the toys we test Stream Connector with, and how to support the work.
 - [Shader documentation](https://vixencreations.github.io/VixenToolBox/shaderdocs.html): what every inspector control does, section by section, in plain language.
 - [VPM registry and install](https://vixencreations.github.io/VixenToolBox/): adding the Vixens Toolbox to the VRChat Creator Companion.
 - [List of tools](https://vixencreations.github.io/VixenToolBox/tools.html): the editor tools in the Vixens Toolbox, including the Quest Conversion Engine and the Avatar Optimization Suite.
@@ -28,7 +28,7 @@
 - [Why choose us](https://vixencreations.github.io/VixenToolBox/why-choose-us.html): how these tools compare to the alternatives.
 - [About](https://vixencreations.github.io/VixenToolBox/about.html): who makes this.
 - [AI transparency](https://vixencreations.github.io/VixenToolBox/ai-transparency.html): where AI was and was not used in building these tools.
-- [Support](https://vixencreations.github.io/VixenToolBox/support.html): help, and how to support the work.
+- [Support the projects](https://vixencreations.github.io/VixenToolBox/products.html#support): membership tiers, what each one gets, and ways to tip.
 - [How To](https://vixencreations.github.io/VixenToolBox/how-to.html): install the toolbox, find a tool, set up VixenMMD, and get help on Discord or GitHub.
 - [Privacy Policy](https://vixencreations.github.io/VixenToolBox/privacy.html): what the website, tools, shaders, Discord server and bot do with your information.
 - [Terms of Service](https://vixencreations.github.io/VixenToolBox/terms.html): the rules for using the website, products, Discord server, bot and memberships.

@@ -1048,7 +1048,10 @@ namespace VixForgeEditor
             // Shadow & Depth copies RENDERING while Match Rendering is on, and Cull is baked into the locked
             // shader, so the copy has to be current before any shader is generated.
             if (isLocking)
+            {
                 ShadowDepthSync.Apply(materialsToChangeLock);
+                MotionPhase.ClearStale(materialsToChangeLock);
+            }
 
             float i = 0;
             float length = materialsToChangeLock.Length;
@@ -1235,6 +1238,14 @@ namespace VixForgeEditor
         {
             StringBuilder stringBuilder = new StringBuilder(m.shader.name);
 
+            // VixForge: each value is named, exact and closed, so only materials the lock bakes identically share a shader (developer_info.md, "Lock: shared shader hash").
+            string[] keywords = m.shaderKeywords.Where(k => !string.IsNullOrEmpty(k)).ToArray();
+            Array.Sort(keywords, StringComparer.Ordinal);
+            stringBuilder.Append("|kw:").Append(string.Join(" ", keywords));
+            stringBuilder.Append('|').Append(AssetDatabase.GetAssetDependencyHash(AssetDatabase.GetAssetPath(m.shader)).ToString());
+            for (int grabPass = 0; grabPass < 8; grabPass++)
+                stringBuilder.Append('|').Append(m.GetTag("GrabPass" + grabPass, false, string.Empty));
+
             foreach (MaterialProperty prop in
                      MaterialEditor.GetMaterialProperties(new Object[] { m }))
             {
@@ -1242,36 +1253,38 @@ namespace VixForgeEditor
 
                 if (PropertiesToSkipInMaterialEquallityComparission.Contains(propName)) continue;
 
+                stringBuilder.Append('|').Append(propName).Append(':');
+
                 string isAnimated = GetAnimatedTag(m, propName);
 
                 if (isAnimated == "1")
                 {
-                    stringBuilder.Append(isAnimated);
+                    stringBuilder.Append("anim");
                 }
                 else if(isAnimated == "2")
                 {
                     //This is because materials with renaming should not share shaders
-                    stringBuilder.Append(m.name);
+                    stringBuilder.Append("ren:").Append(m.name).Append(':').Append(GetRenamedPropertySuffix(m));
                 }
                 else
                 {
                     switch (prop.GetPropertyType())
                     {
                         case ShaderPropertyType.Color:
-                            stringBuilder.Append(m.GetColor(propName).ToString());
+                            Color color = m.GetColor(propName);
+                            AppendHashVector(stringBuilder, new Vector4(color.r, color.g, color.b, color.a));
                             break;
                         case ShaderPropertyType.Vector:
-                            stringBuilder.Append(m.GetVector(propName).ToString());
+                            AppendHashVector(stringBuilder, m.GetVector(propName));
                             break;
                         case ShaderPropertyType.Range:
                         case ShaderPropertyType.Float:
-                            stringBuilder.Append(m.GetFloat(propName)
-                                .ToString(CultureInfo.InvariantCulture));
+                            AppendHashNumber(stringBuilder, m.GetFloat(propName));
                             break;
 #if UNITY_2022_1_OR_NEWER
                         case ShaderPropertyType.Int:
                             stringBuilder.Append(m.GetInt(propName)
-                                .ToString(CultureInfo.InvariantCulture));
+                                .ToString(CultureInfo.InvariantCulture)).Append(',');
                             break;
 #endif
                         case ShaderPropertyType.Texture:
@@ -1280,17 +1293,33 @@ namespace VixForgeEditor
                             if (t != null)
                                 texelSize = new Vector4(1.0f / t.width, 1.0f / t.height, t.width, t.height);
 
-                            stringBuilder.Append(m.GetTextureOffset(propName).ToString());
-                            stringBuilder.Append(m.GetTextureScale(propName).ToString());
+                            stringBuilder.Append(t != null ? "tex" : "notex");
+                            Vector2 offset = m.GetTextureOffset(propName);
+                            Vector2 scale = m.GetTextureScale(propName);
+                            AppendHashVector(stringBuilder, new Vector4(scale.x, scale.y, offset.x, offset.y));
+                            AppendHashVector(stringBuilder, texelSize);
                             break;
                     }
                 }
             }
 
             // https://forum.unity.com/threads/hash-function-for-game.452779/
-            byte[] bytes = Encoding.ASCII.GetBytes(stringBuilder.ToString());
+            byte[] bytes = Encoding.UTF8.GetBytes(stringBuilder.ToString());
             using (var sha = new MD5CryptoServiceProvider())
                 return BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "").ToLower();
+        }
+
+        static void AppendHashNumber(StringBuilder sb, float value)
+        {
+            sb.Append(value.ToString("R", CultureInfo.InvariantCulture)).Append(',');
+        }
+
+        static void AppendHashVector(StringBuilder sb, Vector4 value)
+        {
+            AppendHashNumber(sb, value.x);
+            AppendHashNumber(sb, value.y);
+            AppendHashNumber(sb, value.z);
+            AppendHashNumber(sb, value.w);
         }
 #endregion
 #region Locking

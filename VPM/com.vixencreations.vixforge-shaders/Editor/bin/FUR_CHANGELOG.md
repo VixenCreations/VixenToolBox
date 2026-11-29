@@ -6,6 +6,28 @@
 Version history for the Fur Pro shader. Fur Pro shares its lighting stack and toolkit with Latex Ultra, Toon and Clothing Pro, so that shared part tracks the Latex Ultra changelog. The inspector and its tools keep their own.
 
 ***
+## [2.10.1] - 2026-11-29
+
+*RGBA Color Masking and the colour layers catch up with Poiyomi and lilToon, faces can take an SDF shadow, Color Grading can follow the clock, and the outline effects stay in view while the outlines are off.*
+
+### Added
+
+* **Color Grading** can follow the clock. Turn up **Night Amount** and drop in a **Night Gradient Map**, and it takes over during the **Night Hours** on each viewer's own clock, so everyone sees the night look in their own evening. The editor reads midnight, so it shows the night look while you work.
+* **RGBA Color Masking** goes further, with the same property names as Poiyomi Toon. Each part can have its own **Normal Map**, take its metallic and smoothness from packed **Metallic Maps** and **Smoothness Maps**, follow a **Global Mask** channel, and pan its texture. **Mask Type** can read the vertex colours painted on the mesh instead of a texture.
+* The **Second** and **Third Color Layers** go further, with the same property names as lilToon: **Angle** and **Scroll And Spin**, the UV2, UV3 and MatCap UVs, **Decal** mode with its mirror and copy options, **Dissolve** with a glowing edge, **Alpha Mode** for Cutout and Transparent materials, and **Lighting**, which keeps a layer at full colour in the dark.
+* **Micro Detail** has a **Detail Texture**: a tiled colour detail next to the detail normal map, where mid grey leaves your colour alone. It follows the same AudioLink Band, and a new **Detail Mask** limits where the texture (red) and the normal map (green) show. Same property names as Poiyomi Toon.
+* **Multilayer Math** has an **SDF** Shadow Map Type for faces. A face shadow map decides where the shadow falls as the light turns, so the shadow line sweeps cleanly across the face the way anime faces are drawn. It reads the map the same way as lilToon. **Face Forward** and **Face Side** say which way the face looks, and **Set SDF Face Direction** in the Shader Hub fills them in from your avatar.
+
+### Changed
+
+* **Silhouette Ripples**, **Ink Weight**, **Line Boil** and **Velocity Smear** now stay in **Outlines** while both outlines are off, so you can set them up for an outline that an animation switches on.
+* **RENDERING** is sorted into groups: **Sides & Depth** (Cull, Flip Backface Normals, Depth Test, Z Clip and the two offsets), **Blending** (now with Alpha To Coverage and Color Mask), **Stencil**, **Shadow & Depth** and **General** (Noise Pattern, Luma, Shared Clock, Ignore Fog and GPU Instancing). Your settings stay as they were.
+
+### Fixed
+
+* A material with **Stretch Response** on and **Dissolve** off now locks. Its locked shader used to fail to compile.
+
+***
 ## [2.10.0] - 2026-11-27
 
 *RGBA Color Masking, two more colour layers, Viewer Context by time of day, and Ink Weight that follows point lights and Light Volumes.*

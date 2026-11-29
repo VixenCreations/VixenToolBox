@@ -122,6 +122,16 @@ struct v2f_surf {
   #ifdef VF_STRETCH
   float3 vfRest : TEXCOORD13;
   #endif
+  //ifex _RGBMaskEnabled==0 || _RGBMaskType==0
+  #ifdef VF_RGBMASK
+  float4 vfVColor : TEXCOORD14;
+  #endif
+  //endex
+  //ifex (_UseMain2ndTex==0 || _Main2ndTex_UVMode<2 || _Main2ndTex_UVMode>3) && (_UseMain3rdTex==0 || _Main3rdTex_UVMode<2 || _Main3rdTex_UVMode>3)
+  #if defined(VF_MAIN2ND) || defined(VF_MAIN3RD)
+  float4 vfUV23 : TEXCOORD15;
+  #endif
+  //endex
   UNITY_VERTEX_INPUT_INSTANCE_ID
   UNITY_VERTEX_OUTPUT_STEREO
 };
@@ -152,6 +162,16 @@ struct v2f_surf {
   #ifdef VF_STRETCH
   float3 vfRest : TEXCOORD13;
   #endif
+  //ifex _RGBMaskEnabled==0 || _RGBMaskType==0
+  #ifdef VF_RGBMASK
+  float4 vfVColor : TEXCOORD14;
+  #endif
+  //endex
+  //ifex (_UseMain2ndTex==0 || _Main2ndTex_UVMode<2 || _Main2ndTex_UVMode>3) && (_UseMain3rdTex==0 || _Main3rdTex_UVMode<2 || _Main3rdTex_UVMode>3)
+  #if defined(VF_MAIN2ND) || defined(VF_MAIN3RD)
+  float4 vfUV23 : TEXCOORD15;
+  #endif
+  //endex
   UNITY_VERTEX_INPUT_INSTANCE_ID
   UNITY_VERTEX_OUTPUT_STEREO
 };
@@ -182,6 +202,16 @@ struct v2f_surf {
   #ifdef VF_STRETCH
   float3 vfRest : TEXCOORD13;
   #endif
+  //ifex _RGBMaskEnabled==0 || _RGBMaskType==0
+  #ifdef VF_RGBMASK
+  float4 vfVColor : TEXCOORD14;
+  #endif
+  //endex
+  //ifex (_UseMain2ndTex==0 || _Main2ndTex_UVMode<2 || _Main2ndTex_UVMode>3) && (_UseMain3rdTex==0 || _Main3rdTex_UVMode<2 || _Main3rdTex_UVMode>3)
+  #if defined(VF_MAIN2ND) || defined(VF_MAIN3RD)
+  float4 vfUV23 : TEXCOORD15;
+  #endif
+  //endex
   UNITY_VERTEX_INPUT_INSTANCE_ID
   UNITY_VERTEX_OUTPUT_STEREO
 };
@@ -210,6 +240,16 @@ struct v2f_surf {
   #ifdef VF_STRETCH
   float3 vfRest : TEXCOORD13;
   #endif
+  //ifex _RGBMaskEnabled==0 || _RGBMaskType==0
+  #ifdef VF_RGBMASK
+  float4 vfVColor : TEXCOORD14;
+  #endif
+  //endex
+  //ifex (_UseMain2ndTex==0 || _Main2ndTex_UVMode<2 || _Main2ndTex_UVMode>3) && (_UseMain3rdTex==0 || _Main3rdTex_UVMode<2 || _Main3rdTex_UVMode>3)
+  #if defined(VF_MAIN2ND) || defined(VF_MAIN3RD)
+  float4 vfUV23 : TEXCOORD15;
+  #endif
+  //endex
   UNITY_VERTEX_INPUT_INSTANCE_ID
   UNITY_VERTEX_OUTPUT_STEREO
 };
@@ -231,6 +271,16 @@ v2f_surf vert_surf (appdata_full v) {
   #ifdef VF_STRETCH
   o.vfRest = v.texcoord6.xyz;
   #endif
+  //ifex _RGBMaskEnabled==0 || _RGBMaskType==0
+  #ifdef VF_RGBMASK
+  o.vfVColor = v.color;
+  #endif
+  //endex
+  //ifex (_UseMain2ndTex==0 || _Main2ndTex_UVMode<2 || _Main2ndTex_UVMode>3) && (_UseMain3rdTex==0 || _Main3rdTex_UVMode<2 || _Main3rdTex_UVMode>3)
+  #if defined(VF_MAIN2ND) || defined(VF_MAIN3RD)
+  o.vfUV23 = float4(v.texcoord2.xy, v.texcoord3.xy);
+  #endif
+  //endex
   #ifdef VF_UDIMDISCARD
   o.vfUdim = VF_UDIMFragUV(v.texcoord.xy, v.texcoord1.xy, v.texcoord2.xy, v.texcoord3.xy);
   #endif
@@ -366,6 +416,16 @@ fixed4 frag_surf (v2f_surf IN, fixed vface : VFACE) : SV_Target {
   #ifdef VF_STRETCH
   surfIN.vfRest = IN.vfRest;
   #endif
+  //ifex _RGBMaskEnabled==0 || _RGBMaskType==0
+  #ifdef VF_RGBMASK
+  surfIN.vfVColor = IN.vfVColor;
+  #endif
+  //endex
+  //ifex (_UseMain2ndTex==0 || _Main2ndTex_UVMode<2 || _Main2ndTex_UVMode>3) && (_UseMain3rdTex==0 || _Main3rdTex_UVMode<2 || _Main3rdTex_UVMode>3)
+  #if defined(VF_MAIN2ND) || defined(VF_MAIN3RD)
+  surfIN.vfUV23 = IN.vfUV23;
+  #endif
+  //endex
   //ifex _EnableDissolve==0
   #ifdef VF_DISSOLVE
   surfIN.vfDis0 = IN.vfDis0;
@@ -476,6 +536,9 @@ fixed4 frag_surf (v2f_surf IN, fixed vface : VFACE) : SV_Target {
   o.Emission *= VF_SheerEmisScale(o.Alpha);
   #endif
   //endex
+  #if defined(VF_MAIN2ND_POST) || defined(VF_MAIN3RD_POST)
+  VF_LayersPostBase(c.rgb);
+  #endif
   c.rgb += o.Emission;
   //ifex _EnableDissolve==0
   #ifdef VF_DISSOLVE

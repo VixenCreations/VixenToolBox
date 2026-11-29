@@ -28,7 +28,8 @@ or a paper we learned from.
 - **lilToon** by **lilxyzw**. Poiyomi's Multilayer Math follows lilToon's shadow settings, and our Multilayer
   Math keeps their property names. The glitter **View** sparkle and **Keep Far Sparkle** follow lilToon's glitter
   (`lilCalcGlitter`). The Second and Third Color Layers follow lilToon's Main Color 2nd and 3rd and keep their
-  property names. github.com/lilxyzw/lilToon. Notice: `LICENSE-lilToon.md`.
+  property names. The SDF Shadow Map Type in Multilayer Math follows lilToon's SDF shadow mask and reads its map
+  channels the same way. github.com/lilxyzw/lilToon. Notice: `LICENSE-lilToon.md`.
 - **Björn Ottosson**. Hue Shift's gamut clipping and its Okhsv colour space follow his OKLab work; the
   clipping came by way of Filament's colour code (github.com/google/filament). bottosson.github.io.
   Notice: `LICENSE-Ottosson.md`.

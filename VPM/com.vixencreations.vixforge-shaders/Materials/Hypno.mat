@@ -1597,7 +1597,7 @@ Material:
     - _Hypno_Photos: 1
     - _Hypno_Pulse: 0.077
     - _Hypno_PulseSpeed: 0
-    - _Hypno_PulseSpeed_Ph: 309.417
+    - _Hypno_PulseSpeed_Ph: 0
     - _Hypno_Radius: 1
     - _Hypno_Rainbow: 0.615
     - _Hypno_SetupHelp: 0

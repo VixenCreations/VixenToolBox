@@ -1266,7 +1266,7 @@ public class VixenWearVariantStripper : IPreprocessShaders
 
     public void OnProcessShader(Shader shader, ShaderSnippetData snippet, IList<ShaderCompilerData> data)
     {
-        if (FindSpsOwner(shader) == null && !VixenWearBuildPreprocessor.IsVixenWearShaderOrLocked(shader)) return;
+        if (!IsSpsCopyOfOurs(shader) && !VixenWearBuildPreprocessor.IsVixenWearShaderOrLocked(shader)) return;
 
         if (_liveKeywords == null) _liveKeywords = CollectLiveKeywords();
 
@@ -1351,6 +1351,8 @@ public class VixenWearVariantStripper : IPreprocessShaders
 
         Material spsOwner = FindSpsOwner(shader);
         if (spsOwner != null) return spsOwner.enableInstancing;
+        // VRCFury 1.1492.0 and later turn instancing off on every SPS copy and skip INSTANCING_ON in it.
+        if (shader.name.StartsWith(SpsLockedPrefix, StringComparison.Ordinal)) return false;
 
         const string lockedPrefix = "Hidden/Locked/";
         if (!shader.name.StartsWith(lockedPrefix, StringComparison.Ordinal)) return false;
@@ -1369,11 +1371,21 @@ public class VixenWearVariantStripper : IPreprocessShaders
     // name no longer leads back to a material and the stripper skipped the copy entirely (FORWARD 256 to
     // 192, only VRChat's stereo quarter, 2026-09-12). The copy keeps its include lines, and the locker
     // writes those under OptimizedShaders/<material>-<material guid>/, so that guid finds the material.
+    // VRCFury 1.1526.0 saves the copy as a binary .asset that still holds the source text (28 readable include lines,
+    // 2026-11-28). The editor marker is a second test that holds if a later format drops that text.
     private static readonly Dictionary<string, Material> s_spsOwners = new Dictionary<string, Material>(StringComparer.Ordinal);
+    private const string SpsLockedPrefix = "Hidden/Locked/SPSPatched/";
+    private const string EditorMarker = "shader_is_using_vixforge_editor";
+
+    private static bool IsSpsCopyOfOurs(Shader shader)
+    {
+        if (shader == null || !shader.name.StartsWith(SpsLockedPrefix, StringComparison.Ordinal)) return false;
+        return FindSpsOwner(shader) != null || shader.FindPropertyIndex(EditorMarker) >= 0;
+    }
 
     private static Material FindSpsOwner(Shader shader)
     {
-        if (shader == null || !shader.name.StartsWith("Hidden/Locked/SPSPatched/", StringComparison.Ordinal)) return null;
+        if (shader == null || !shader.name.StartsWith(SpsLockedPrefix, StringComparison.Ordinal)) return null;
         if (s_spsOwners.TryGetValue(shader.name, out Material cached)) return cached;
 
         Material owner = null;

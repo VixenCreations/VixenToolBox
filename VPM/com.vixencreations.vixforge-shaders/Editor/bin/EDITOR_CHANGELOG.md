@@ -6,6 +6,20 @@
 Version history for the material inspector and the tools that ship with it. These are the editor's own version numbers, starting at 1.0.0 when the VixForge Editor was first built. They do not track the shader releases; shader changes live in the Latex Ultra and Toon changelogs.
 
 ***
+## [2.11.1] - 2026-11-29
+
+*An animated toggle can no longer get stuck after a lock.*
+
+### Added
+
+* **Set SDF Face Direction** in the Shader Hub under **Tools > Mesh Fixes**, for the new **SDF** Shadow Map Type. Select your avatar and press it: it points **Face Forward** and **Face Side** on each SDF face material the way the avatar faces. Undo puts the old values back.
+
+### Fixed
+
+* A toggle marked **Animated** no longer gets stuck after you lock. When another material matched yours except that the same toggle was simply switched on there, locking could give both materials one shared shader with that toggle fixed on, so animating it off did nothing. Colours and vectors that differed only in their later decimals, textures of different sizes, and a texture on one material but not the other could get mixed up the same way. Materials now share a locked shader only when they match exactly. Re-lock your avatar to pick this up.
+* Setting a speed back to 0 puts its texture back where it started. A drift, scroll or spin that you turned up and then back to 0 used to stay wherever it had moved to. A material that already has a stuck texture is fixed the next time you open it in the inspector or lock it.
+
+***
 ## [2.11.0] - 2026-11-27
 
 *Switching a material onto a VixForge shader keeps its VRChat fallback.*

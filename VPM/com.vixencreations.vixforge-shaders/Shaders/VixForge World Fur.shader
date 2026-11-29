@@ -162,6 +162,11 @@ Shader "VixForge/World Fur"
         [VixForgeWideEnum(None, 0, R, 1, G, 2, B, 3, A, 4)] _MainGradationMaskChannel ("Mask Channel--{tooltip:''Which channel of the Mask limits the gradient map. None applies it everywhere.''}", Float) = 0
         _MainGradationStrength ("Strength--{tooltip:''How much of the gradient map shows. 0 is off.''}", Range(0, 1)) = 0
         [ToggleUI] _MainGradationExactSRGB ("Exact sRGB--{tooltip:''Reads the gradient map with exact sRGB, so a plain black to white strip leaves your colour as it was. Off keeps the classic reading, which is a little darker in the shadows.''}", Float) = 0
+        _MainGradationNight ("Night Amount--{tooltip:''Swaps in the Night Gradient Map during the Night Hours, on the clock of each viewer, so everyone sees the night look in their own evening. It follows Strength and Mask Channel. 0 turns it off. The editor reads midnight, so it shows the night look there.''}", Range(0, 1)) = 0
+        //ifex _MainGradationNight==0
+        [VixForgesRGBWarning][NoScaleOffset][VixForgeTextureKeyword(VF_TEX_GRADATION2)] _MainGradation2Tex ("Night Gradient Map--{condition_show:(_MainGradationNight>0),tooltip:''The gradient map for the night look, read the same way as Gradient Map. Leave it empty to keep the day look all the time.''}", 2D) = "white" {}
+        [VixForgeVectorToSliders(From, p0, p24, To, p0, p24, Softness, p0, p4)] _MainGradationHours ("Night Hours--{condition_show:(_MainGradationNight>0),tooltip:''When the night look shows.'',tooltips:[''The hour the night look starts, 0 to 24.'',''The hour it ends. An hour before From runs past midnight. The same hour as From shows it all day.'',''How many hours it takes to fade in and out.'']}", Vector) = (20, 6, 1, 0)
+        //endex
         [HideInInspector] s_end_ColorAdjustColorGrading ("", Float) = 0
         [HideInInspector] m_end_coloradjust ("", Float) = 0
         //endex
@@ -171,6 +176,17 @@ Shader "VixForge/World Fur"
         [VixForgeHelpbox] _RGBMask_Attribution ("Works like RGBA Color Masking in Poiyomi Toon, by Poiyomi, with the same property names for its colour settings. Click for github.com/poiyomi/PoiyomiToonShader--{onClick:{type:URL,data:https://github.com/poiyomi/PoiyomiToonShader}}", Float) = 0
         [VixForgesRGBWarning][VixForgeTextureKeyword(VF_TEX_RGBMASK)] _RGBMask ("Masks--{tooltip:''Each channel marks one part: red, green, blue and alpha. Paint white where that part takes its colour. Its tiling scales the mask.''}", 2D) = "white" {}
         [VixForgeWideEnum(UV0, 0, UV1, 1)] _RGBMaskUV ("UV--{tooltip:''Which UV set the mask follows.''}", Float) = 0
+        [VixForgeWideEnum(Texture, 0, Vertex Color, 1)] _RGBMaskType ("Mask Type--{tooltip:''Where the four parts come from. Texture reads Masks. Vertex Color reads the colours painted on the mesh, so red, green, blue and alpha mark the four parts.''}", Float) = 0
+        [VixForgeVector2] _RGBMaskPan ("Mask Panning--{condition_show:(_RGBMaskType==0),tooltip:''Slides the mask across the surface, forever. 0 keeps it still.''}", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _RGBMaskPan_Ph ("", Vector) = (0, 0, 0, 0)
+        [VixForgesRGBWarning][VixForgeRGBAPacker(Red Metallic, Green Metallic, Blue Metallic, Alpha Metallic, Linear, false)][VixForgeTextureKeyword(VF_TEX_RGBAMETALLICMAPS)] _RGBAMetallicMaps ("Metallic Maps--{tooltip:''A metallic map for each part, one per channel: red for the red part and so on. A part uses it once its Metallics And Smoothness is on.''}", 2D) = "white" {}
+        [VixForgeWideEnum(UV0, 0, UV1, 1)] _RGBAMetallicMapsUV ("Metallic Maps UV--{tooltip:''Which UV set the metallic maps follow.''}", Float) = 0
+        [VixForgeVector2] _RGBAMetallicMapsPan ("Metallic Maps Panning--{tooltip:''Slides the metallic maps across the surface, forever. 0 keeps them still.''}", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _RGBAMetallicMapsPan_Ph ("", Vector) = (0, 0, 0, 0)
+        [VixForgesRGBWarning][VixForgeRGBAPacker(Red Smoothness, Green Smoothness, Blue Smoothness, Alpha Smoothness, Linear, false)][VixForgeTextureKeyword(VF_TEX_RGBASMOOTHNESSMAPS)] _RGBASmoothnessMaps ("Smoothness Maps--{tooltip:''A smoothness map for each part, one per channel: red for the red part and so on. A part uses it once its Metallics And Smoothness is on.''}", 2D) = "white" {}
+        [VixForgeWideEnum(UV0, 0, UV1, 1)] _RGBASmoothnessMapsUV ("Smoothness Maps UV--{tooltip:''Which UV set the smoothness maps follow.''}", Float) = 0
+        [VixForgeVector2] _RGBASmoothnessMapsPan ("Smoothness Maps Panning--{tooltip:''Slides the smoothness maps across the surface, forever. 0 keeps them still.''}", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _RGBASmoothnessMapsPan_Ph ("", Vector) = (0, 0, 0, 0)
         [HideInInspector] s_start_RGBRed ("Red--{reference_property:_RGBARedEnable,tooltip:''The part the red channel of the mask marks.''}", Float) = 0
         [HideInInspector][ToggleUI] _RGBARedEnable ("Enable--{tooltip:''Colours the part the red channel marks.''}", Float) = 0
         //ifex _RGBARedEnable==0
@@ -182,6 +198,31 @@ Shader "VixForge/World Fur"
         _RedAlphaAdd ("Alpha Add--{tooltip:''Added to the alpha of the colour, so you can push the part fully on or pull it back.''}", Range(-1, 1)) = 0
         [VixForgeWideEnum(R, 0, G, 1, B, 2, A, 3)] _RgbRedMaskChannel ("Mask Channel--{tooltip:''Which channel of the mask marks this part.''}", Float) = 0
         _RGBARedEmissionStrength ("Emission Strength--{tooltip:''Makes the part glow in its own colour. 0 is no glow.''}", Range(0, 20)) = 0
+        [VixForgeVector2] _RedTexturePan ("Texture Panning--{tooltip:''Slides the texture across the part, forever. 0 keeps it still.''}", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _RedTexturePan_Ph ("", Vector) = (0, 0, 0, 0)
+        [VixForgeWideEnum(Off, 0, R, 1, G, 2, B, 3, A, 4)] _RgbRedGlobalMaskChannel ("Global Mask--{tooltip:''Lets a channel of the Global Mask shape this part too. Off ignores it.''}", Float) = 0
+        [VixForgeWideEnum(Add, 7, Subtract, 1, Multiply, 2, Divide, 3, Min, 4, Max, 5, Average, 6, Replace, 0)] _RgbRedGlobalMaskBlendType ("Global Mask Blend--{condition_show:(_RgbRedGlobalMaskChannel>0),tooltip:''How the Global Mask combines with the mask of this part.''}", Float) = 2
+        [HideInInspector] s_start_RGBRedNormal ("Normal Map--{tooltip:''A normal map for this part only, blended in where the part shows.''}", Float) = 0
+        [Normal][VixForgeTextureKeyword(VF_TEX_RGBNORMALR)] _RgbNormalR ("Normal--{tooltip:''The normal map for this part. The Scale And Offset of the part applies on top of its own tiling.''}", 2D) = "bump" {}
+        _RgbNormalRScale ("Normal Intensity--{tooltip:''How strong the normal map is. 0 turns it off.''}", Range(0, 10)) = 0
+        [VixForgeWideEnum(UV0, 0, UV1, 1)] _RgbNormalRUV ("UV--{tooltip:''Which UV set the normal map follows.''}", Float) = 0
+        [VixForgeVector2] _RgbNormalRPan ("Panning--{tooltip:''Slides the normal map across the part, forever. 0 keeps it still.''}", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _RgbNormalRPan_Ph ("", Vector) = (0, 0, 0, 0)
+        [VixForgeWideEnum(R, 0, G, 1, B, 2, A, 3)] _RgbNormalRMaskChannel ("Mask Channel--{tooltip:''Which channel of the mask decides where the normal map shows.''}", Float) = 0
+        [VixForgeWideEnum(Off, 0, R, 1, G, 2, B, 3, A, 4)] _RgbNormalRGlobalMaskChannel ("Global Mask--{tooltip:''Lets a channel of the Global Mask shape where the normal map shows. Off ignores it.''}", Float) = 0
+        [VixForgeWideEnum(Add, 7, Subtract, 1, Multiply, 2, Divide, 3, Min, 4, Max, 5, Average, 6, Replace, 0)] _RgbNormalRGlobalMaskBlendType ("Global Mask Blend--{condition_show:(_RgbNormalRGlobalMaskChannel>0),tooltip:''How the Global Mask combines with the mask channel.''}", Float) = 2
+        [VixForgeVector4Toggles(Base, NA, NA, NA)] _RgbNormalRBlendSources ("Blend Onto--{tooltip:''With nothing ticked this map replaces the surface normal where the part shows. Tick Base to lay it over the normal map of the material, and tick an earlier part to lay it over that part too.''}", Vector) = (0, 0, 0, 0)
+        [HideInInspector] s_end_RGBRedNormal ("", Float) = 0
+        [HideInInspector] s_start_RGBRedPBR ("Metallics And Smoothness--{reference_property:_RGBAPBRRedEnabled,tooltip:''Lets this part take its metallic and smoothness from Metallic Maps and Smoothness Maps.''}", Float) = 0
+        [HideInInspector][ToggleUI] _RGBAPBRRedEnabled ("Enable--{tooltip:''Uses the maps for this part.''}", Float) = 0
+        [ToggleUI] _RGBARedMetallicInvert ("Invert Metallic--{tooltip:''Reads the metallic map the other way round.''}", Float) = 0
+        [ToggleUI] _RGBARedSmoothnessInvert ("Invert Smoothness--{tooltip:''Reads the smoothness map as roughness.''}", Float) = 0
+        [ToggleUI] _RGBARedPBRSplitMaskSample ("Custom Sampling--{tooltip:''Gives this part its own tiling, UV and panning for the two maps.''}", Float) = 0
+        _RGBARedPBRMaskScaleTiling ("Tiling And Offset--{condition_show:(_RGBARedPBRSplitMaskSample==1),tooltip:''Tiling (x, y) and offset (z, w) of the maps for this part, on top of its Scale And Offset.''}", Vector) = (1, 1, 0, 0)
+        [VixForgeWideEnum(UV0, 0, UV1, 1)] _RGBARedPBRUV ("UV--{condition_show:(_RGBARedPBRSplitMaskSample==1),tooltip:''Which UV set this part reads the maps with.''}", Float) = 0
+        [VixForgeVector2] _RGBARedPBRMasksPan ("Panning--{condition_show:(_RGBARedPBRSplitMaskSample==1),tooltip:''Slides the maps for this part, forever. 0 keeps them still.''}", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _RGBARedPBRMasksPan_Ph ("", Vector) = (0, 0, 0, 0)
+        [HideInInspector] s_end_RGBRedPBR ("", Float) = 0
         //endex
         [HideInInspector] s_end_RGBRed ("", Float) = 0
         [HideInInspector] s_start_RGBGreen ("Green--{reference_property:_RGBAGreenEnable,tooltip:''The part the green channel of the mask marks.''}", Float) = 0
@@ -195,6 +236,31 @@ Shader "VixForge/World Fur"
         _GreenAlphaAdd ("Alpha Add--{tooltip:''Added to the alpha of the colour, so you can push the part fully on or pull it back.''}", Range(-1, 1)) = 0
         [VixForgeWideEnum(R, 0, G, 1, B, 2, A, 3)] _RgbGreenMaskChannel ("Mask Channel--{tooltip:''Which channel of the mask marks this part.''}", Float) = 1
         _RGBAGreenEmissionStrength ("Emission Strength--{tooltip:''Makes the part glow in its own colour. 0 is no glow.''}", Range(0, 20)) = 0
+        [VixForgeVector2] _GreenTexturePan ("Texture Panning--{tooltip:''Slides the texture across the part, forever. 0 keeps it still.''}", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _GreenTexturePan_Ph ("", Vector) = (0, 0, 0, 0)
+        [VixForgeWideEnum(Off, 0, R, 1, G, 2, B, 3, A, 4)] _RgbGreenGlobalMaskChannel ("Global Mask--{tooltip:''Lets a channel of the Global Mask shape this part too. Off ignores it.''}", Float) = 0
+        [VixForgeWideEnum(Add, 7, Subtract, 1, Multiply, 2, Divide, 3, Min, 4, Max, 5, Average, 6, Replace, 0)] _RgbGreenGlobalMaskBlendType ("Global Mask Blend--{condition_show:(_RgbGreenGlobalMaskChannel>0),tooltip:''How the Global Mask combines with the mask of this part.''}", Float) = 2
+        [HideInInspector] s_start_RGBGreenNormal ("Normal Map--{tooltip:''A normal map for this part only, blended in where the part shows.''}", Float) = 0
+        [Normal][VixForgeTextureKeyword(VF_TEX_RGBNORMALG)] _RgbNormalG ("Normal--{tooltip:''The normal map for this part. The Scale And Offset of the part applies on top of its own tiling.''}", 2D) = "bump" {}
+        _RgbNormalGScale ("Normal Intensity--{tooltip:''How strong the normal map is. 0 turns it off.''}", Range(0, 10)) = 0
+        [VixForgeWideEnum(UV0, 0, UV1, 1)] _RgbNormalGUV ("UV--{tooltip:''Which UV set the normal map follows.''}", Float) = 0
+        [VixForgeVector2] _RgbNormalGPan ("Panning--{tooltip:''Slides the normal map across the part, forever. 0 keeps it still.''}", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _RgbNormalGPan_Ph ("", Vector) = (0, 0, 0, 0)
+        [VixForgeWideEnum(R, 0, G, 1, B, 2, A, 3)] _RgbNormalGMaskChannel ("Mask Channel--{tooltip:''Which channel of the mask decides where the normal map shows.''}", Float) = 1
+        [VixForgeWideEnum(Off, 0, R, 1, G, 2, B, 3, A, 4)] _RgbNormalGGlobalMaskChannel ("Global Mask--{tooltip:''Lets a channel of the Global Mask shape where the normal map shows. Off ignores it.''}", Float) = 0
+        [VixForgeWideEnum(Add, 7, Subtract, 1, Multiply, 2, Divide, 3, Min, 4, Max, 5, Average, 6, Replace, 0)] _RgbNormalGGlobalMaskBlendType ("Global Mask Blend--{condition_show:(_RgbNormalGGlobalMaskChannel>0),tooltip:''How the Global Mask combines with the mask channel.''}", Float) = 2
+        [VixForgeVector4Toggles(Base, Red, NA, NA)] _RgbNormalGBlendSources ("Blend Onto--{tooltip:''With nothing ticked this map replaces the surface normal where the part shows. Tick Base to lay it over the normal map of the material, and tick an earlier part to lay it over that part too.''}", Vector) = (0, 0, 0, 0)
+        [HideInInspector] s_end_RGBGreenNormal ("", Float) = 0
+        [HideInInspector] s_start_RGBGreenPBR ("Metallics And Smoothness--{reference_property:_RGBAPBRGreenEnabled,tooltip:''Lets this part take its metallic and smoothness from Metallic Maps and Smoothness Maps.''}", Float) = 0
+        [HideInInspector][ToggleUI] _RGBAPBRGreenEnabled ("Enable--{tooltip:''Uses the maps for this part.''}", Float) = 0
+        [ToggleUI] _RGBAGreenMetallicInvert ("Invert Metallic--{tooltip:''Reads the metallic map the other way round.''}", Float) = 0
+        [ToggleUI] _RGBAGreenSmoothnessInvert ("Invert Smoothness--{tooltip:''Reads the smoothness map as roughness.''}", Float) = 0
+        [ToggleUI] _RGBAGreenPBRSplitMaskSample ("Custom Sampling--{tooltip:''Gives this part its own tiling, UV and panning for the two maps.''}", Float) = 0
+        _RGBAGreenPBRMaskScaleTiling ("Tiling And Offset--{condition_show:(_RGBAGreenPBRSplitMaskSample==1),tooltip:''Tiling (x, y) and offset (z, w) of the maps for this part, on top of its Scale And Offset.''}", Vector) = (1, 1, 0, 0)
+        [VixForgeWideEnum(UV0, 0, UV1, 1)] _RGBAGreenPBRUV ("UV--{condition_show:(_RGBAGreenPBRSplitMaskSample==1),tooltip:''Which UV set this part reads the maps with.''}", Float) = 0
+        [VixForgeVector2] _RGBAGreenPBRMasksPan ("Panning--{condition_show:(_RGBAGreenPBRSplitMaskSample==1),tooltip:''Slides the maps for this part, forever. 0 keeps them still.''}", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _RGBAGreenPBRMasksPan_Ph ("", Vector) = (0, 0, 0, 0)
+        [HideInInspector] s_end_RGBGreenPBR ("", Float) = 0
         //endex
         [HideInInspector] s_end_RGBGreen ("", Float) = 0
         [HideInInspector] s_start_RGBBlue ("Blue--{reference_property:_RGBABlueEnable,tooltip:''The part the blue channel of the mask marks.''}", Float) = 0
@@ -208,6 +274,31 @@ Shader "VixForge/World Fur"
         _BlueAlphaAdd ("Alpha Add--{tooltip:''Added to the alpha of the colour, so you can push the part fully on or pull it back.''}", Range(-1, 1)) = 0
         [VixForgeWideEnum(R, 0, G, 1, B, 2, A, 3)] _RgbBlueMaskChannel ("Mask Channel--{tooltip:''Which channel of the mask marks this part.''}", Float) = 2
         _RGBABlueEmissionStrength ("Emission Strength--{tooltip:''Makes the part glow in its own colour. 0 is no glow.''}", Range(0, 20)) = 0
+        [VixForgeVector2] _BlueTexturePan ("Texture Panning--{tooltip:''Slides the texture across the part, forever. 0 keeps it still.''}", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _BlueTexturePan_Ph ("", Vector) = (0, 0, 0, 0)
+        [VixForgeWideEnum(Off, 0, R, 1, G, 2, B, 3, A, 4)] _RgbBlueGlobalMaskChannel ("Global Mask--{tooltip:''Lets a channel of the Global Mask shape this part too. Off ignores it.''}", Float) = 0
+        [VixForgeWideEnum(Add, 7, Subtract, 1, Multiply, 2, Divide, 3, Min, 4, Max, 5, Average, 6, Replace, 0)] _RgbBlueGlobalMaskBlendType ("Global Mask Blend--{condition_show:(_RgbBlueGlobalMaskChannel>0),tooltip:''How the Global Mask combines with the mask of this part.''}", Float) = 2
+        [HideInInspector] s_start_RGBBlueNormal ("Normal Map--{tooltip:''A normal map for this part only, blended in where the part shows.''}", Float) = 0
+        [Normal][VixForgeTextureKeyword(VF_TEX_RGBNORMALB)] _RgbNormalB ("Normal--{tooltip:''The normal map for this part. The Scale And Offset of the part applies on top of its own tiling.''}", 2D) = "bump" {}
+        _RgbNormalBScale ("Normal Intensity--{tooltip:''How strong the normal map is. 0 turns it off.''}", Range(0, 10)) = 0
+        [VixForgeWideEnum(UV0, 0, UV1, 1)] _RgbNormalBUV ("UV--{tooltip:''Which UV set the normal map follows.''}", Float) = 0
+        [VixForgeVector2] _RgbNormalBPan ("Panning--{tooltip:''Slides the normal map across the part, forever. 0 keeps it still.''}", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _RgbNormalBPan_Ph ("", Vector) = (0, 0, 0, 0)
+        [VixForgeWideEnum(R, 0, G, 1, B, 2, A, 3)] _RgbNormalBMaskChannel ("Mask Channel--{tooltip:''Which channel of the mask decides where the normal map shows.''}", Float) = 2
+        [VixForgeWideEnum(Off, 0, R, 1, G, 2, B, 3, A, 4)] _RgbNormalBGlobalMaskChannel ("Global Mask--{tooltip:''Lets a channel of the Global Mask shape where the normal map shows. Off ignores it.''}", Float) = 0
+        [VixForgeWideEnum(Add, 7, Subtract, 1, Multiply, 2, Divide, 3, Min, 4, Max, 5, Average, 6, Replace, 0)] _RgbNormalBGlobalMaskBlendType ("Global Mask Blend--{condition_show:(_RgbNormalBGlobalMaskChannel>0),tooltip:''How the Global Mask combines with the mask channel.''}", Float) = 2
+        [VixForgeVector4Toggles(Base, Red, Green, NA)] _RgbNormalBBlendSources ("Blend Onto--{tooltip:''With nothing ticked this map replaces the surface normal where the part shows. Tick Base to lay it over the normal map of the material, and tick an earlier part to lay it over that part too.''}", Vector) = (0, 0, 0, 0)
+        [HideInInspector] s_end_RGBBlueNormal ("", Float) = 0
+        [HideInInspector] s_start_RGBBluePBR ("Metallics And Smoothness--{reference_property:_RGBAPBRBlueEnabled,tooltip:''Lets this part take its metallic and smoothness from Metallic Maps and Smoothness Maps.''}", Float) = 0
+        [HideInInspector][ToggleUI] _RGBAPBRBlueEnabled ("Enable--{tooltip:''Uses the maps for this part.''}", Float) = 0
+        [ToggleUI] _RGBABlueMetallicInvert ("Invert Metallic--{tooltip:''Reads the metallic map the other way round.''}", Float) = 0
+        [ToggleUI] _RGBABlueSmoothnessInvert ("Invert Smoothness--{tooltip:''Reads the smoothness map as roughness.''}", Float) = 0
+        [ToggleUI] _RGBABluePBRSplitMaskSample ("Custom Sampling--{tooltip:''Gives this part its own tiling, UV and panning for the two maps.''}", Float) = 0
+        _RGBABluePBRMaskScaleTiling ("Tiling And Offset--{condition_show:(_RGBABluePBRSplitMaskSample==1),tooltip:''Tiling (x, y) and offset (z, w) of the maps for this part, on top of its Scale And Offset.''}", Vector) = (1, 1, 0, 0)
+        [VixForgeWideEnum(UV0, 0, UV1, 1)] _RGBABluePBRUV ("UV--{condition_show:(_RGBABluePBRSplitMaskSample==1),tooltip:''Which UV set this part reads the maps with.''}", Float) = 0
+        [VixForgeVector2] _RGBABluePBRMasksPan ("Panning--{condition_show:(_RGBABluePBRSplitMaskSample==1),tooltip:''Slides the maps for this part, forever. 0 keeps them still.''}", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _RGBABluePBRMasksPan_Ph ("", Vector) = (0, 0, 0, 0)
+        [HideInInspector] s_end_RGBBluePBR ("", Float) = 0
         //endex
         [HideInInspector] s_end_RGBBlue ("", Float) = 0
         [HideInInspector] s_start_RGBAlpha ("Alpha--{reference_property:_RGBAAlphaEnable,tooltip:''The part the alpha channel of the mask marks.''}", Float) = 0
@@ -221,6 +312,31 @@ Shader "VixForge/World Fur"
         _AlphaAlphaAdd ("Alpha Add--{tooltip:''Added to the alpha of the colour, so you can push the part fully on or pull it back.''}", Range(-1, 1)) = 0
         [VixForgeWideEnum(R, 0, G, 1, B, 2, A, 3)] _RgbAlphaMaskChannel ("Mask Channel--{tooltip:''Which channel of the mask marks this part.''}", Float) = 3
         _RGBAAlphaEmissionStrength ("Emission Strength--{tooltip:''Makes the part glow in its own colour. 0 is no glow.''}", Range(0, 20)) = 0
+        [VixForgeVector2] _AlphaTexturePan ("Texture Panning--{tooltip:''Slides the texture across the part, forever. 0 keeps it still.''}", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _AlphaTexturePan_Ph ("", Vector) = (0, 0, 0, 0)
+        [VixForgeWideEnum(Off, 0, R, 1, G, 2, B, 3, A, 4)] _RgbAlphaGlobalMaskChannel ("Global Mask--{tooltip:''Lets a channel of the Global Mask shape this part too. Off ignores it.''}", Float) = 0
+        [VixForgeWideEnum(Add, 7, Subtract, 1, Multiply, 2, Divide, 3, Min, 4, Max, 5, Average, 6, Replace, 0)] _RgbAlphaGlobalMaskBlendType ("Global Mask Blend--{condition_show:(_RgbAlphaGlobalMaskChannel>0),tooltip:''How the Global Mask combines with the mask of this part.''}", Float) = 2
+        [HideInInspector] s_start_RGBAlphaNormal ("Normal Map--{tooltip:''A normal map for this part only, blended in where the part shows.''}", Float) = 0
+        [Normal][VixForgeTextureKeyword(VF_TEX_RGBNORMALA)] _RgbNormalA ("Normal--{tooltip:''The normal map for this part. The Scale And Offset of the part applies on top of its own tiling.''}", 2D) = "bump" {}
+        _RgbNormalAScale ("Normal Intensity--{tooltip:''How strong the normal map is. 0 turns it off.''}", Range(0, 10)) = 0
+        [VixForgeWideEnum(UV0, 0, UV1, 1)] _RgbNormalAUV ("UV--{tooltip:''Which UV set the normal map follows.''}", Float) = 0
+        [VixForgeVector2] _RgbNormalAPan ("Panning--{tooltip:''Slides the normal map across the part, forever. 0 keeps it still.''}", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _RgbNormalAPan_Ph ("", Vector) = (0, 0, 0, 0)
+        [VixForgeWideEnum(R, 0, G, 1, B, 2, A, 3)] _RgbNormalAMaskChannel ("Mask Channel--{tooltip:''Which channel of the mask decides where the normal map shows.''}", Float) = 3
+        [VixForgeWideEnum(Off, 0, R, 1, G, 2, B, 3, A, 4)] _RgbNormalAGlobalMaskChannel ("Global Mask--{tooltip:''Lets a channel of the Global Mask shape where the normal map shows. Off ignores it.''}", Float) = 0
+        [VixForgeWideEnum(Add, 7, Subtract, 1, Multiply, 2, Divide, 3, Min, 4, Max, 5, Average, 6, Replace, 0)] _RgbNormalAGlobalMaskBlendType ("Global Mask Blend--{condition_show:(_RgbNormalAGlobalMaskChannel>0),tooltip:''How the Global Mask combines with the mask channel.''}", Float) = 2
+        [VixForgeVector4Toggles(Base, Red, Green, Blue)] _RgbNormalABlendSources ("Blend Onto--{tooltip:''With nothing ticked this map replaces the surface normal where the part shows. Tick Base to lay it over the normal map of the material, and tick an earlier part to lay it over that part too.''}", Vector) = (0, 0, 0, 0)
+        [HideInInspector] s_end_RGBAlphaNormal ("", Float) = 0
+        [HideInInspector] s_start_RGBAlphaPBR ("Metallics And Smoothness--{reference_property:_RGBAPBRAlphaEnabled,tooltip:''Lets this part take its metallic and smoothness from Metallic Maps and Smoothness Maps.''}", Float) = 0
+        [HideInInspector][ToggleUI] _RGBAPBRAlphaEnabled ("Enable--{tooltip:''Uses the maps for this part.''}", Float) = 0
+        [ToggleUI] _RGBAAlphaMetallicInvert ("Invert Metallic--{tooltip:''Reads the metallic map the other way round.''}", Float) = 0
+        [ToggleUI] _RGBAAlphaSmoothnessInvert ("Invert Smoothness--{tooltip:''Reads the smoothness map as roughness.''}", Float) = 0
+        [ToggleUI] _RGBAAlphaPBRSplitMaskSample ("Custom Sampling--{tooltip:''Gives this part its own tiling, UV and panning for the two maps.''}", Float) = 0
+        _RGBAAlphaPBRMaskScaleTiling ("Tiling And Offset--{condition_show:(_RGBAAlphaPBRSplitMaskSample==1),tooltip:''Tiling (x, y) and offset (z, w) of the maps for this part, on top of its Scale And Offset.''}", Vector) = (1, 1, 0, 0)
+        [VixForgeWideEnum(UV0, 0, UV1, 1)] _RGBAAlphaPBRUV ("UV--{condition_show:(_RGBAAlphaPBRSplitMaskSample==1),tooltip:''Which UV set this part reads the maps with.''}", Float) = 0
+        [VixForgeVector2] _RGBAAlphaPBRMasksPan ("Panning--{condition_show:(_RGBAAlphaPBRSplitMaskSample==1),tooltip:''Slides the maps for this part, forever. 0 keeps them still.''}", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _RGBAAlphaPBRMasksPan_Ph ("", Vector) = (0, 0, 0, 0)
+        [HideInInspector] s_end_RGBAlphaPBR ("", Float) = 0
         //endex
         [HideInInspector] s_end_RGBAlpha ("", Float) = 0
         [HideInInspector] m_end_RGBMask ("", Float) = 0
@@ -232,13 +348,36 @@ Shader "VixForge/World Fur"
         [VixForgeHelpbox] _Main2nd_Attribution ("Works like Main Color 2nd in lilToon, by lilxyzw, with the same property names. Click for github.com/lilxyzw/lilToon--{onClick:{type:URL,data:https://github.com/lilxyzw/lilToon}}", Float) = 0
         _Color2nd ("Color--{tooltip:''Multiplies the texture. Its alpha is how strongly the layer covers.''}", Color) = (1, 1, 1, 1)
         [VixForgesRGBWarning(gamma)][VixForgeTextureKeyword(VF_TEX_MAIN2NDTEX)] _Main2ndTex ("Texture--{tooltip:''The image for this layer. Its alpha cuts it out, and its tiling scales it.''}", 2D) = "white" {}
-        [VixForgeWideEnum(UV0, 0, UV1, 1)] _Main2ndTex_UVMode ("UV--{tooltip:''Which UV set the texture follows.''}", Float) = 0
+        [VixForgeWideEnum(UV0, 0, UV1, 1, UV2, 2, UV3, 3, MatCap, 4)] _Main2ndTex_UVMode ("UV--{tooltip:''Which UV set the texture follows. MatCap wraps it around the model by the view, like a matcap.''}", Float) = 0
         [VixForgesRGBWarning][NoScaleOffset][VixForgeTextureKeyword(VF_TEX_MAIN2NDBLENDMASK)] _Main2ndBlendMask ("Mask--{tooltip:''White shows the layer and black hides it. Read from the red channel, on the Albedo UV.''}", 2D) = "white" {}
         [VixForgeWideEnum(Normal, 0, Add, 1, Screen, 2, Multiply, 3)] _Main2ndTexBlendMode ("Blend--{tooltip:''How the layer sits on the colour below: laid over it, added as light, screened or multiplied.''}", Float) = 0
         [VixForgeWideEnum(Both Sides, 0, Back Only, 1, Front Only, 2)] _Main2ndTex_Cull ("Sides--{tooltip:''Which side of the mesh shows the layer.''}", Float) = 0
         [VixForgeVectorToSliders(Start, p0, p20, End, p0, p20, Amount, p0, p1)] _Main2ndDistanceFade ("Distance Fade--{tooltip:''Fades the layer by distance from the camera, in metres, between Start and End.'',tooltips:[''Fully shown at this distance.'',''Gone at this distance. Smaller than Start fades it out as the camera comes close.'',''How much the distance decides. 0 turns it off.'']}", Vector) = (0.1, 0.01, 0, 0)
         [VixForgeWideEnum(Bass, 0, Low Mid, 1, High Mid, 2, Treble, 3, Volume, 4)] _Main2ndALBand ("AudioLink Band--{condition_show:(_UseAudioLink==1),tooltip:''Which part of the music the layer follows.''}", Float) = 0
         _Main2ndALAmount ("Beat Amount--{condition_show:(_UseAudioLink==1),tooltip:''How much the music decides. At 1 the layer shows only as loud as the band.''}", Range(0, 1)) = 0
+        _Main2ndTexAngle ("Angle--{tooltip:''Turns the texture around its centre. A half turn is 3.14.''}", Range(-3.1416, 3.1416)) = 0
+        [VixForgeVectorLabel(Scroll X, Scroll Y, Angle Offset, Spin)] _Main2ndTex_ScrollRotate ("Scroll And Spin--{tooltip:''Moves the texture over time.'',tooltips:[''Slides the texture sideways, forever.'',''Slides the texture up or down, forever.'',''Adds to Angle.'',''Spins the texture around its centre, forever.'']}", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _Main2ndTex_ScrollRotate_Ph ("", Vector) = (0, 0, 0, 0)
+        [VixForgeWideEnum(Normal, 0, Replace, 1, Multiply, 2, Add, 3, Subtract, 4)] _Main2ndTexAlphaMode ("Alpha Mode--{tooltip:''How the layer changes the transparency of the material. Normal leaves it alone. The other modes work with a Cutout or Transparent Rendering Mode, and the layer then covers fully.''}", Float) = 0
+        _Main2ndEnableLighting ("Lighting--{tooltip:''How much the room lighting falls on the layer. At 0 it keeps its full colour in the dark.''}", Range(0, 1)) = 1
+        [HideInInspector] s_start_Main2ndDecal ("Decal--{reference_property:_Main2ndTexIsDecal,tooltip:''Shows the texture once, as a sticker, and places it on mirrored meshes.''}", Float) = 0
+        [HideInInspector][ToggleUI] _Main2ndTexIsDecal ("Enable--{tooltip:''Shows the texture once inside its tiling instead of repeating it.''}", Float) = 0
+        [ToggleUI] _Main2ndTexIsLeftOnly ("Left Only--{tooltip:''Shows the texture only on the left half of a mirrored mesh.''}", Float) = 0
+        [ToggleUI] _Main2ndTexIsRightOnly ("Right Only--{tooltip:''Shows the texture only on the right half of a mirrored mesh.''}", Float) = 0
+        [ToggleUI] _Main2ndTexShouldCopy ("Copy--{tooltip:''Copies the texture onto both halves of the UV, for a mesh that mirrors one half onto the other.''}", Float) = 0
+        [ToggleUI] _Main2ndTexShouldFlipMirror ("Flip Mirror--{tooltip:''Flips the texture on the mirrored half, so text reads the right way round on both sides.''}", Float) = 0
+        [ToggleUI] _Main2ndTexShouldFlipCopy ("Flip Copy--{tooltip:''Flips the copy on the left half of the UV.''}", Float) = 0
+        [HideInInspector] s_end_Main2ndDecal ("", Float) = 0
+        [HideInInspector] s_start_Main2ndDissolve ("Dissolve--{tooltip:''Eats the layer away by a mask, across the UV or across the model, with a glowing edge.''}", Float) = 0
+        [VixForgeVectorToSliders(Mode, p0, p3, Shape, p0, p1, Border, p0, p1, Blur, p0, p1)] _Main2ndDissolveParams ("Settings--{tooltip:''How the layer dissolves.'',tooltips:[''0 is off. 1 follows Mask, 2 runs across the UV, 3 runs across the model.'',''0 grows from Position, 1 sweeps along a line.'',''Where the edge sits.'',''How soft the edge is.'']}", Vector) = (0, 0, 0.5, 0.1)
+        _Main2ndDissolvePos ("Position--{tooltip:''Where the dissolve starts: a UV point in X and Y for UV mode, or a point or direction on the model for model mode. W turns the line in UV mode.''}", Vector) = (0, 0, 0, 0)
+        [VixForgesRGBWarning][VixForgeTextureKeyword(VF_TEX_MAIN2NDDISSOLVEMASK)] _Main2ndDissolveMask ("Mask--{tooltip:''The mask that Mode 1 follows, read from the red channel.''}", 2D) = "white" {}
+        [VixForgesRGBWarning][VixForgeTextureKeyword(VF_TEX_MAIN2NDDISSOLVENOISEMASK)] _Main2ndDissolveNoiseMask ("Noise--{tooltip:''Roughens the edge. Grey leaves it smooth.''}", 2D) = "gray" {}
+        [VixForgeVectorLabel(Scroll X, Scroll Y)] _Main2ndDissolveNoiseMask_ScrollRotate ("Noise Scroll--{tooltip:''Slides the noise, forever.''}", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _Main2ndDissolveNoiseMask_ScrollRotate_Ph ("", Vector) = (0, 0, 0, 0)
+        _Main2ndDissolveNoiseStrength ("Noise Strength--{tooltip:''How far the noise moves the edge.''}", Float) = 0.1
+        [HDR] _Main2ndDissolveColor ("Edge Color--{tooltip:''The glow along the dissolving edge.''}", Color) = (1, 1, 1, 1)
+        [HideInInspector] s_end_Main2ndDissolve ("", Float) = 0
         [HideInInspector] m_end_Main2nd ("", Float) = 0
         //endex
 
@@ -248,13 +387,36 @@ Shader "VixForge/World Fur"
         [VixForgeHelpbox] _Main3rd_Attribution ("Works like Main Color 3rd in lilToon, by lilxyzw, with the same property names. Click for github.com/lilxyzw/lilToon--{onClick:{type:URL,data:https://github.com/lilxyzw/lilToon}}", Float) = 0
         _Color3rd ("Color--{tooltip:''Multiplies the texture. Its alpha is how strongly the layer covers.''}", Color) = (1, 1, 1, 1)
         [VixForgesRGBWarning(gamma)][VixForgeTextureKeyword(VF_TEX_MAIN3RDTEX)] _Main3rdTex ("Texture--{tooltip:''The image for this layer. Its alpha cuts it out, and its tiling scales it.''}", 2D) = "white" {}
-        [VixForgeWideEnum(UV0, 0, UV1, 1)] _Main3rdTex_UVMode ("UV--{tooltip:''Which UV set the texture follows.''}", Float) = 0
+        [VixForgeWideEnum(UV0, 0, UV1, 1, UV2, 2, UV3, 3, MatCap, 4)] _Main3rdTex_UVMode ("UV--{tooltip:''Which UV set the texture follows. MatCap wraps it around the model by the view, like a matcap.''}", Float) = 0
         [VixForgesRGBWarning][NoScaleOffset][VixForgeTextureKeyword(VF_TEX_MAIN3RDBLENDMASK)] _Main3rdBlendMask ("Mask--{tooltip:''White shows the layer and black hides it. Read from the red channel, on the Albedo UV.''}", 2D) = "white" {}
         [VixForgeWideEnum(Normal, 0, Add, 1, Screen, 2, Multiply, 3)] _Main3rdTexBlendMode ("Blend--{tooltip:''How the layer sits on the colour below: laid over it, added as light, screened or multiplied.''}", Float) = 0
         [VixForgeWideEnum(Both Sides, 0, Back Only, 1, Front Only, 2)] _Main3rdTex_Cull ("Sides--{tooltip:''Which side of the mesh shows the layer.''}", Float) = 0
         [VixForgeVectorToSliders(Start, p0, p20, End, p0, p20, Amount, p0, p1)] _Main3rdDistanceFade ("Distance Fade--{tooltip:''Fades the layer by distance from the camera, in metres, between Start and End.'',tooltips:[''Fully shown at this distance.'',''Gone at this distance. Smaller than Start fades it out as the camera comes close.'',''How much the distance decides. 0 turns it off.'']}", Vector) = (0.1, 0.01, 0, 0)
         [VixForgeWideEnum(Bass, 0, Low Mid, 1, High Mid, 2, Treble, 3, Volume, 4)] _Main3rdALBand ("AudioLink Band--{condition_show:(_UseAudioLink==1),tooltip:''Which part of the music the layer follows.''}", Float) = 0
         _Main3rdALAmount ("Beat Amount--{condition_show:(_UseAudioLink==1),tooltip:''How much the music decides. At 1 the layer shows only as loud as the band.''}", Range(0, 1)) = 0
+        _Main3rdTexAngle ("Angle--{tooltip:''Turns the texture around its centre. A half turn is 3.14.''}", Range(-3.1416, 3.1416)) = 0
+        [VixForgeVectorLabel(Scroll X, Scroll Y, Angle Offset, Spin)] _Main3rdTex_ScrollRotate ("Scroll And Spin--{tooltip:''Moves the texture over time.'',tooltips:[''Slides the texture sideways, forever.'',''Slides the texture up or down, forever.'',''Adds to Angle.'',''Spins the texture around its centre, forever.'']}", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _Main3rdTex_ScrollRotate_Ph ("", Vector) = (0, 0, 0, 0)
+        [VixForgeWideEnum(Normal, 0, Replace, 1, Multiply, 2, Add, 3, Subtract, 4)] _Main3rdTexAlphaMode ("Alpha Mode--{tooltip:''How the layer changes the transparency of the material. Normal leaves it alone. The other modes work with a Cutout or Transparent Rendering Mode, and the layer then covers fully.''}", Float) = 0
+        _Main3rdEnableLighting ("Lighting--{tooltip:''How much the room lighting falls on the layer. At 0 it keeps its full colour in the dark.''}", Range(0, 1)) = 1
+        [HideInInspector] s_start_Main3rdDecal ("Decal--{reference_property:_Main3rdTexIsDecal,tooltip:''Shows the texture once, as a sticker, and places it on mirrored meshes.''}", Float) = 0
+        [HideInInspector][ToggleUI] _Main3rdTexIsDecal ("Enable--{tooltip:''Shows the texture once inside its tiling instead of repeating it.''}", Float) = 0
+        [ToggleUI] _Main3rdTexIsLeftOnly ("Left Only--{tooltip:''Shows the texture only on the left half of a mirrored mesh.''}", Float) = 0
+        [ToggleUI] _Main3rdTexIsRightOnly ("Right Only--{tooltip:''Shows the texture only on the right half of a mirrored mesh.''}", Float) = 0
+        [ToggleUI] _Main3rdTexShouldCopy ("Copy--{tooltip:''Copies the texture onto both halves of the UV, for a mesh that mirrors one half onto the other.''}", Float) = 0
+        [ToggleUI] _Main3rdTexShouldFlipMirror ("Flip Mirror--{tooltip:''Flips the texture on the mirrored half, so text reads the right way round on both sides.''}", Float) = 0
+        [ToggleUI] _Main3rdTexShouldFlipCopy ("Flip Copy--{tooltip:''Flips the copy on the left half of the UV.''}", Float) = 0
+        [HideInInspector] s_end_Main3rdDecal ("", Float) = 0
+        [HideInInspector] s_start_Main3rdDissolve ("Dissolve--{tooltip:''Eats the layer away by a mask, across the UV or across the model, with a glowing edge.''}", Float) = 0
+        [VixForgeVectorToSliders(Mode, p0, p3, Shape, p0, p1, Border, p0, p1, Blur, p0, p1)] _Main3rdDissolveParams ("Settings--{tooltip:''How the layer dissolves.'',tooltips:[''0 is off. 1 follows Mask, 2 runs across the UV, 3 runs across the model.'',''0 grows from Position, 1 sweeps along a line.'',''Where the edge sits.'',''How soft the edge is.'']}", Vector) = (0, 0, 0.5, 0.1)
+        _Main3rdDissolvePos ("Position--{tooltip:''Where the dissolve starts: a UV point in X and Y for UV mode, or a point or direction on the model for model mode. W turns the line in UV mode.''}", Vector) = (0, 0, 0, 0)
+        [VixForgesRGBWarning][VixForgeTextureKeyword(VF_TEX_MAIN3RDDISSOLVEMASK)] _Main3rdDissolveMask ("Mask--{tooltip:''The mask that Mode 1 follows, read from the red channel.''}", 2D) = "white" {}
+        [VixForgesRGBWarning][VixForgeTextureKeyword(VF_TEX_MAIN3RDDISSOLVENOISEMASK)] _Main3rdDissolveNoiseMask ("Noise--{tooltip:''Roughens the edge. Grey leaves it smooth.''}", 2D) = "gray" {}
+        [VixForgeVectorLabel(Scroll X, Scroll Y)] _Main3rdDissolveNoiseMask_ScrollRotate ("Noise Scroll--{tooltip:''Slides the noise, forever.''}", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _Main3rdDissolveNoiseMask_ScrollRotate_Ph ("", Vector) = (0, 0, 0, 0)
+        _Main3rdDissolveNoiseStrength ("Noise Strength--{tooltip:''How far the noise moves the edge.''}", Float) = 0.1
+        [HDR] _Main3rdDissolveColor ("Edge Color--{tooltip:''The glow along the dissolving edge.''}", Color) = (1, 1, 1, 1)
+        [HideInInspector] s_end_Main3rdDissolve ("", Float) = 0
         [HideInInspector] m_end_Main3rd ("", Float) = 0
         //endex
 
@@ -382,6 +544,26 @@ Shader "VixForge/World Fur"
         [Enum(Bass,0,Low Mid,1,High Mid,2,Treble,3,Volume,4,Peak Hold,5)] _AL_Band_Detail ("Band--{condition_show:(_UseAudioLink==1),tooltip:''Which part of the music the detail raises with.''}", Float) = 2
         _AL_Detail_Mod ("Raise--{condition_show:(_UseAudioLink==1),tooltip:''How far the beat pushes the detail up.''}", Range(0,1)) = 0.0
         _Det_UV_Tiling ("UV Tiling--{condition_show:(_UseDetailNormal==1),tooltip:''How many times the detail map repeats across the surface. Higher is finer grain.''}", Float) = 1.0
+        [HideInInspector] s_start_DetailTexture ("Detail Texture--{tooltip:''A tiled colour detail over the Albedo, the colour partner of the detail normal map. Mid grey leaves your colour alone; lighter and darker areas brighten and darken it.''}", Float) = 0
+        [VixForgeTextureEnables(_UseDetailNormal)][VixForgesRGBWarning(gamma)][VixForgeTextureKeyword(VF_TEX_DETAILTEX)] _DetailTex ("Texture--{tooltip:''The colour detail. Mid grey changes nothing, so a grey-based grain map adds texture without shifting your colour.''}", 2D) = "gray" {}
+        _DetailTint ("Tint--{tooltip:''Multiplies the detail texture.''}", Color) = (1, 1, 1, 1)
+        _DetailTexIntensity ("Intensity--{tooltip:''How strongly the detail shows. 0 hides it, and above 1 pushes it harder.''}", Range(0, 10)) = 1
+        _AL_DetailTex_Mod ("Beat Raise--{condition_show:(_UseAudioLink==1),tooltip:''How far the beat pushes Intensity up. It follows the Band of Micro Detail above.''}", Range(0, 1)) = 0
+        _DetailBrightness ("Brightness--{tooltip:''Brightens or darkens the detail before it is applied.''}", Range(0, 2)) = 1
+        [VixForgeWideEnum(UV0, 0, UV1, 1)] _DetailTexUV ("UV--{tooltip:''Which UV set the detail texture follows.''}", Float) = 0
+        [VixForgeVector2] _DetailTexPan ("Panning--{tooltip:''Slides the detail texture across the surface, forever. 0 keeps it still.''}", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _DetailTexPan_Ph ("", Vector) = (0, 0, 0, 0)
+        [VixForgeWideEnum(Off, 0, R, 1, G, 2, B, 3, A, 4)] _DetailTexGlobalMask ("Global Mask--{tooltip:''Lets a channel of the Global Mask shape where the detail texture shows. Off ignores it.''}", Float) = 0
+        [VixForgeWideEnum(Add, 7, Subtract, 1, Multiply, 2, Divide, 3, Min, 4, Max, 5, Average, 6, Replace, 0)] _DetailTexGlobalMaskBlendType ("Global Mask Blend--{condition_show:(_DetailTexGlobalMask>0),tooltip:''How the Global Mask combines with the red channel of the Detail Mask.''}", Float) = 2
+        [HideInInspector] s_end_DetailTexture ("", Float) = 0
+        [HideInInspector] s_start_DetailMask ("Detail Mask--{tooltip:''Where the detail shows: red for the detail texture, green for the detail normal map.''}", Float) = 0
+        [VixForgesRGBWarning][VixForgeRGBAPacker(R Texture Mask, G Normal Mask, B Nothing, A Nothing, Linear, false)][VixForgeTextureKeyword(VF_TEX_DETAILMASK)] _DetailMask ("Mask--{tooltip:''Red limits the detail texture and green limits the detail normal map. White shows them everywhere.''}", 2D) = "white" {}
+        [VixForgeWideEnum(UV0, 0, UV1, 1)] _DetailMaskUV ("UV--{tooltip:''Which UV set the mask follows.''}", Float) = 0
+        [VixForgeVector2] _DetailMaskPan ("Panning--{tooltip:''Slides the mask across the surface, forever. 0 keeps it still.''}", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _DetailMaskPan_Ph ("", Vector) = (0, 0, 0, 0)
+        [VixForgeWideEnum(Off, 0, R, 1, G, 2, B, 3, A, 4)] _DetailNormalGlobalMask ("Normal Global Mask--{tooltip:''Lets a channel of the Global Mask shape where the detail normal map shows. Off ignores it.''}", Float) = 0
+        [VixForgeWideEnum(Add, 7, Subtract, 1, Multiply, 2, Divide, 3, Min, 4, Max, 5, Average, 6, Replace, 0)] _DetailNormalGlobalMaskBlendType ("Normal Global Mask Blend--{condition_show:(_DetailNormalGlobalMask>0),tooltip:''How the Global Mask combines with the green channel of the Detail Mask.''}", Float) = 2
+        [HideInInspector] s_end_DetailMask ("", Float) = 0
         [HideInInspector] s_end_tog_UseDetailNormal ("", Float) = 0
         [HideInInspector] m_end_norm_detail ("", Float) = 0
         //endex
@@ -525,11 +707,14 @@ Shader "VixForge/World Fur"
         _ShadowBorderRange ("Width--{tooltip:''How far the band reaches into the shadow.''}", Range(0, 1)) = 0.08
         [HideInInspector] s_end_ml_border ("", Float) = 0
         [HideInInspector] s_start_ml_map ("Shadow Map", Float) = 0
-        [VixForgeWideEnum(Strength, 0, Flat, 1)] _ShadowMaskType ("Map Type--{tooltip:''Strength fades the shadow where the map is dark. Flat swaps in a flat shadow facing forward where the map is dark, which suits faces.''}", Float) = 0
-        [VixForgesRGBWarning][VixForgeTextureKeyword(VF_TEX_SHADOWSTRENGTHMASK)] _ShadowStrengthMask ("Map--{tooltip:''Reads the red channel. White keeps the shading as set, and black fades it or swaps in the flat shadow.''}", 2D) = "white" {}
+        [VixForgeWideEnum(Strength, 0, Flat, 1, SDF, 2)] _ShadowMaskType ("Map Type--{tooltip:''Strength fades the shadow where the map is dark. Flat swaps in a flat shadow facing forward where the map is dark, which suits faces. SDF reads a face shadow map, so the shadow line on a face sweeps cleanly across it as the light turns, the way anime faces are drawn.''}", Float) = 0
+        [VixForgeHelpbox] _ShadowSDF_Attribution ("SDF works like the SDF face shadow in lilToon, by lilxyzw, with the same map channels. Click for github.com/lilxyzw/lilToon--{condition_show:(_ShadowMaskType==2),onClick:{type:URL,data:https://github.com/lilxyzw/lilToon}}", Float) = 0
+        [VixForgesRGBWarning][VixForgeTextureKeyword(VF_TEX_SHADOWSTRENGTHMASK)] _ShadowStrengthMask ("Map--{tooltip:''Strength and Flat read the red channel: white keeps the shading as set, and black fades it or swaps in the flat shadow. SDF reads all four: red holds the face shadow for light from the Face Side, green for light from the other side, blue at black uses the face shadow and at white keeps the normal shading, and alpha sets the shadow strength.''}", 2D) = "white" {}
         [VixForgeWideEnum(UV0, 0, UV1, 1)] _ShadowStrengthMaskUV ("Map UV--{tooltip:''Which UV set the map reads.''}", Float) = 0
         _ShadowFlatBorder ("Flat Border--{condition_show:(_ShadowMaskType==1),tooltip:''Where the flat shadow starts.''}", Range(-2, 2)) = 1
-        _ShadowFlatBlur ("Flat Blur--{condition_show:(_ShadowMaskType==1),tooltip:''How soft the flat shadow's edge is.''}", Range(0.001, 2)) = 1
+        _ShadowFlatBlur ("Flat Blur--{condition_show:(_ShadowMaskType>=1),tooltip:''Flat: how soft the flat shadow's edge is. SDF: how much the light's height counts. Lower values keep the face shadow still when the light moves up or down.''}", Range(0.001, 2)) = 1
+        [VixForgeVector3] _ShadowSDFForward ("Face Forward--{condition_show:(_ShadowMaskType==2),tooltip:''Which way the face looks, in the mesh's own space. Set SDF Face Direction (Shader Hub, Tools, Mesh Fixes) fills this in from your avatar.''}", Vector) = (0, 0, 1, 0)
+        [VixForgeVector3] _ShadowSDFRight ("Face Side--{condition_show:(_ShadowMaskType==2),tooltip:''The side of the face whose light the red channel holds, in the mesh's own space. The default is the face's own left for a mesh that faces forward along Z. Set SDF Face Direction fills this in too.''}", Vector) = (-1, 0, 0, 0)
         [HideInInspector] s_end_ml_map ("", Float) = 0
         [HideInInspector] s_start_ml_bordermap ("Shadow Border Map", Float) = 0
         [ToggleUI] _ShadowBorderMapToggle ("Enable--{tooltip:''Moves each layer's shadow per pixel with a map, like ambient occlusion pulling shadow into creases.''}", Float) = 0
@@ -2185,7 +2370,7 @@ Shader "VixForge/World Fur"
         //endex
 
         //ifex _OutlineRipples==0
-        [HideInInspector] m_start_outline_ripples ("Silhouette Ripples--{condition_show:(_UseOutline==1 || _UseOutline2==1),reference_property:_OutlineRipples,tooltip:''Rings that peel off the outline and travel outward, fading as they go, like sound waves or heat coming off the surface. They come from the outermost outline that is on.''}", Float) = 0
+        [HideInInspector] m_start_outline_ripples ("Silhouette Ripples--{reference_property:_OutlineRipples,tooltip:''Rings that peel off the outline and travel outward, fading as they go, like sound waves or heat coming off the surface. They come from the outermost outline that is on.''}", Float) = 0
         [HideInInspector][ToggleUI] _OutlineRipples ("Enable", Float) = 0
         //ifex _OutlineRipples==0
         [HDR] _OutlineRippleColor ("Color--{tooltip:''The colour of the rings. Its alpha sets how strong they are.''}", Color) = (1,1,1,1)
@@ -2204,7 +2389,7 @@ Shader "VixForge/World Fur"
         //endex
 
         //ifex _OutlineInk==0
-        [HideInInspector] m_start_outline_ink ("Ink Weight--{condition_show:(_UseOutline==1 || _UseOutline2==1),reference_property:_OutlineInk,tooltip:''Draws the outline the way an inker would: heavier where the surface turns away from the light and lighter where the light hits it. It follows the main light, nearby point lights, light probes and Light Volumes, so the weight shifts as the object moves past a lamp.''}", Float) = 0
+        [HideInInspector] m_start_outline_ink ("Ink Weight--{reference_property:_OutlineInk,tooltip:''Draws the outline the way an inker would: heavier where the surface turns away from the light and lighter where the light hits it. It follows the main light, nearby point lights, light probes and Light Volumes, so the weight shifts as the object moves past a lamp.''}", Float) = 0
         [HideInInspector][ToggleUI] _OutlineInk ("Enable", Float) = 0
         //ifex _OutlineInk==0
         _OutlineInkLit ("Lit Side--{tooltip:''How thick the line is where the light hits it, as a share of its Width. 0 lets it vanish in full light.''}", Range(0, 1)) = 0.4
@@ -2215,7 +2400,7 @@ Shader "VixForge/World Fur"
         //endex
 
         //ifex _OutlineBoil==0
-        [HideInInspector] m_start_outline_boil ("Line Boil--{condition_show:(_UseOutline==1 || _UseOutline2==1),reference_property:_OutlineBoil,tooltip:''The hand-drawn wobble of classic cartoons, where every frame is traced again by hand and the line never sits quite still. The outline redraws itself a few times a second, a little different each time.''}", Float) = 0
+        [HideInInspector] m_start_outline_boil ("Line Boil--{reference_property:_OutlineBoil,tooltip:''The hand-drawn wobble of classic cartoons, where every frame is traced again by hand and the line never sits quite still. The outline redraws itself a few times a second, a little different each time.''}", Float) = 0
         [HideInInspector][ToggleUI] _OutlineBoil ("Enable", Float) = 0
         //ifex _OutlineBoil==0
         _OutlineBoilAmt ("Amount--{tooltip:''How much the line wobbles. Near 1 it breaks into a sketchy, broken line in places.''}", Range(0, 1)) = 0.4
@@ -2227,7 +2412,7 @@ Shader "VixForge/World Fur"
         //endex
 
         //ifex _OutlineSmear==0
-        [HideInInspector] m_start_outline_smear ("Velocity Smear--{condition_show:(_UseOutline==1 || _UseOutline2==1),reference_property:_OutlineSmear,tooltip:''When the object moves, its outline streaks out behind it like the speed lines in an anime, and snaps back when it stops. An Udon script has to set Velocity below, because the shader cannot see the object move.''}", Float) = 0
+        [HideInInspector] m_start_outline_smear ("Velocity Smear--{reference_property:_OutlineSmear,tooltip:''When the object moves, its outline streaks out behind it like the speed lines in an anime, and snaps back when it stops. An Udon script has to set Velocity below, because the shader cannot see the object move.''}", Float) = 0
         [HideInInspector][ToggleUI] _OutlineSmear ("Enable", Float) = 0
         //ifex _OutlineSmear==0
         [VixForgeVectorLabel(X, Y, Z)] _WG_Velocity ("Velocity--{tooltip:''How fast the object is moving, in metres per second, along its own right, up and forward axes.'',tooltips:[''Speed along the object's right axis, in metres per second.'',''Speed along its up axis.'',''Speed along its forward axis.'']}", Vector) = (0, 0, 0, 0)
@@ -3751,21 +3936,19 @@ Shader "VixForge/World Fur"
         
         [HideInInspector] m_end_al_lobe_grp ("", Float) = 0
 
-        // STAGE & DMX LIGHTING
         [HideInInspector] m_rendering ("RENDERING--{button_help:{action:{type:URL,data:https://vixencreations.github.io/VixenToolBox/shaderdocs.html#rendering}},tooltip:''Models must be triangles. If yours looks torn into triangles or shredded, select the model file, open Model Import Settings, turn OFF Keep Quads and hit Apply.''}", Float) = 0
+        [HideInInspector] m_start_render_faces ("Sides & Depth--{tooltip:''Which sides of the mesh draw, and how it sorts against what is already on screen.''}", Float) = 0
         [Enum(UnityEngine.Rendering.CullMode)] _CullMode ("Cull--{tooltip:''Which sides of your mesh get drawn. Back is normal. Off draws both, for flat pieces like skirts and wings that you can see from either side.''}", Float) = 2
+        [Toggle] _FlipBackfaceNormals ("Flip Backface Normals--{tooltip:''Lights the back of each face as its own side, so single-sided pieces like hair cards, skirts or wings shade right from behind. Use it with Cull set to Off.''}", Float) = 0
         [Enum(UnityEngine.Rendering.CompareFunction)] _ZTest ("Depth Test--{tooltip:''How this decides whether it is in front of what is already drawn. Leave it alone unless you want to show through walls.''}", Float) = 4
-        [VixForgeWideEnum(None,0,Alpha,1,Blue,2,BA,3,Green,4,GA,5,GB,6,GBA,7,Red,8,RA,9,RB,10,RBA,11,RG,12,RGA,13,RGB,14,RGBA,15)] _ColorMask ("Color Mask--{tooltip:''Which colour channels get written at all. Leave it alone unless you are building something unusual.''}", Float) = 15
+        [Enum(Off,0,On,1)] _ZClip ("Z Clip--{tooltip:''Whether the far edge of the view cuts the mesh off. Leave it on.''}", Float) = 1
         _OffsetFactor ("Offset Factor--{tooltip:''Pushes the mesh toward or away from the camera in depth only, without moving it. Use it to stop two surfaces sitting in the same place from flickering.''}", Range(-10,10)) = 0
         _OffsetUnits ("Offset Units--{tooltip:''The fixed part of that same push. Small numbers go a long way.''}", Range(-100,100)) = 0
-        [Enum(Off,0,On,1)] _ZClip ("Z Clip--{tooltip:''Whether the far edge of the view cuts the mesh off. Leave it on.''}", Float) = 1
-        [Toggle] _AlphaToMask ("Alpha To Coverage--{tooltip:''Smooths the edges of cutout transparency instead of leaving them jagged. Costs nothing and usually looks better.''}", Float) = 0
-        [Enum(Classic,0,Fast,1)] _HashMode ("Noise Pattern--{tooltip:''Classic keeps random patterns like glitch slices, fracture and car paint flakes exactly as they are. Fast builds them with cheaper maths, so a locked material is a little lighter to draw, but every pattern comes out in a new arrangement.''}", Float) = 0
-        [VixForgeWideEnum(Classic, 0, Rec.709, 1)] _LumaRec709 ("Luma--{tooltip:''How colours are weighed when something fades them toward grey, like Saturation, glitter, Tattoo ageing and the music colour. Classic keeps your current look. Rec.709 matches how bright each colour really is, so blues fade darker and greens lighter.''}", Float) = 0
-        [ToggleUI] _SharedClock ("Shared Clock--{tooltip:''Runs every moving effect on the clock VRChat shares with everyone in the instance, so scrolling, spinning and pulsing patterns sit at the same point for every player. Off keeps each player on their own clock.''}", Float) = 0
-        [DoNotAnimate][HideInInspector] Instancing ("Instancing--{tooltip:''Draws every copy of this material in one go when the same material sits on lots of separate meshes, which can be much faster. It does nothing on a skinned mesh. Leave it off unless you reuse one material across many separate meshes, because turning it on makes the shader build the extra versions instancing needs.''}", Float) = 0
+        [HideInInspector] m_end_render_faces ("", Float) = 0
 
         [HideInInspector] m_start_blending ("Blending", Float) = 0
+        [Toggle] _AlphaToMask ("Alpha To Coverage--{tooltip:''Smooths the edges of cutout transparency instead of leaving them jagged. Costs nothing and usually looks better.''}", Float) = 0
+        [VixForgeWideEnum(None,0,Alpha,1,Blue,2,BA,3,Green,4,GA,5,GB,6,GBA,7,Red,8,RA,9,RB,10,RBA,11,RG,12,RGA,13,RGB,14,RGBA,15)] _ColorMask ("Color Mask--{tooltip:''Which colour channels get written at all. Leave it alone unless you are building something unusual.''}", Float) = 15
         [HideInInspector] _AlphaForceOpaque ("Force Opaque Alpha", Float) = 1
         [Enum(UnityEngine.Rendering.BlendOp)] _BlendOp ("RGB Blend Op--{tooltip:''How the material combines with what is already on screen. Rendering Mode already sets sensible values, so leave these alone unless you need a specific blend.''}", Float) = 0
         [Enum(UnityEngine.Rendering.BlendMode)] _SrcBlend ("RGB Source--{tooltip:''How your colour is mixed with what is behind it. Part of the Rendering Mode above, so only touch it if you are building a blend by hand.''}", Float) = 1
@@ -3784,6 +3967,7 @@ Shader "VixForge/World Fur"
         _StencilReadMask ("Read Mask--{tooltip:''Which bits of the stencil the test is allowed to look at.''}", Range(0,255)) = 255
         _StencilWriteMask ("Write Mask--{tooltip:''Which bits of the stencil this is allowed to change.''}", Range(0,255)) = 255
         [HideInInspector] m_end_stencil ("", Float) = 0
+
         [HideInInspector] m_start_shadowdepth ("Shadow & Depth--{tooltip:''How this material draws its shadow, and how solid it looks to effects that read the scene depth, such as fluids, soft particles and depth fog. Both come from the same draw.''}", Float) = 0
         [ToggleUI] _ShadowMatch ("Match Rendering--{tooltip:''Keeps these settings following Cull and Offset above, with Depth Write on and Depth Test at LessEqual, which is how every material has always drawn its shadow. Turn it off to set them yourself.''}", Float) = 1
         [Enum(UnityEngine.Rendering.CullMode)] _ShadowCull ("Cull--{condition_show:(_ShadowMatch==0),tooltip:''Which sides of your mesh cast a shadow and count as solid to depth effects. Match it to Cull above if you draw both sides, or effects behind a thin piece will show through it.''}", Float) = 2
@@ -3792,8 +3976,15 @@ Shader "VixForge/World Fur"
         _ShadowOffsetFactor ("Offset Factor--{condition_show:(_ShadowMatch==0),tooltip:''Pushes the depth this material leaves behind toward the camera with a negative value, or away with a positive one, without moving the mesh. A small negative value stops a depth effect showing through a surface it sits just behind. Too far and its shadow starts to look wrong.''}", Range(-10,10)) = 0
         _ShadowOffsetUnits ("Offset Units--{condition_show:(_ShadowMatch==0),tooltip:''The fixed part of that same push. Small numbers go a long way.''}", Range(-100,100)) = 0
         [HideInInspector] m_end_shadowdepth ("", Float) = 0
-        [Toggle] _FlipBackfaceNormals ("Flip Backface Normals--{tooltip:''Lights the back of each face as its own side, so single-sided pieces like hair cards, skirts or wings shade right from behind. Use it with Cull set to Off.''}", Float) = 0
+
+        [HideInInspector] m_start_render_general ("General--{tooltip:''Choices for the whole material: how its patterns are built, how colours fade to grey, which clock moving effects follow, fog and GPU instancing.''}", Float) = 0
+        [Enum(Classic,0,Fast,1)] _HashMode ("Noise Pattern--{tooltip:''Classic keeps random patterns like glitch slices, fracture and car paint flakes exactly as they are. Fast builds them with cheaper maths, so a locked material is a little lighter to draw, but every pattern comes out in a new arrangement.''}", Float) = 0
+        [VixForgeWideEnum(Classic, 0, Rec.709, 1)] _LumaRec709 ("Luma--{tooltip:''How colours are weighed when something fades them toward grey, like Saturation, glitter, Tattoo ageing and the music colour. Classic keeps your current look. Rec.709 matches how bright each colour really is, so blues fade darker and greens lighter.''}", Float) = 0
+        [ToggleUI] _SharedClock ("Shared Clock--{tooltip:''Runs every moving effect on the clock VRChat shares with everyone in the instance, so scrolling, spinning and pulsing patterns sit at the same point for every player. Off keeps each player on their own clock.''}", Float) = 0
         [Toggle] _IgnoreFog ("Ignore Fog--{tooltip:''Keep your own colour in a foggy world instead of fading into the fog with everything else.''}", Float) = 0
+        [DoNotAnimate][HideInInspector] Instancing ("Instancing--{tooltip:''Draws every copy of this material in one go when the same material sits on lots of separate meshes, which can be much faster. It does nothing on a skinned mesh. Leave it off unless you reuse one material across many separate meshes, because turning it on makes the shader build the extra versions instancing needs.''}", Float) = 0
+        [HideInInspector] m_end_render_general ("", Float) = 0
+
 
         [HideInInspector] m_debugtools ("DEBUG TOOLS--{tooltip:''Views that show you what the shader is doing. Set them back to Off before you upload.''}", Float) = 0
 
@@ -4121,15 +4312,26 @@ Shader "VixForge/World Fur"
             #pragma shader_feature_local VF_TEX_GREENTEXTURE
             #pragma shader_feature_local VF_TEX_BLUETEXTURE
             #pragma shader_feature_local VF_TEX_ALPHATEXTURE
+            #pragma shader_feature_local VF_TEX_RGBNORMALR
+            #pragma shader_feature_local VF_TEX_RGBNORMALG
+            #pragma shader_feature_local VF_TEX_RGBNORMALB
+            #pragma shader_feature_local VF_TEX_RGBNORMALA
+            #pragma shader_feature_local VF_TEX_RGBAMETALLICMAPS
+            #pragma shader_feature_local VF_TEX_RGBASMOOTHNESSMAPS
             #pragma shader_feature_local VF_MAIN2ND
             #pragma shader_feature_local VF_TEX_MAIN2NDTEX
             #pragma shader_feature_local VF_TEX_MAIN2NDBLENDMASK
             #pragma shader_feature_local VF_MAIN3RD
             #pragma shader_feature_local VF_TEX_MAIN3RDTEX
             #pragma shader_feature_local VF_TEX_MAIN3RDBLENDMASK
+            #pragma shader_feature_local VF_TEX_MAIN2NDDISSOLVEMASK
+            #pragma shader_feature_local VF_TEX_MAIN2NDDISSOLVENOISEMASK
+            #pragma shader_feature_local VF_TEX_MAIN3RDDISSOLVEMASK
+            #pragma shader_feature_local VF_TEX_MAIN3RDDISSOLVENOISEMASK
             #pragma shader_feature_local VF_TEX_COLORADJUSTMASK
             #pragma shader_feature_local VF_TEX_MAINTINT
             #pragma shader_feature_local VF_TEX_GRADATION
+            #pragma shader_feature_local VF_TEX_GRADATION2
             #pragma shader_feature_local VF_GHOST
             #pragma shader_feature_local VF_HOLO
             #pragma shader_feature_local VF_TEX_HOLORAMP
@@ -4142,6 +4344,8 @@ Shader "VixForge/World Fur"
             #pragma shader_feature_local VF_TEX_DISSOLVEMASK
             #pragma shader_feature_local VF_TEX_DECALMASK
             #pragma shader_feature_local VF_TEX_DETAILNORMALMAP
+            #pragma shader_feature_local VF_TEX_DETAILTEX
+            #pragma shader_feature_local VF_TEX_DETAILMASK
             #pragma shader_feature_local VF_TEX_EMISSIONMAP
             #pragma shader_feature_local VF_TEX_EMISSIONMAP2
             #pragma shader_feature_local VF_TEX_EMISSIONMAP3
@@ -4305,15 +4509,26 @@ Shader "VixForge/World Fur"
             #pragma shader_feature_local VF_TEX_GREENTEXTURE
             #pragma shader_feature_local VF_TEX_BLUETEXTURE
             #pragma shader_feature_local VF_TEX_ALPHATEXTURE
+            #pragma shader_feature_local VF_TEX_RGBNORMALR
+            #pragma shader_feature_local VF_TEX_RGBNORMALG
+            #pragma shader_feature_local VF_TEX_RGBNORMALB
+            #pragma shader_feature_local VF_TEX_RGBNORMALA
+            #pragma shader_feature_local VF_TEX_RGBAMETALLICMAPS
+            #pragma shader_feature_local VF_TEX_RGBASMOOTHNESSMAPS
             #pragma shader_feature_local VF_MAIN2ND
             #pragma shader_feature_local VF_TEX_MAIN2NDTEX
             #pragma shader_feature_local VF_TEX_MAIN2NDBLENDMASK
             #pragma shader_feature_local VF_MAIN3RD
             #pragma shader_feature_local VF_TEX_MAIN3RDTEX
             #pragma shader_feature_local VF_TEX_MAIN3RDBLENDMASK
+            #pragma shader_feature_local VF_TEX_MAIN2NDDISSOLVEMASK
+            #pragma shader_feature_local VF_TEX_MAIN2NDDISSOLVENOISEMASK
+            #pragma shader_feature_local VF_TEX_MAIN3RDDISSOLVEMASK
+            #pragma shader_feature_local VF_TEX_MAIN3RDDISSOLVENOISEMASK
             #pragma shader_feature_local VF_TEX_COLORADJUSTMASK
             #pragma shader_feature_local VF_TEX_MAINTINT
             #pragma shader_feature_local VF_TEX_GRADATION
+            #pragma shader_feature_local VF_TEX_GRADATION2
             #pragma shader_feature_local VF_GHOST
             #pragma shader_feature_local VF_HOLO
             #pragma shader_feature_local VF_TEX_HOLORAMP
@@ -4325,6 +4540,8 @@ Shader "VixForge/World Fur"
             #pragma shader_feature_local VF_TEX_DISSOLVEMASK
             #pragma shader_feature_local VF_TEX_DECALMASK
             #pragma shader_feature_local VF_TEX_DETAILNORMALMAP
+            #pragma shader_feature_local VF_TEX_DETAILTEX
+            #pragma shader_feature_local VF_TEX_DETAILMASK
             #pragma shader_feature_local VF_TEX_EMISSIONMAP
             #pragma shader_feature_local VF_TEX_EMISSIONMAP2
             #pragma shader_feature_local VF_TEX_EMISSIONMAP3
@@ -4887,21 +5104,34 @@ Shader "VixForge/World Fur"
             #pragma shader_feature_local VF_TEX_GREENTEXTURE
             #pragma shader_feature_local VF_TEX_BLUETEXTURE
             #pragma shader_feature_local VF_TEX_ALPHATEXTURE
+            #pragma shader_feature_local VF_TEX_RGBNORMALR
+            #pragma shader_feature_local VF_TEX_RGBNORMALG
+            #pragma shader_feature_local VF_TEX_RGBNORMALB
+            #pragma shader_feature_local VF_TEX_RGBNORMALA
+            #pragma shader_feature_local VF_TEX_RGBAMETALLICMAPS
+            #pragma shader_feature_local VF_TEX_RGBASMOOTHNESSMAPS
             #pragma shader_feature_local VF_MAIN2ND
             #pragma shader_feature_local VF_TEX_MAIN2NDTEX
             #pragma shader_feature_local VF_TEX_MAIN2NDBLENDMASK
             #pragma shader_feature_local VF_MAIN3RD
             #pragma shader_feature_local VF_TEX_MAIN3RDTEX
             #pragma shader_feature_local VF_TEX_MAIN3RDBLENDMASK
+            #pragma shader_feature_local VF_TEX_MAIN2NDDISSOLVEMASK
+            #pragma shader_feature_local VF_TEX_MAIN2NDDISSOLVENOISEMASK
+            #pragma shader_feature_local VF_TEX_MAIN3RDDISSOLVEMASK
+            #pragma shader_feature_local VF_TEX_MAIN3RDDISSOLVENOISEMASK
             #pragma shader_feature_local VF_TEX_COLORADJUSTMASK
             #pragma shader_feature_local VF_TEX_MAINTINT
             #pragma shader_feature_local VF_TEX_GRADATION
+            #pragma shader_feature_local VF_TEX_GRADATION2
             #pragma shader_feature_local VF_TEX_DISSOLVENOISE
             #pragma shader_feature_local VF_TEX_DISSOLVETO
             #pragma shader_feature_local VF_TEX_DISSOLVEDETAIL
             #pragma shader_feature_local VF_TEX_DISSOLVEMASK
             #pragma shader_feature_local VF_TEX_DECALMASK
             #pragma shader_feature_local VF_TEX_DETAILNORMALMAP
+            #pragma shader_feature_local VF_TEX_DETAILTEX
+            #pragma shader_feature_local VF_TEX_DETAILMASK
             #pragma shader_feature_local VF_TEX_EMISSIONMAP
             #pragma shader_feature_local VF_TEX_EMISSIONMAP2
             #pragma shader_feature_local VF_TEX_EMISSIONMAP3
@@ -6631,15 +6861,26 @@ Shader "VixForge/World Fur"
             #pragma shader_feature_local VF_TEX_GREENTEXTURE
             #pragma shader_feature_local VF_TEX_BLUETEXTURE
             #pragma shader_feature_local VF_TEX_ALPHATEXTURE
+            #pragma shader_feature_local VF_TEX_RGBNORMALR
+            #pragma shader_feature_local VF_TEX_RGBNORMALG
+            #pragma shader_feature_local VF_TEX_RGBNORMALB
+            #pragma shader_feature_local VF_TEX_RGBNORMALA
+            #pragma shader_feature_local VF_TEX_RGBAMETALLICMAPS
+            #pragma shader_feature_local VF_TEX_RGBASMOOTHNESSMAPS
             #pragma shader_feature_local VF_MAIN2ND
             #pragma shader_feature_local VF_TEX_MAIN2NDTEX
             #pragma shader_feature_local VF_TEX_MAIN2NDBLENDMASK
             #pragma shader_feature_local VF_MAIN3RD
             #pragma shader_feature_local VF_TEX_MAIN3RDTEX
             #pragma shader_feature_local VF_TEX_MAIN3RDBLENDMASK
+            #pragma shader_feature_local VF_TEX_MAIN2NDDISSOLVEMASK
+            #pragma shader_feature_local VF_TEX_MAIN2NDDISSOLVENOISEMASK
+            #pragma shader_feature_local VF_TEX_MAIN3RDDISSOLVEMASK
+            #pragma shader_feature_local VF_TEX_MAIN3RDDISSOLVENOISEMASK
             #pragma shader_feature_local VF_TEX_COLORADJUSTMASK
             #pragma shader_feature_local VF_TEX_MAINTINT
             #pragma shader_feature_local VF_TEX_GRADATION
+            #pragma shader_feature_local VF_TEX_GRADATION2
             #pragma shader_feature_local VF_TEX_DISSOLVENOISE
             #pragma shader_feature_local VF_TEX_DISSOLVETO
             #pragma shader_feature_local VF_TEX_DISSOLVEDETAIL
