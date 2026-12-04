@@ -9052,5 +9052,5 @@ Shader "VixenWear/Latex Ultra"
     }
 
     CustomEditor "VixenWearLatexEditor"
-    FallBack "Standard"
+    FallBack Off
 }

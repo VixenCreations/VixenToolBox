@@ -756,6 +756,7 @@
         // Every layer packs its uniforms the same way. The one parameter is the property prefix, so
         // _MatCap gives layer 1 and _MatCap2 gives layer 2, and the AudioLink names fall out of the
         // same paste. Do not hand-expand this: five copies is exactly the drift the rebuild removed.
+        //KSOEvaluateMacro
         #define VF_MC_PACK(L, P) \
             L.src = P##_Src; L.proj = P##_Proj; L.zoom = P##_Zoom; L.rot = P##_Rot; \
             L.freeze = P##_Freeze; L.nrmFollow = P##_NrmFollow; L.nrmSrc = P##_NrmSrc; \

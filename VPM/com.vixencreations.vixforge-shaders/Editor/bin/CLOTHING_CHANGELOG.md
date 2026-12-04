@@ -6,6 +6,21 @@
 Version history for the Clothing Pro shader. Clothing Pro is a companion to Latex Ultra and Toon: it shares the same lighting stack and toolkit, so that shared part tracks the Latex Ultra changelog. The inspector and its tools keep their own.
 
 ***
+## [2.11.0] - 2026-12-04
+
+*Uploads get lighter, and Fabric Touch keeps its smooth Press dent after a lock.*
+
+### Heads up
+
+* **Unlock and lock your materials again.** A material you locked before this update keeps its old locked shader, so it keeps the extra code this update removes. Press **Unlock All Materials** at the top of the Hub, then **Lock All Materials**, or just upload, which locks them for you
+
+### Fixed
+
+* Locked materials no longer bring Unity's **Standard** shader into your upload. Nothing used it, but every player who loaded your avatar or world had to load it too
+* **Fabric Touch** keeps its smooth **Press** dent after you lock. Locking used to drop the tessellation the dent needs, so the dent was only as smooth as the mesh
+* **Tessellation Detail** now shows while **Fabric Touch** can press, so you can turn it up for a smoother dent as the **Press** tooltip says
+
+***
 ## [2.10.1] - 2026-11-29
 
 *RGBA Color Masking and the colour layers catch up with Poiyomi and lilToon, faces can take an SDF shadow, Color Grading can follow the clock, and the outline effects stay in view while the outlines are off.*

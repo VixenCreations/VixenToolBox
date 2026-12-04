@@ -6,29 +6,36 @@ public static class VixForgeTessellationGate
 {
     private const string Property = "Tessellation_Enabled";
 
-    private static readonly string[] Related =
-    {
-        "_Disp_Str", "_UseVRSL", "_VRSL_Intensity", "_VRSL_Geo_Warp", "_UseAudioLink", "_UseVtxKinetic",
-        "_Vtx_Pump_Str", "_Vtx_AutoCorr_Str", "_Vtx_Pump_EQ", "_UseGoo", "_Goo_Strength", "_Goo_Warp",
-        "_Goo_Oobleck", "_WG_Motion", "_WG_Land", "_UseTouch", "_Tess_Detail", "_Touch_Native",
-        "_Touch0", "_Touch1", "_Touch2", "_Touch3"
-    };
-
     public static bool Needed(Material m)
     {
-        foreach (string n in Related)
-        {
-            if (!m.HasProperty(n)) continue;
-            string tag = m.GetTag(n + "Animated", false, "");
-            if (tag != "" && tag != "0") return true;
-        }
-        if (Mathf.Abs(F(m, "_Disp_Str")) > 1e-4f) return true;
-        if (F(m, "_UseVRSL") > 0.5f && Mathf.Abs(F(m, "_VRSL_Intensity")) > 1e-4f && Mathf.Abs(F(m, "_VRSL_Geo_Warp")) > 1e-4f) return true;
-        if (F(m, "_UseAudioLink") > 0.5f && F(m, "_UseVtxKinetic") > 0.5f
-            && (F(m, "_Vtx_Pump_Str") > 1e-4f || F(m, "_Vtx_AutoCorr_Str") > 1e-4f || V(m, "_Vtx_Pump_EQ").x > 1e-4f)) return true;
-        if (F(m, "_UseGoo") > 0.5f) return true;
-        if (F(m, "_UseTouch") > 0.5f && F(m, "_Tess_Detail") > 0.001f) return true;
+        if (Could(m, "_Disp_Str", v => Mathf.Abs(v) > 1e-4f)) return true;
+        if (On(m, "_UseVRSL") && Could(m, "_VRSL_Intensity", v => Mathf.Abs(v) > 1e-4f)
+            && Could(m, "_VRSL_Geo_Warp", v => Mathf.Abs(v) > 1e-4f)) return true;
+        if (On(m, "_UseAudioLink") && On(m, "_UseVtxKinetic")
+            && (Could(m, "_Vtx_Pump_Str", v => v > 1e-4f) || Could(m, "_Vtx_AutoCorr_Str", v => v > 1e-4f)
+                || Animated(m, "_Vtx_Pump_EQ") || V(m, "_Vtx_Pump_EQ").x > 1e-4f)) return true;
+        if (On(m, "_UseGoo")) return true;
+        if (On(m, "_UseTouch") && Could(m, "_Tess_Detail", v => v > 0.001f)) return true;
+        if (On(m, "_UseContacts") && On(m, "_UseSheen") && Could(m, "_Fabric_Press", v => v > 1e-4f)
+            && Could(m, "_Tess_Detail", v => v > 0.001f)) return true;
         return false;
+    }
+
+    private static bool Animated(Material m, string n)
+    {
+        if (!m.HasProperty(n)) return false;
+        string tag = m.GetTag(n + "Animated", false, "");
+        return tag != "" && tag != "0";
+    }
+
+    private static bool On(Material m, string n)
+    {
+        return Animated(m, n) || F(m, n) > 0.5f;
+    }
+
+    private static bool Could(Material m, string n, System.Func<float, bool> test)
+    {
+        return Animated(m, n) || (m.HasProperty(n) && test(F(m, n)));
     }
 
     public static bool Apply(Material m)

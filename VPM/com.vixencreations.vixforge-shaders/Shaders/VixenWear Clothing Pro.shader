@@ -617,7 +617,7 @@ Shader "VixenWear/Clothing Pro"
         [Enum(Bass,0,Low Mid,1,High Mid,2,Treble,3,Volume,4,Peak Hold,5)] _AL_Band_Parallax ("Band--{condition_show:(_UseAudioLink==1),tooltip:''Which part of the music the depth moves with.''}", Float) = 0
         _AL_Paralx_Mod ("Thump--{condition_show:(_UseAudioLink==1),tooltip:''How far the beat pushes the depth.''}", Range(0,1)) = 0.0
         _Disp_Str ("Displacement Strength--{tooltip:''Pushes the surface out along its normals using your height source, so folds and seams become real geometry instead of shading. It needs a height source above. Tessellation Detail sets how finely the mesh is split to carry it.''}", Range(0,1)) = 0.0
-        _Tess_Detail ("Tessellation Detail--{condition_show:(_Disp_Str>0 || (_UseVRSL==1 && _VRSL_Intensity>0 && _VRSL_Geo_Warp>0) || (_UseAudioLink==1 && _UseVtxKinetic==1)),tooltip:''Splits each triangle into smaller ones before the surface is moved, so displacement lands smoothly instead of blocky. Higher costs more framerate, and it only spends the detail on triangles that are large on screen. Nothing moving the surface means nothing to smooth, so this only appears once something is.''}", Range(0,1)) = 0.5
+        _Tess_Detail ("Tessellation Detail--{condition_show:(_Disp_Str>0 || (_UseVRSL==1 && _VRSL_Intensity>0 && _VRSL_Geo_Warp>0) || (_UseAudioLink==1 && _UseVtxKinetic==1) || (_UseContacts==1 && _UseSheen==1 && _Fabric_Press>0)),tooltip:''Splits each triangle into smaller ones before the surface is moved, so displacement lands smoothly instead of blocky. Higher costs more framerate, and it only spends the detail on triangles that are large on screen. Nothing moving the surface means nothing to smooth, so this only appears once something is.''}", Range(0,1)) = 0.5
         [HideInInspector] m_end_surf_shape ("", Float) = 0
 
         //ifex _UseStretch==0
@@ -9583,5 +9583,5 @@ Shader "VixenWear/Clothing Pro"
     }
 
     CustomEditor "VixenWearLatexEditor"
-    FallBack "Standard"
+    FallBack Off
 }

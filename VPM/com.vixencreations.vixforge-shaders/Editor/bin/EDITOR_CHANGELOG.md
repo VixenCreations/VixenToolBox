@@ -6,6 +6,20 @@
 Version history for the material inspector and the tools that ship with it. These are the editor's own version numbers, starting at 1.0.0 when the VixForge Editor was first built. They do not track the shader releases; shader changes live in the Latex Ultra and Toon changelogs.
 
 ***
+## [2.12.0] - 2026-12-04
+
+*Locked materials load lighter: matcap settings lock in, and tessellation stays only where it can show.*
+
+### Heads up
+
+* **Unlock and lock your materials again.** A material you locked before this update keeps its old locked shader, so it keeps the extra code this update removes. Press **Unlock All Materials** at the top of the Hub, then **Lock All Materials**, or just upload, which locks them for you
+
+### Fixed
+
+* Locking keeps tessellation only when something that tessellates can turn on: **Displacement Strength**, **VRSL**, AudioLink **Vertex Displacement & Kinetics**, **Goo Effects**, **Goo Touch** or **Fabric Touch**. An animated toggle such as **AudioLink** used to keep it on every material that had one, eyes and blush included
+* Matcap layers now lock fully. Their settings stayed adjustable in a locked material, so it carried every matcap mode and procedural style, even the ones you never picked. A test body material locks 39% smaller and looks exactly the same, so each player's graphics driver has much less to compile when your avatar loads
+
+***
 ## [2.11.1] - 2026-11-29
 
 *An animated toggle can no longer get stuck after a lock.*

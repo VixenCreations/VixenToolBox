@@ -379,6 +379,53 @@
                 </div>
             </div>
             <!-- FORGE:START -->
+            <article class="glass-panel news-article w-100 mb-5" data-chips="shaders" id="forge-2026-12-04-avatars-on-latex-ultra-toon-clothing-pro">
+                <div class="news-body">
+                    <div class="news-meta">
+                        <span class="news-tag">Release Notes</span>
+                        <span class="news-tag">Latex Ultra</span>
+                        <span class="news-tag">Toon</span>
+                        <span class="news-tag">Clothing Pro</span>
+                        <span class="news-tag">Fur Pro</span>
+                        <span class="news-tag">World Surface</span>
+                        <span class="news-tag">World Fur</span>
+                        <span class="news-date">December 4, 2026</span>
+                    </div>
+
+                    <h2 class="text-glow-cyan" style="margin-top: 0;">Avatars on Latex Ultra, Toon, Clothing Pro, Fur Pro, World Surface and World Fur load without the freeze</h2>
+                    <p class="forge-intro"><em>Some of you told us that loading an avatar on our shaders froze everyone in the instance, while 5.5.0 was fine. We tracked it down: locked materials carried far more than they used, and every player had to load all of it. This release locks them much leaner.</em></p>
+                    <h3 class="text-glow-cyan">Matcaps</h3>
+                    <ul class="pledge-list">
+                        <li>Matcap layers now lock fully. A locked material used to keep every matcap mode and procedural style, even the ones you never picked.</li>
+                        <li>A test body material locks 39% smaller and looks exactly the same, so each player's graphics driver has much less to compile when your avatar loads.</li>
+                    </ul>
+                    <h3 class="text-glow-cyan">Standard shader</h3>
+                    <ul class="pledge-list">
+                        <li>Locked materials no longer bring Unity's Standard shader into your upload. Nothing used it, but every player who loaded your avatar or world had to load it too.</li>
+                    </ul>
+                    <h3 class="text-glow-cyan">Tessellation</h3>
+                    <ul class="pledge-list">
+                        <li>Locking keeps tessellation only when something that tessellates can turn on: <strong>Displacement Strength</strong>, <strong>VRSL</strong>, AudioLink <strong>Vertex Displacement &amp; Kinetics</strong>, <strong>Goo Effects</strong>, <strong>Goo Touch</strong> or <strong>Fabric Touch</strong>.</li>
+                        <li>An animated toggle such as <strong>AudioLink</strong> used to keep it on every material that had one, eyes and blush included.</li>
+                    </ul>
+                    <h3 class="text-glow-cyan">Fabric Touch</h3>
+                    <p class="forge-where">Under <strong>TOUCH</strong> on Clothing Pro.</p>
+                    <ul class="pledge-list">
+                        <li><strong>Fabric Touch</strong> keeps its smooth <strong>Press</strong> dent after you lock. Locking used to drop the tessellation the dent needs, so the dent was only as smooth as the mesh.</li>
+                        <li><strong>Tessellation Detail</strong> now shows while <strong>Fabric Touch</strong> can press, so you can turn it up for a smoother dent as the <strong>Press</strong> tooltip says.</li>
+                    </ul>
+                    <h3 class="text-glow-cyan">Before you update</h3>
+                    <ul class="pledge-list">
+                        <li>Unlock and lock your materials again. A material you locked before this update keeps its old locked shader, and with it the extra code this update removes.</li>
+                        <li>Press <strong>Unlock All Materials</strong> at the top of the Hub, then <strong>Lock All Materials</strong>, or just upload, which locks them for you.</li>
+                    </ul>
+                    <h3 class="text-glow-cyan">Where this is at</h3>
+                    <ul class="pledge-list">
+                        <li>Free in the Creator Companion through the Vixens Toolbox listing, once the release is published.</li>
+                    </ul>
+                </div>
+            </article>
+
             <article class="glass-panel news-article w-100 mb-5" data-chips="shaders" id="forge-2026-11-27-rgba-color-masking-and-two-more-colour-l">
                 <div class="news-body">
                     <div class="news-meta">

@@ -8973,5 +8973,5 @@ Shader "VixForge/World Fur"
     }
 
     CustomEditor "VixenWearLatexEditor"
-    FallBack "Standard"
+    FallBack Off
 }

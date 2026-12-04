@@ -7094,5 +7094,5 @@ Shader "VixForge/World Surface"
     }
 
     CustomEditor "VixenWearLatexEditor"
-    FallBack "Standard"
+    FallBack Off
 }

@@ -6765,5 +6765,5 @@ Shader "VixForge/Toon"
     }
 
     CustomEditor "VixenWearLatexEditor"
-    FallBack "Standard"
+    FallBack Off
 }

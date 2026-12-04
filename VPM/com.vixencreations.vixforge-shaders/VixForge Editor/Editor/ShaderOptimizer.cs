@@ -2520,10 +2520,10 @@ namespace VixForgeEditor
                 {
                     macro.name = m.Split('(')[0];
                     m = m.Remove(0, macro.name.Length + "(".Length);
-                    allArgs = m.Split(')')[0];
-                    allArgs = allArgs.Trim().Replace(" ","").Replace("\t","");
+                    string rawArgs = m.Split(')')[0];
+                    allArgs = rawArgs.Trim().Replace(" ","").Replace("\t","");
                     macro.args = allArgs.Split(',');
-                    m = m.Remove(0, allArgs.Length + ")".Length).TrimStart();
+                    m = m.Remove(0, rawArgs.Length + ")".Length).TrimStart();
                     macro.contents = m;
                 }
                 else continue;
@@ -2804,6 +2804,7 @@ namespace VixForgeEditor
                         sb.Append(newContents);
                         sb.Append(lines[i], lastParenthesis+1, lines[i].Length - lastParenthesis-1);
                         lines[i] = sb.ToString();
+                        tokens = lines[i].TrimStart().Split(new char[]{' ', '\t', '\r', '\n', '(', ')', '[', ']', '+', '-', '*', '/', '.', ',', ';', '=', '!'}, StringSplitOptions.RemoveEmptyEntries);
                     }
                 }
 
