@@ -262,6 +262,14 @@ public partial class VixenWearHub
             },
             new HubTool
             {
+                Id = "color-toggles", Title = "Color Toggles", Category = ToolCatAvatar,
+                WindowType = typeof(VixForgeColorToggles), FirstOpen = VixForgeColorToggles.Open,
+                Description = "Puts colour controls for an outfit in your avatar's menu: a hue slider, a colour palette slider, "
+                    + "brightness and colorize sliders, and on/off toggles for its effects. Tick each material you want and "
+                    + "pick its controls.",
+            },
+            new HubTool
+            {
                 Id = "skeleton-mask", Title = "Skeleton Mask", Category = ToolCatAvatar,
                 WindowType = typeof(VixForgeSkeletonMask), FirstOpen = VixForgeSkeletonMask.Open,
                 Description = "Reads your avatar's bones and draws a skeleton into the UV layout of a mesh as a black and "

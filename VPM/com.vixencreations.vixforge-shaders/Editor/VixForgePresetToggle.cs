@@ -84,7 +84,7 @@ public class VixForgePresetToggle : EditorWindow
         _diff = null;
     }
 
-    static string SafeName(string name)
+    internal static string SafeName(string name)
     {
         foreach (char c in Path.GetInvalidFileNameChars()) name = name.Replace(c, '_');
         return name.Replace('/', '_').Trim();
@@ -270,7 +270,7 @@ public class VixForgePresetToggle : EditorWindow
         EditorGUILayout.EndScrollView();
     }
 
-    static void EnsureFolder(string folder)
+    internal static void EnsureFolder(string folder)
     {
         string[] parts = folder.Split('/');
         string cur = parts[0];
@@ -361,7 +361,7 @@ public class VixForgePresetToggle : EditorWindow
         return AssetDatabase.LoadAssetAtPath<Texture2D>(assetPath);
     }
 
-    static void RemoveLayerAndParts(AnimatorController ctrl, string layer)
+    internal static void RemoveLayerAndParts(AnimatorController ctrl, string layer)
     {
         VixForgeHypnoSetup.RemoveLayer(ctrl, layer);
         foreach (Object o in AssetDatabase.LoadAllAssetsAtPath(AssetDatabase.GetAssetPath(ctrl)))
@@ -371,7 +371,7 @@ public class VixForgePresetToggle : EditorWindow
         }
     }
 
-    static int IndexByName(SerializedProperty list, string field, string name)
+    internal static int IndexByName(SerializedProperty list, string field, string name)
     {
         for (int i = 0; list != null && i < list.arraySize; i++)
             if (list.GetArrayElementAtIndex(i).FindPropertyRelative(field).stringValue == name) return i;
@@ -660,7 +660,7 @@ public class VixForgePresetToggle : EditorWindow
         return report;
     }
 
-    static bool Reaches(ScriptableObject menu, ScriptableObject target, HashSet<Object> seen)
+    internal static bool Reaches(ScriptableObject menu, ScriptableObject target, HashSet<Object> seen)
     {
         if (menu == null || !seen.Add(menu)) return false;
         if (menu == target) return true;
@@ -671,7 +671,7 @@ public class VixForgePresetToggle : EditorWindow
         return false;
     }
 
-    static void Link(AnimatorState from, AnimatorState to, bool on, string param, float seconds)
+    internal static void Link(AnimatorState from, AnimatorState to, bool on, string param, float seconds)
     {
         AnimatorStateTransition t = from.AddTransition(to);
         t.name = from.name + " to " + to.name;

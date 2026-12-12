@@ -13,13 +13,16 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - VF_MULTISCATTER
+  m_InvalidKeywords:
   - _ALPHAPREMULTIPLY_ON
-  m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: 3000
   stringTagMap:
+    OriginalKeywords: VF_MULTISCATTER _ALPHAPREMULTIPLY_ON
+    OriginalShader: VixenWear/Latex Ultra
+    OriginalShaderGUID: cef6ed55fff1dfe4a95a00abefef6445
     RenderType: Transparent
     VRCFallback: ToonTransparentDoubleSided
     _Hypno_AmountAnimated: 1
@@ -40,7 +43,15 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _AlphaTexture:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _BentNormalMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BlueTexture:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
@@ -92,7 +103,15 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _DetailMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _DetailNormalMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailTex:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
@@ -180,11 +199,27 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _GreenTexture:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _HeightMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Holo_RampTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Hypno_Gradient:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Hypno_Image:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Hypno_SubTex:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
@@ -196,7 +231,43 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _Main2ndBlendMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Main2ndDissolveMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Main2ndDissolveNoiseMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Main2ndTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Main3rdBlendMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Main3rdDissolveMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Main3rdDissolveNoiseMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Main3rdTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _MainColorAdjustTexture:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainGradation2Tex:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
@@ -292,7 +363,39 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _RGBAMetallicMaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RGBASmoothnessMaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RGBMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RedTexture:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _RegionMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RgbNormalA:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RgbNormalB:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RgbNormalG:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RgbNormalR:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
@@ -325,18 +428,6 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SkelMask:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _Tattoo1_Map:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _Tattoo2_Map:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _Tattoo3_Map:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
@@ -413,9 +504,6 @@ Material:
     - _AL_Band_Skel: 0
     - _AL_Band_Sonar: 0
     - _AL_Band_Spectrum: 0
-    - _AL_Band_Tattoo1: 0
-    - _AL_Band_Tattoo2: 0
-    - _AL_Band_Tattoo3: 0
     - _AL_Band_TouchGlow: 0
     - _AL_Band_Trans: 1
     - _AL_Band_Wet: 0
@@ -433,6 +521,7 @@ Material:
     - _AL_Curve: 0.5
     - _AL_DFT_Mod: 0
     - _AL_DFT_Note: 0
+    - _AL_DetailTex_Mod: 0
     - _AL_Detail_Mod: 0
     - _AL_Drip_Speed: 0
     - _AL_Drip_Twist: 0
@@ -622,9 +711,6 @@ Material:
     - _AL_Skel_Mod: 0
     - _AL_Smooth_Vol: 0
     - _AL_Strip_Pos: 0.5
-    - _AL_Tattoo1: 0
-    - _AL_Tattoo2: 0
-    - _AL_Tattoo3: 0
     - _AL_Thump_MaskCh: 3
     - _AL_Thump_MaskInv: 0
     - _AL_Thump_MaskSrc: 0
@@ -641,6 +727,7 @@ Material:
     - _AOMap_Ch: 0
     - _AOMap_Str: 1
     - _AO_Str: 1
+    - _AlphaAlphaAdd: 0
     - _AlphaAngular: 0
     - _AlphaAngularGlobalMask: 0
     - _AlphaAudioLinkAddBand: 0
@@ -672,6 +759,7 @@ Material:
     - _AlphaMod: 0
     - _AlphaOptions_Attribution: 0
     - _AlphaSharpenedA2C: 1
+    - _AlphaTextureUV: 0
     - _AlphaToMask: 0
     - _AngleCompareTo: 0
     - _AngleMinAlpha: 0
@@ -704,10 +792,14 @@ Material:
     - _Bio_Treble: 0.2
     - _BlendOp: 0
     - _BlendOpAlpha: 0
+    - _BlueAlphaAdd: 0
+    - _BlueTextureUV: 0
     - _CC_F0: 0.04
     - _CC_Flat: 1
     - _CC_Smoothness: 0.9
     - _CC_Spec_AA: 1
+    - _CC_Spec_AA_Limit: 1
+    - _CC_Spec_AA_Refl: 0
     - _CC_Strength: 1
     - _CameraAngleMax: 90
     - _CameraAngleMin: 45
@@ -1057,6 +1149,14 @@ Material:
     - _DecalPoiyomi_Attribution: 0
     - _Det_Strength: 1
     - _Det_UV_Tiling: 1
+    - _DetailBrightness: 1
+    - _DetailMaskUV: 0
+    - _DetailNormalGlobalMask: 0
+    - _DetailNormalGlobalMaskBlendType: 2
+    - _DetailTexGlobalMask: 0
+    - _DetailTexGlobalMaskBlendType: 2
+    - _DetailTexIntensity: 1
+    - _DetailTexUV: 0
     - _Disp_Str: 0
     - _DissolveALColorOverrideBand: 0
     - _DissolveALColorOverrideEnabled: 0
@@ -1297,11 +1397,14 @@ Material:
     - _Glit2_Irid: 0.6
     - _Glit2_Mix: 0.5
     - _Glit2_On: 0
+    - _Glit2_Position: 0
+    - _Glit2_Sens: 0.35
     - _Glit2_Shape: 0
     - _Glit2_ShapeCh: 1
     - _Glit2_Size: 0.6
     - _Glit2_SizeVar: 0
     - _Glit2_SparkVar: 0
+    - _Glit2_Sparkle: 0
     - _Glit2_Spin: 0
     - _Glit2_Spin_Ph: 0
     - _Glit2_Spread: 0.7
@@ -1328,11 +1431,14 @@ Material:
     - _Glit3_Irid: 0.6
     - _Glit3_Mix: 0.5
     - _Glit3_On: 0
+    - _Glit3_Position: 0
+    - _Glit3_Sens: 0.35
     - _Glit3_Shape: 0
     - _Glit3_ShapeCh: 1
     - _Glit3_Size: 0.3
     - _Glit3_SizeVar: 0
     - _Glit3_SparkVar: 0
+    - _Glit3_Sparkle: 0
     - _Glit3_Spin: 0
     - _Glit3_Spin_Ph: 0
     - _Glit3_Spread: 0.4
@@ -1359,11 +1465,14 @@ Material:
     - _Glit4_Irid: 0.6
     - _Glit4_Mix: 0.5
     - _Glit4_On: 0
+    - _Glit4_Position: 0
+    - _Glit4_Sens: 0.35
     - _Glit4_Shape: 0
     - _Glit4_ShapeCh: 1
     - _Glit4_Size: 0.8
     - _Glit4_SizeVar: 0
     - _Glit4_SparkVar: 0
+    - _Glit4_Sparkle: 0
     - _Glit4_Spin: 0
     - _Glit4_Spin_Ph: 0
     - _Glit4_Spread: 0.5
@@ -1390,11 +1499,14 @@ Material:
     - _Glit5_Irid: 0.6
     - _Glit5_Mix: 0.5
     - _Glit5_On: 0
+    - _Glit5_Position: 0
+    - _Glit5_Sens: 0.35
     - _Glit5_Shape: 0
     - _Glit5_ShapeCh: 1
     - _Glit5_Size: 0.25
     - _Glit5_SizeVar: 0
     - _Glit5_SparkVar: 0
+    - _Glit5_Sparkle: 0
     - _Glit5_Spin: 0
     - _Glit5_Spin_Ph: 0
     - _Glit5_Spread: 0.8
@@ -1408,6 +1520,7 @@ Material:
     - _Glit_AL_Swirl: 0
     - _Glit_AL_Twink: 0
     - _Glit_Angle: 0
+    - _Glit_Attribution: 0
     - _Glit_BorrowCh: 3
     - _Glit_BorrowInv: 0
     - _Glit_BorrowSrc: 0
@@ -1421,15 +1534,20 @@ Material:
     - _Glit_Density: 150
     - _Glit_Depth: 0
     - _Glit_Env: 0.6
+    - _Glit_FloatHeight: 0.5
+    - _Glit_FloatVar: 0.5
     - _Glit_Gain: 1
     - _Glit_HueVar: 0
     - _Glit_Irid: 0.6
     - _Glit_LightTint: 1
     - _Glit_LitBy: 0
     - _Glit_MaskCh: 0
+    - _Glit_Merge: 0
     - _Glit_MinLight: 0
     - _Glit_Mix: 0.5
     - _Glit_OverCC: 1
+    - _Glit_Position: 0
+    - _Glit_Sens: 0.35
     - _Glit_Shape: 0
     - _Glit_ShapeCh: 1
     - _Glit_Sharp: 90
@@ -1437,9 +1555,11 @@ Material:
     - _Glit_SizeVar: 0
     - _Glit_Space: 0
     - _Glit_SparkVar: 0
+    - _Glit_Sparkle: 0
     - _Glit_Spin: 0
     - _Glit_Spin_Ph: 0
     - _Glit_Spread: 0.55
+    - _Glit_Stereo: 1
     - _Glit_Str: 2
     - _Glit_Swirl: 0
     - _Glit_SwirlScale: 1.5
@@ -1547,6 +1667,8 @@ Material:
     - _Goo_WarpTendril: 0.5
     - _Goo_WarpWander: 0.35
     - _Goo_WarpWet: 0.8
+    - _GreenAlphaAdd: 0
+    - _GreenTextureUV: 0
     - _HashMode: 0
     - _HeightMap_Ch: 4
     - _Holo_Attribution: 0
@@ -1584,6 +1706,15 @@ Material:
     - _Hyper_Style: 0
     - _Hyper_Turb: 1
     - _Hyper_Twist: 1
+    - _Hypno2_Arms: 1
+    - _Hypno2_Blend: 0
+    - _Hypno2_On: 0
+    - _Hypno2_Opacity: 1
+    - _Hypno2_Pattern: 2
+    - _Hypno2_Size: 1
+    - _Hypno2_Speed: -0.3
+    - _Hypno2_Speed_Ph: 0
+    - _Hypno2_Twist: 4
     - _Hypno_Amount: 1
     - _Hypno_Arms: 1
     - _Hypno_CycleSpeed: 0.18
@@ -1592,6 +1723,10 @@ Material:
     - _Hypno_Focus: 0
     - _Hypno_FocusEdge: 1
     - _Hypno_FocusGlow: 1
+    - _Hypno_GradMode: 0
+    - _Hypno_GradSpeed: 0.2
+    - _Hypno_GradSpeed_Ph: 0
+    - _Hypno_ImageSpiral: 0.5
     - _Hypno_Opacity: 1
     - _Hypno_Pattern: 2
     - _Hypno_Photos: 1
@@ -1605,8 +1740,16 @@ Material:
     - _Hypno_Soft: 0.522
     - _Hypno_Speed: -0.13
     - _Hypno_Speed_Ph: 5388.6333
+    - _Hypno_Sub: 1
+    - _Hypno_SubCount: 1
+    - _Hypno_SubEvery: 3
+    - _Hypno_SubLength: 0.2
+    - _Hypno_SubOn: 0
+    - _Hypno_SubOrder: 1
+    - _Hypno_SubSize: 0.6
     - _Hypno_Swirl: 4
     - _Hypno_Twist: 15
+    - _Hypno_Wake: 0
     - _Hypno_Wobble: 0.027
     - _Hypno_WobbleSpeed: 1
     - _Hypno_WobbleSpeed_Ph: 0
@@ -1668,6 +1811,38 @@ Material:
     - _MS_LV: 1
     - _MS_Source: 0
     - _MS_VRSL: 1
+    - _Main2ndALAmount: 0
+    - _Main2ndALBand: 0
+    - _Main2ndDissolveNoiseStrength: 0.1
+    - _Main2ndEnableLighting: 1
+    - _Main2ndTexAlphaMode: 0
+    - _Main2ndTexAngle: 0
+    - _Main2ndTexBlendMode: 0
+    - _Main2ndTexIsDecal: 0
+    - _Main2ndTexIsLeftOnly: 0
+    - _Main2ndTexIsRightOnly: 0
+    - _Main2ndTexShouldCopy: 0
+    - _Main2ndTexShouldFlipCopy: 0
+    - _Main2ndTexShouldFlipMirror: 0
+    - _Main2ndTex_Cull: 0
+    - _Main2ndTex_UVMode: 0
+    - _Main2nd_Attribution: 0
+    - _Main3rdALAmount: 0
+    - _Main3rdALBand: 0
+    - _Main3rdDissolveNoiseStrength: 0.1
+    - _Main3rdEnableLighting: 1
+    - _Main3rdTexAlphaMode: 0
+    - _Main3rdTexAngle: 0
+    - _Main3rdTexBlendMode: 0
+    - _Main3rdTexIsDecal: 0
+    - _Main3rdTexIsLeftOnly: 0
+    - _Main3rdTexIsRightOnly: 0
+    - _Main3rdTexShouldCopy: 0
+    - _Main3rdTexShouldFlipCopy: 0
+    - _Main3rdTexShouldFlipMirror: 0
+    - _Main3rdTex_Cull: 0
+    - _Main3rdTex_UVMode: 0
+    - _Main3rd_Attribution: 0
     - _MainALHueShiftBand: 0
     - _MainALHueShiftCTIndex: 0
     - _MainBrightness: 0
@@ -1678,6 +1853,7 @@ Material:
     - _MainGamma: 1
     - _MainGradationExactSRGB: 0
     - _MainGradationMaskChannel: 0
+    - _MainGradationNight: 0
     - _MainGradationStrength: 0
     - _MainHueALCTEnabled: 0
     - _MainHueALMotionSpeed: 1
@@ -2091,7 +2267,47 @@ Material:
     - _RC_LV: 1
     - _RC_Probe: 1
     - _RC_VRSL: 1
+    - _RGBAAlphaBlendType: 0
+    - _RGBAAlphaEmissionStrength: 0
+    - _RGBAAlphaEnable: 0
+    - _RGBAAlphaMetallicInvert: 0
+    - _RGBAAlphaPBRSplitMaskSample: 0
+    - _RGBAAlphaPBRUV: 0
+    - _RGBAAlphaSmoothnessInvert: 0
+    - _RGBABlueBlendType: 0
+    - _RGBABlueEmissionStrength: 0
+    - _RGBABlueEnable: 0
+    - _RGBABlueMetallicInvert: 0
+    - _RGBABluePBRSplitMaskSample: 0
+    - _RGBABluePBRUV: 0
+    - _RGBABlueSmoothnessInvert: 0
+    - _RGBAGreenBlendType: 0
+    - _RGBAGreenEmissionStrength: 0
+    - _RGBAGreenEnable: 0
+    - _RGBAGreenMetallicInvert: 0
+    - _RGBAGreenPBRSplitMaskSample: 0
+    - _RGBAGreenPBRUV: 0
+    - _RGBAGreenSmoothnessInvert: 0
+    - _RGBAMetallicMapsUV: 0
+    - _RGBAPBRAlphaEnabled: 0
+    - _RGBAPBRBlueEnabled: 0
+    - _RGBAPBRGreenEnabled: 0
+    - _RGBAPBRRedEnabled: 0
+    - _RGBARedBlendType: 0
+    - _RGBARedEmissionStrength: 0
+    - _RGBARedEnable: 0
+    - _RGBARedMetallicInvert: 0
+    - _RGBARedPBRSplitMaskSample: 0
+    - _RGBARedPBRUV: 0
+    - _RGBARedSmoothnessInvert: 0
+    - _RGBASmoothnessMapsUV: 0
+    - _RGBMaskEnabled: 0
+    - _RGBMaskType: 0
+    - _RGBMaskUV: 0
+    - _RGBMask_Attribution: 0
     - _Real_Wrap: 0
+    - _RedAlphaAdd: 0
+    - _RedTextureUV: 0
     - _ReflFromMask: 0
     - _ReflFromMask_Rough: 0.1
     - _ReflMask_Ch: 2
@@ -2101,6 +2317,38 @@ Material:
     - _Region_B_Emis: 0
     - _Region_G_Emis: 0
     - _Region_R_Emis: 0
+    - _RgbAlphaGlobalMaskBlendType: 2
+    - _RgbAlphaGlobalMaskChannel: 0
+    - _RgbAlphaMaskChannel: 3
+    - _RgbBlueGlobalMaskBlendType: 2
+    - _RgbBlueGlobalMaskChannel: 0
+    - _RgbBlueMaskChannel: 2
+    - _RgbGreenGlobalMaskBlendType: 2
+    - _RgbGreenGlobalMaskChannel: 0
+    - _RgbGreenMaskChannel: 1
+    - _RgbNormalAGlobalMaskBlendType: 2
+    - _RgbNormalAGlobalMaskChannel: 0
+    - _RgbNormalAMaskChannel: 3
+    - _RgbNormalAScale: 0
+    - _RgbNormalAUV: 0
+    - _RgbNormalBGlobalMaskBlendType: 2
+    - _RgbNormalBGlobalMaskChannel: 0
+    - _RgbNormalBMaskChannel: 2
+    - _RgbNormalBScale: 0
+    - _RgbNormalBUV: 0
+    - _RgbNormalGGlobalMaskBlendType: 2
+    - _RgbNormalGGlobalMaskChannel: 0
+    - _RgbNormalGMaskChannel: 1
+    - _RgbNormalGScale: 0
+    - _RgbNormalGUV: 0
+    - _RgbNormalRGlobalMaskBlendType: 2
+    - _RgbNormalRGlobalMaskChannel: 0
+    - _RgbNormalRMaskChannel: 0
+    - _RgbNormalRScale: 0
+    - _RgbNormalRUV: 0
+    - _RgbRedGlobalMaskBlendType: 2
+    - _RgbRedGlobalMaskChannel: 0
+    - _RgbRedMaskChannel: 0
     - _Rim_Ambient: 1
     - _Rim_Blur: 0.8
     - _Rim_Direct: 1
@@ -2160,6 +2408,7 @@ Material:
     - _ShadowOffsetUnits: 0
     - _ShadowPostAO: 0
     - _ShadowReceive: 0
+    - _ShadowSDF_Attribution: 0
     - _ShadowStrength: 1
     - _ShadowStrengthMaskUV: 0
     - _ShadowZTest: 4
@@ -2288,54 +2537,6 @@ Material:
     - _Swarm_Spread: 4
     - _Swarm_Strength: 2
     - _Swarm_Wander: 0.5
-    - _Tattoo1_Age: 0
-    - _Tattoo1_Bleed: 0.15
-    - _Tattoo1_Flow: 0
-    - _Tattoo1_FlowSpeed: 1
-    - _Tattoo1_FlowSpeed_Ph: 0
-    - _Tattoo1_Fresh: 0
-    - _Tattoo1_Glow: 0
-    - _Tattoo1_Halftone: 0
-    - _Tattoo1_HalftoneScale: 120
-    - _Tattoo1_Hatch: 0
-    - _Tattoo1_Opacity: 1
-    - _Tattoo1_Outline: 0
-    - _Tattoo1_Rim: 0
-    - _Tattoo1_Sheen: 0
-    - _Tattoo1_UV: 0
-    - _Tattoo1_UVInk: 0
-    - _Tattoo2_Age: 0
-    - _Tattoo2_Bleed: 0.15
-    - _Tattoo2_Flow: 0
-    - _Tattoo2_FlowSpeed: 1
-    - _Tattoo2_FlowSpeed_Ph: 0
-    - _Tattoo2_Fresh: 0
-    - _Tattoo2_Glow: 0
-    - _Tattoo2_Halftone: 0
-    - _Tattoo2_HalftoneScale: 120
-    - _Tattoo2_Hatch: 0
-    - _Tattoo2_Opacity: 1
-    - _Tattoo2_Outline: 0
-    - _Tattoo2_Rim: 0
-    - _Tattoo2_Sheen: 0
-    - _Tattoo2_UV: 0
-    - _Tattoo2_UVInk: 0
-    - _Tattoo3_Age: 0
-    - _Tattoo3_Bleed: 0.15
-    - _Tattoo3_Flow: 0
-    - _Tattoo3_FlowSpeed: 1
-    - _Tattoo3_FlowSpeed_Ph: 0
-    - _Tattoo3_Fresh: 0
-    - _Tattoo3_Glow: 0
-    - _Tattoo3_Halftone: 0
-    - _Tattoo3_HalftoneScale: 120
-    - _Tattoo3_Hatch: 0
-    - _Tattoo3_Opacity: 1
-    - _Tattoo3_Outline: 0
-    - _Tattoo3_Rim: 0
-    - _Tattoo3_Sheen: 0
-    - _Tattoo3_UV: 0
-    - _Tattoo3_UVInk: 0
     - _Tess_Detail: 0.5
     - _Thick_Ch: 4
     - _Thickness: 0
@@ -2468,6 +2669,8 @@ Material:
     - _UseInfinity: 0
     - _UseLTCGI: 0
     - _UseLightVolumes: 0
+    - _UseMain2ndTex: 0
+    - _UseMain3rdTex: 0
     - _UseMatCap1: 0
     - _UseMatCap2: 0
     - _UseMatCap3: 0
@@ -2498,10 +2701,6 @@ Material:
     - _UseSpectrum: 0
     - _UseStretch: 0
     - _UseSwarm: 0
-    - _UseTattoo1: 0
-    - _UseTattoo2: 0
-    - _UseTattoo3: 0
-    - _UseTattoos: 0
     - _UseToon: 0
     - _UseTouch: 0
     - _UseTouchGlow: 0
@@ -2606,6 +2805,9 @@ Material:
     - m_debugtools: 0
     - m_decals: 0
     - m_emissions: 0
+    - m_end_Main2nd: 0
+    - m_end_Main3rd: 0
+    - m_end_RGBMask: 0
     - m_end_al_chrono_grp: 0
     - m_end_al_cyber_auto: 0
     - m_end_al_cyber_autoeffects: 0
@@ -2698,6 +2900,8 @@ Material:
     - m_end_outline_ripples: 0
     - m_end_outline_smear: 0
     - m_end_pearl: 0
+    - m_end_render_faces: 0
+    - m_end_render_general: 0
     - m_end_shadowdepth: 0
     - m_end_sheer: 0
     - m_end_skeleton: 0
@@ -2711,7 +2915,6 @@ Material:
     - m_end_surf_sepmaps: 0
     - m_end_surf_shape: 0
     - m_end_swarm: 0
-    - m_end_tattoos: 0
     - m_end_toon: 0
     - m_end_touch_color: 0
     - m_end_touch_contacts: 0
@@ -2729,6 +2932,9 @@ Material:
     - m_rendering: 0
     - m_shading: 0
     - m_specialfx: 0
+    - m_start_Main2nd: 0
+    - m_start_Main3rd: 0
+    - m_start_RGBMask: 0
     - m_start_al_chrono_grp: 0
     - m_start_al_cyber_auto: 0
     - m_start_al_cyber_autoeffects: 0
@@ -2821,6 +3027,8 @@ Material:
     - m_start_outline_ripples: 0
     - m_start_outline_smear: 0
     - m_start_pearl: 0
+    - m_start_render_faces: 0
+    - m_start_render_general: 0
     - m_start_shadowdepth: 0
     - m_start_sheer: 0
     - m_start_skeleton: 0
@@ -2834,7 +3042,6 @@ Material:
     - m_start_surf_sepmaps: 0
     - m_start_surf_shape: 0
     - m_start_swarm: 0
-    - m_start_tattoos: 0
     - m_start_toon: 0
     - m_start_touch_color: 0
     - m_start_touch_contacts: 0
@@ -2846,7 +3053,6 @@ Material:
     - m_start_wg_motion: 0
     - m_start_worldpost: 0
     - m_surface: 0
-    - m_tattoos: 0
     - m_touch: 0
     - m_viewercontext: 0
     - m_wear: 0
@@ -2861,6 +3067,8 @@ Material:
     - s_end_Decal1HueShift: 0
     - s_end_Decal2HueShift: 0
     - s_end_Decal3HueShift: 0
+    - s_end_DetailMask: 0
+    - s_end_DetailTexture: 0
     - s_end_DissolveArea: 0
     - s_end_DissolveBeatTravel: 0
     - s_end_DissolveCenterOut: 0
@@ -2882,12 +3090,28 @@ Material:
     - s_end_DissolveSphere: 0
     - s_end_DissolveViewer: 0
     - s_end_DissolveWave: 0
+    - s_end_Main2ndDecal: 0
+    - s_end_Main2ndDissolve: 0
+    - s_end_Main3rdDecal: 0
+    - s_end_Main3rdDissolve: 0
     - s_end_MainHueShift: 0
     - s_end_MainTint: 0
     - s_end_PearlAurora: 0
     - s_end_PearlEdge: 0
     - s_end_PearlGradient: 0
     - s_end_PearlShine: 0
+    - s_end_RGBAlpha: 0
+    - s_end_RGBAlphaNormal: 0
+    - s_end_RGBAlphaPBR: 0
+    - s_end_RGBBlue: 0
+    - s_end_RGBBlueNormal: 0
+    - s_end_RGBBluePBR: 0
+    - s_end_RGBGreen: 0
+    - s_end_RGBGreenNormal: 0
+    - s_end_RGBGreenPBR: 0
+    - s_end_RGBRed: 0
+    - s_end_RGBRedNormal: 0
+    - s_end_RGBRedPBR: 0
     - s_end_al_override: 0
     - s_end_al_room: 0
     - s_end_al_smooth: 0
@@ -2993,6 +3217,8 @@ Material:
     - s_end_global_dft: 0
     - s_end_global_surf: 0
     - s_end_heightmap: 0
+    - s_end_hypno2: 0
+    - s_end_hypnosub: 0
     - s_end_lightdata_lights: 0
     - s_end_lightdata_shadows: 0
     - s_end_lobe_glitch: 0
@@ -3075,21 +3301,6 @@ Material:
     - s_end_sss: 0
     - s_end_stretch_crease: 0
     - s_end_stretch_look: 0
-    - s_end_tattoo1: 0
-    - s_end_tattoo1_bands: 0
-    - s_end_tattoo1_glow: 0
-    - s_end_tattoo1_line: 0
-    - s_end_tattoo1_skin: 0
-    - s_end_tattoo2: 0
-    - s_end_tattoo2_bands: 0
-    - s_end_tattoo2_glow: 0
-    - s_end_tattoo2_line: 0
-    - s_end_tattoo2_skin: 0
-    - s_end_tattoo3: 0
-    - s_end_tattoo3_bands: 0
-    - s_end_tattoo3_glow: 0
-    - s_end_tattoo3_line: 0
-    - s_end_tattoo3_skin: 0
     - s_end_tog_CtxAL: 0
     - s_end_tog_CtxBase: 0
     - s_end_tog_CtxDecal: 0
@@ -3183,6 +3394,8 @@ Material:
     - s_start_Decal1HueShift: 0
     - s_start_Decal2HueShift: 0
     - s_start_Decal3HueShift: 0
+    - s_start_DetailMask: 0
+    - s_start_DetailTexture: 0
     - s_start_DissolveArea: 0
     - s_start_DissolveBeatTravel: 0
     - s_start_DissolveCenterOut: 0
@@ -3204,12 +3417,28 @@ Material:
     - s_start_DissolveSphere: 0
     - s_start_DissolveViewer: 0
     - s_start_DissolveWave: 0
+    - s_start_Main2ndDecal: 0
+    - s_start_Main2ndDissolve: 0
+    - s_start_Main3rdDecal: 0
+    - s_start_Main3rdDissolve: 0
     - s_start_MainHueShift: 0
     - s_start_MainTint: 0
     - s_start_PearlAurora: 0
     - s_start_PearlEdge: 0
     - s_start_PearlGradient: 0
     - s_start_PearlShine: 0
+    - s_start_RGBAlpha: 0
+    - s_start_RGBAlphaNormal: 0
+    - s_start_RGBAlphaPBR: 0
+    - s_start_RGBBlue: 0
+    - s_start_RGBBlueNormal: 0
+    - s_start_RGBBluePBR: 0
+    - s_start_RGBGreen: 0
+    - s_start_RGBGreenNormal: 0
+    - s_start_RGBGreenPBR: 0
+    - s_start_RGBRed: 0
+    - s_start_RGBRedNormal: 0
+    - s_start_RGBRedPBR: 0
     - s_start_al_override: 0
     - s_start_al_room: 0
     - s_start_al_smooth: 0
@@ -3315,6 +3544,8 @@ Material:
     - s_start_global_dft: 0
     - s_start_global_surf: 0
     - s_start_heightmap: 0
+    - s_start_hypno2: 0
+    - s_start_hypnosub: 0
     - s_start_lightdata_lights: 0
     - s_start_lightdata_shadows: 0
     - s_start_lobe_glitch: 0
@@ -3397,21 +3628,6 @@ Material:
     - s_start_sss: 0
     - s_start_stretch_crease: 0
     - s_start_stretch_look: 0
-    - s_start_tattoo1: 0
-    - s_start_tattoo1_bands: 0
-    - s_start_tattoo1_glow: 0
-    - s_start_tattoo1_line: 0
-    - s_start_tattoo1_skin: 0
-    - s_start_tattoo2: 0
-    - s_start_tattoo2_bands: 0
-    - s_start_tattoo2_glow: 0
-    - s_start_tattoo2_line: 0
-    - s_start_tattoo2_skin: 0
-    - s_start_tattoo3: 0
-    - s_start_tattoo3_bands: 0
-    - s_start_tattoo3_glow: 0
-    - s_start_tattoo3_line: 0
-    - s_start_tattoo3_skin: 0
     - s_start_tog_CtxAL: 0
     - s_start_tog_CtxBase: 0
     - s_start_tog_CtxDecal: 0
@@ -3546,17 +3762,23 @@ Material:
     - _AL_Vortex_UV: {r: 0, g: 0, b: 1, a: 0}
     - _AL_Wet_Travel: {r: 0, g: 0.5, b: 0, a: 0}
     - _AlphaAudioLinkAddRange: {r: 0, g: 0, b: 0, a: 0}
+    - _AlphaColor: {r: 1, g: 1, b: 1, a: 1}
     - _AlphaHauntDark: {r: 0, g: 0.05, b: 0.5, a: 0}
     - _AlphaHauntFlicker: {r: 0, g: 1, b: 0.3, a: 0}
     - _AlphaHauntFlicker_Ph: {r: 0, g: 0, b: 0, a: 0}
     - _AlphaHauntGaze: {r: 0, g: 20, b: 0.5, a: 0}
     - _AlphaHauntPulse: {r: 0, g: 60, b: 0.2, a: 0}
     - _AlphaHauntPulse_Ph: {r: 0, g: 0, b: 0, a: 0}
+    - _AlphaTexturePan: {r: 0, g: 0, b: 0, a: 0}
+    - _AlphaTexturePan_Ph: {r: 0, g: 0, b: 0, a: 0}
     - _AngleForwardDirection: {r: 0, g: 0, b: 1, a: 0}
     - _AudioLinkDissolveAlpha: {r: 0, g: 0, b: 0, a: 0}
     - _AudioLinkDissolveDetail: {r: 0, g: 0, b: 0, a: 0}
     - _AudioLinkDissolveEdgeEmission: {r: 0, g: 0, b: 0, a: 0}
     - _AudioLinkDissolveEdgeWidth: {r: 0, g: 0, b: 0, a: 0}
+    - _BlueColor: {r: 1, g: 1, b: 1, a: 1}
+    - _BlueTexturePan: {r: 0, g: 0, b: 0, a: 0}
+    - _BlueTexturePan_Ph: {r: 0, g: 0, b: 0, a: 0}
     - _CC_Tint: {r: 1, g: 1, b: 1, a: 1}
     - _CarPaint_Base: {r: 1, g: 1, b: 1, a: 1}
     - _CarPaint_FlakeColor: {r: 1, g: 1, b: 1, a: 1}
@@ -3564,6 +3786,8 @@ Material:
     - _CenterOutDissolveDirection: {r: 0, g: 0, b: 1, a: 0}
     - _Chroma_UV: {r: 0, g: 0, b: 1, a: 0}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Color2nd: {r: 1, g: 1, b: 1, a: 1}
+    - _Color3rd: {r: 1, g: 1, b: 1, a: 1}
     - _ColorTouch_Tint: {r: 1, g: 0.54999995, b: 0.6, a: 1}
     - _ContinuousDissolveRange: {r: 0, g: 1, b: 0, a: 1}
     - _Cosmos_AL_Flare: {r: 1, g: 0.6, b: 0.2, a: 1}
@@ -3574,12 +3798,14 @@ Material:
     - _CtxALDist: {r: 0.5, g: 3, b: 0, a: 0}
     - _CtxALLight: {r: 0, g: 20, b: 0.05, a: 0.5}
     - _CtxALLightCol: {r: 0.54999995, g: 0.14999998, b: 1, a: 1}
+    - _CtxALTime: {r: 0, g: 18, b: 6, a: 0.5}
     - _CtxALTorch: {r: 0, g: 12, b: 0.5, a: 0}
     - _CtxBaseBeat: {r: 0, g: 0.4, b: 0.2, a: 0}
     - _CtxBaseDark: {r: 0, g: 0.05, b: 0.5, a: 0}
     - _CtxBaseDist: {r: 0.5, g: 3, b: 0, a: 0}
     - _CtxBaseLight: {r: 0, g: 20, b: 0.05, a: 0.5}
     - _CtxBaseLightCol: {r: 0.54999995, g: 0.14999998, b: 1, a: 1}
+    - _CtxBaseTime: {r: 0, g: 18, b: 6, a: 0.5}
     - _CtxBaseTorch: {r: 0, g: 12, b: 0.5, a: 0}
     - _CtxDecalBeat: {r: 0, g: 0.4, b: 0.2, a: 0}
     - _CtxDecalDark: {r: 0, g: 0.05, b: 0.5, a: 0}
@@ -3587,6 +3813,7 @@ Material:
     - _CtxDecalGlow: {r: 0, g: 0, b: 0, a: 1}
     - _CtxDecalLight: {r: 0, g: 20, b: 0.05, a: 0.5}
     - _CtxDecalLightCol: {r: 0.54999995, g: 0.14999998, b: 1, a: 1}
+    - _CtxDecalTime: {r: 0, g: 18, b: 6, a: 0.5}
     - _CtxDecalTorch: {r: 0, g: 12, b: 0.5, a: 0}
     - _CtxEmisBeat: {r: 0, g: 0.4, b: 0.2, a: 0}
     - _CtxEmisDark: {r: 0, g: 0.05, b: 0.5, a: 0}
@@ -3594,6 +3821,7 @@ Material:
     - _CtxEmisGlow: {r: 0, g: 0, b: 0, a: 1}
     - _CtxEmisLight: {r: 0, g: 20, b: 0.05, a: 0.5}
     - _CtxEmisLightCol: {r: 0.54999995, g: 0.14999998, b: 1, a: 1}
+    - _CtxEmisTime: {r: 0, g: 18, b: 6, a: 0.5}
     - _CtxEmisTorch: {r: 0, g: 12, b: 0.5, a: 0}
     - _CtxInkBeat: {r: 0, g: 0.4, b: 0.2, a: 0}
     - _CtxInkColor: {r: 0.2, g: 1, b: 0.6, a: 1}
@@ -3601,48 +3829,56 @@ Material:
     - _CtxInkDist: {r: 0.5, g: 3, b: 0, a: 0}
     - _CtxInkLight: {r: 1, g: 25, b: 0.02, a: 0.5}
     - _CtxInkLightCol: {r: 0.54999995, g: 0.14999998, b: 1, a: 1}
+    - _CtxInkTime: {r: 0, g: 18, b: 6, a: 0.5}
     - _CtxInkTorch: {r: 0, g: 12, b: 0.5, a: 0}
     - _CtxMatcapBeat: {r: 0, g: 0.4, b: 0.2, a: 0}
     - _CtxMatcapDark: {r: 0, g: 0.05, b: 0.5, a: 0}
     - _CtxMatcapDist: {r: 0.5, g: 3, b: 0, a: 0}
     - _CtxMatcapLight: {r: 0, g: 20, b: 0.05, a: 0.5}
     - _CtxMatcapLightCol: {r: 0.54999995, g: 0.14999998, b: 1, a: 1}
+    - _CtxMatcapTime: {r: 0, g: 18, b: 6, a: 0.5}
     - _CtxMatcapTorch: {r: 0, g: 12, b: 0.5, a: 0}
     - _CtxNormBeat: {r: 0, g: 0.4, b: 0.2, a: 0}
     - _CtxNormDark: {r: 0, g: 0.05, b: 0.5, a: 0}
     - _CtxNormDist: {r: 0.5, g: 3, b: 0, a: 0}
     - _CtxNormLight: {r: 0, g: 20, b: 0.05, a: 0.5}
     - _CtxNormLightCol: {r: 0.54999995, g: 0.14999998, b: 1, a: 1}
+    - _CtxNormTime: {r: 0, g: 18, b: 6, a: 0.5}
     - _CtxNormTorch: {r: 0, g: 12, b: 0.5, a: 0}
     - _CtxOutlineBeat: {r: 0, g: 0.4, b: 0.2, a: 0}
     - _CtxOutlineDark: {r: 0, g: 0.05, b: 0.5, a: 0}
     - _CtxOutlineDist: {r: 0.5, g: 3, b: 0, a: 0}
     - _CtxOutlineLight: {r: 0, g: 20, b: 0.05, a: 0.5}
     - _CtxOutlineLightCol: {r: 0.54999995, g: 0.14999998, b: 1, a: 1}
+    - _CtxOutlineTime: {r: 0, g: 18, b: 6, a: 0.5}
     - _CtxOutlineTorch: {r: 0, g: 12, b: 0.5, a: 0}
     - _CtxPolishBeat: {r: 0, g: 0.4, b: 0.2, a: 0}
     - _CtxPolishDark: {r: 0, g: 0.05, b: 0.5, a: 0}
     - _CtxPolishDist: {r: 0.5, g: 3, b: 0, a: 0}
     - _CtxPolishLight: {r: 0, g: 20, b: 0.05, a: 0.5}
     - _CtxPolishLightCol: {r: 0.54999995, g: 0.14999998, b: 1, a: 1}
+    - _CtxPolishTime: {r: 0, g: 18, b: 6, a: 0.5}
     - _CtxPolishTorch: {r: 0, g: 12, b: 0.5, a: 0}
     - _CtxSfxBeat: {r: 0, g: 0.4, b: 0.2, a: 0}
     - _CtxSfxDark: {r: 0, g: 0.05, b: 0.5, a: 0}
     - _CtxSfxDist: {r: 0.5, g: 3, b: 0, a: 0}
     - _CtxSfxLight: {r: 0, g: 20, b: 0.05, a: 0.5}
     - _CtxSfxLightCol: {r: 0.54999995, g: 0.14999998, b: 1, a: 1}
+    - _CtxSfxTime: {r: 0, g: 18, b: 6, a: 0.5}
     - _CtxSfxTorch: {r: 0, g: 12, b: 0.5, a: 0}
     - _CtxShadeBeat: {r: 0, g: 0.4, b: 0.2, a: 0}
     - _CtxShadeDark: {r: 0, g: 0.05, b: 0.5, a: 0}
     - _CtxShadeDist: {r: 0.5, g: 3, b: 0, a: 0}
     - _CtxShadeLight: {r: 0, g: 20, b: 0.05, a: 0.5}
     - _CtxShadeLightCol: {r: 0.54999995, g: 0.14999998, b: 1, a: 1}
+    - _CtxShadeTime: {r: 0, g: 18, b: 6, a: 0.5}
     - _CtxShadeTorch: {r: 0, g: 12, b: 0.5, a: 0}
     - _CtxSurfBeat: {r: 0, g: 0.4, b: 0.2, a: 0}
     - _CtxSurfDark: {r: 0, g: 0.05, b: 0.5, a: 0}
     - _CtxSurfDist: {r: 0.5, g: 3, b: 0, a: 0}
     - _CtxSurfLight: {r: 0, g: 20, b: 0.05, a: 0.5}
     - _CtxSurfLightCol: {r: 0.54999995, g: 0.14999998, b: 1, a: 1}
+    - _CtxSurfTime: {r: 0, g: 18, b: 6, a: 0.5}
     - _CtxSurfTorch: {r: 0, g: 12, b: 0.5, a: 0}
     - _Ctx_Glow: {r: 0, g: 0, b: 0, a: 1}
     - _Cyber_Auto_Transform: {r: 0, g: 0, b: 1, a: 0}
@@ -3676,6 +3912,11 @@ Material:
     - _Decal3Pos: {r: 0.5, g: 0.5, b: 0, a: 0}
     - _Decal3Scale: {r: 1, g: 1, b: 0, a: 0}
     - _Decal3SideOffset: {r: 0, g: 0, b: 0, a: 0}
+    - _DetailMaskPan: {r: 0, g: 0, b: 0, a: 0}
+    - _DetailMaskPan_Ph: {r: 0, g: 0, b: 0, a: 0}
+    - _DetailTexPan: {r: 0, g: 0, b: 0, a: 0}
+    - _DetailTexPan_Ph: {r: 0, g: 0, b: 0, a: 0}
+    - _DetailTint: {r: 1, g: 1, b: 1, a: 1}
     - _DissolveALColorOverride: {r: 1, g: 1, b: 1, a: 1}
     - _DissolveALColorOverrideRamp: {r: 0, g: 1, b: 0, a: 1}
     - _DissolveAlphaOnlyRamp: {r: 1, g: 0, b: 0, a: 1}
@@ -3786,6 +4027,9 @@ Material:
     - _Goo_Oobleck: {r: 0, g: 6, b: 3, a: 3}
     - _Goo_VeinColor: {r: 0.1, g: 1.4, b: 1.1, a: 1}
     - _Goo_VeinDir: {r: 0, g: -1, b: 0, a: 0}
+    - _GreenColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GreenTexturePan: {r: 0, g: 0, b: 0, a: 0}
+    - _GreenTexturePan_Ph: {r: 0, g: 0, b: 0, a: 0}
     - _Holo_Color: {r: 1, g: 1, b: 1, a: 1}
     - _Holo_Flicker: {r: 0.2, g: 1, b: 0.1, a: 0}
     - _Holo_Flicker_Ph: {r: 0, g: 0, b: 0, a: 0}
@@ -3795,8 +4039,11 @@ Material:
     - _Holo_Scan: {r: 0.6, g: 60, b: 0.5, a: 0.6}
     - _Holo_Scan_Ph: {r: 0, g: 0, b: 0, a: 0}
     - _Hyper_Tint: {r: 1, g: 1, b: 1, a: 1}
+    - _Hypno2_ColorA: {r: 1, g: 0.3, b: 0.8, a: 1}
+    - _Hypno2_ColorB: {r: 0, g: 0, b: 0, a: 0}
     - _Hypno_ColorA: {r: 1, g: 1, b: 0, a: 1}
     - _Hypno_ColorB: {r: 0, g: 0, b: 0, a: 1}
+    - _Hypno_SubColor: {r: 1, g: 1, b: 1, a: 1}
     - _Infinity_Center: {r: 0.5, g: 0.5, b: 0, a: 0}
     - _Infinity_Color: {r: 0, g: 0.9, b: 1, a: 1}
     - _Infinity_Drift: {r: 0, g: 0, b: 0, a: 0}
@@ -3837,6 +4084,23 @@ Material:
     - _MC_Sec8_Tint: {r: 1, g: 1, b: 1, a: 1}
     - _MC_Sec9_Set: {r: 1, g: 0, b: 1, a: 1}
     - _MC_Sec9_Tint: {r: 1, g: 1, b: 1, a: 1}
+    - _Main2ndDissolveColor: {r: 1, g: 1, b: 1, a: 1}
+    - _Main2ndDissolveNoiseMask_ScrollRotate: {r: 0, g: 0, b: 0, a: 0}
+    - _Main2ndDissolveNoiseMask_ScrollRotate_Ph: {r: 0, g: 0, b: 0, a: 0}
+    - _Main2ndDissolveParams: {r: 0, g: 0, b: 0.5, a: 0.1}
+    - _Main2ndDissolvePos: {r: 0, g: 0, b: 0, a: 0}
+    - _Main2ndDistanceFade: {r: 0.1, g: 0.01, b: 0, a: 0}
+    - _Main2ndTex_ScrollRotate: {r: 0, g: 0, b: 0, a: 0}
+    - _Main2ndTex_ScrollRotate_Ph: {r: 0, g: 0, b: 0, a: 0}
+    - _Main3rdDissolveColor: {r: 1, g: 1, b: 1, a: 1}
+    - _Main3rdDissolveNoiseMask_ScrollRotate: {r: 0, g: 0, b: 0, a: 0}
+    - _Main3rdDissolveNoiseMask_ScrollRotate_Ph: {r: 0, g: 0, b: 0, a: 0}
+    - _Main3rdDissolveParams: {r: 0, g: 0, b: 0.5, a: 0.1}
+    - _Main3rdDissolvePos: {r: 0, g: 0, b: 0, a: 0}
+    - _Main3rdDistanceFade: {r: 0.1, g: 0.01, b: 0, a: 0}
+    - _Main3rdTex_ScrollRotate: {r: 0, g: 0, b: 0, a: 0}
+    - _Main3rdTex_ScrollRotate_Ph: {r: 0, g: 0, b: 0, a: 0}
+    - _MainGradationHours: {r: 20, g: 6, b: 1, a: 0}
     - _MainTintColor: {r: 1, g: 1, b: 1, a: 0}
     - _MatCap2_Grid: {r: 2, g: 2, b: 0, a: 0}
     - _MatCap2_Offset: {r: 0, g: 0, b: 0, a: 0}
@@ -3947,15 +4211,54 @@ Material:
     - _Pearl_Side: {r: 1, g: 0.95, b: 0.7, a: 1}
     - _Pearl_TipColor: {r: 1, g: 1, b: 1, a: 0}
     - _Pearl_Top: {r: 1, g: 0.7, b: 0.9, a: 1}
+    - _RGBAAlphaPBRMaskScaleTiling: {r: 1, g: 1, b: 0, a: 0}
+    - _RGBAAlphaPBRMasksPan: {r: 0, g: 0, b: 0, a: 0}
+    - _RGBAAlphaPBRMasksPan_Ph: {r: 0, g: 0, b: 0, a: 0}
+    - _RGBAAlphaScaleOffset: {r: 1, g: 1, b: 0, a: 0}
+    - _RGBABluePBRMaskScaleTiling: {r: 1, g: 1, b: 0, a: 0}
+    - _RGBABluePBRMasksPan: {r: 0, g: 0, b: 0, a: 0}
+    - _RGBABluePBRMasksPan_Ph: {r: 0, g: 0, b: 0, a: 0}
+    - _RGBABlueScaleOffset: {r: 1, g: 1, b: 0, a: 0}
+    - _RGBAGreenPBRMaskScaleTiling: {r: 1, g: 1, b: 0, a: 0}
+    - _RGBAGreenPBRMasksPan: {r: 0, g: 0, b: 0, a: 0}
+    - _RGBAGreenPBRMasksPan_Ph: {r: 0, g: 0, b: 0, a: 0}
+    - _RGBAGreenScaleOffset: {r: 1, g: 1, b: 0, a: 0}
+    - _RGBAMetallicMapsPan: {r: 0, g: 0, b: 0, a: 0}
+    - _RGBAMetallicMapsPan_Ph: {r: 0, g: 0, b: 0, a: 0}
+    - _RGBARedPBRMaskScaleTiling: {r: 1, g: 1, b: 0, a: 0}
+    - _RGBARedPBRMasksPan: {r: 0, g: 0, b: 0, a: 0}
+    - _RGBARedPBRMasksPan_Ph: {r: 0, g: 0, b: 0, a: 0}
+    - _RGBARedScaleOffset: {r: 1, g: 1, b: 0, a: 0}
+    - _RGBASmoothnessMapsPan: {r: 0, g: 0, b: 0, a: 0}
+    - _RGBASmoothnessMapsPan_Ph: {r: 0, g: 0, b: 0, a: 0}
+    - _RGBMaskPan: {r: 0, g: 0, b: 0, a: 0}
+    - _RGBMaskPan_Ph: {r: 0, g: 0, b: 0, a: 0}
+    - _RedColor: {r: 1, g: 1, b: 1, a: 1}
+    - _RedTexturePan: {r: 0, g: 0, b: 0, a: 0}
+    - _RedTexturePan_Ph: {r: 0, g: 0, b: 0, a: 0}
     - _Region_B_Tint: {r: 1, g: 1, b: 1, a: 1}
     - _Region_G_Tint: {r: 1, g: 1, b: 1, a: 1}
     - _Region_R_Tint: {r: 1, g: 1, b: 1, a: 1}
+    - _RgbNormalABlendSources: {r: 0, g: 0, b: 0, a: 0}
+    - _RgbNormalAPan: {r: 0, g: 0, b: 0, a: 0}
+    - _RgbNormalAPan_Ph: {r: 0, g: 0, b: 0, a: 0}
+    - _RgbNormalBBlendSources: {r: 0, g: 0, b: 0, a: 0}
+    - _RgbNormalBPan: {r: 0, g: 0, b: 0, a: 0}
+    - _RgbNormalBPan_Ph: {r: 0, g: 0, b: 0, a: 0}
+    - _RgbNormalGBlendSources: {r: 0, g: 0, b: 0, a: 0}
+    - _RgbNormalGPan: {r: 0, g: 0, b: 0, a: 0}
+    - _RgbNormalGPan_Ph: {r: 0, g: 0, b: 0, a: 0}
+    - _RgbNormalRBlendSources: {r: 0, g: 0, b: 0, a: 0}
+    - _RgbNormalRPan: {r: 0, g: 0, b: 0, a: 0}
+    - _RgbNormalRPan_Ph: {r: 0, g: 0, b: 0, a: 0}
     - _Shadow2ndColor: {r: 0.68, g: 0.65999997, b: 0.78999996, a: 1}
     - _Shadow3rdColor: {r: 0, g: 0, b: 0, a: 0}
     - _ShadowAOShift: {r: 0, g: 1, b: 0, a: 1}
     - _ShadowAOShift2: {r: 0, g: 1, b: 0, a: 1}
     - _ShadowBorderColor: {r: 1, g: 0.09999997, b: 0, a: 1}
     - _ShadowColor: {r: 0.82, g: 0.76, b: 0.85, a: 1}
+    - _ShadowSDFForward: {r: 0, g: 0, b: 1, a: 0}
+    - _ShadowSDFRight: {r: -1, g: 0, b: 0, a: 0}
     - _Sheer_EyeletColor: {r: 0.75, g: 0.7, b: 0.6, a: 1}
     - _Sheer_LaceColor: {r: 1, g: 1, b: 1, a: 1}
     - _Sheer_PrintColorA: {r: 0.85, g: 0.82, b: 0.75, a: 1}
@@ -3978,27 +4281,6 @@ Material:
     - _Stretch_Squash: {r: 0.9, g: 0.55, b: 0, a: 0}
     - _Stretch_WrinkleSet: {r: 180, g: 0.6, b: 0.5, a: 0}
     - _Swarm_UV: {r: 0, g: 0, b: 1, a: 0}
-    - _Tattoo1_Color: {r: 1, g: 1, b: 1, a: 1}
-    - _Tattoo1_FlowColor: {r: 1, g: 1, b: 1, a: 1}
-    - _Tattoo1_GlowColor: {r: 0.2, g: 1, b: 0.8, a: 1}
-    - _Tattoo1_OutlineColor: {r: 0, g: 0, b: 0, a: 1}
-    - _Tattoo1_SheenColor: {r: 1, g: 1, b: 1, a: 1}
-    - _Tattoo1_SheenSet: {r: 0.85, g: 0.05, b: 0, a: 0}
-    - _Tattoo1_UVKey: {r: 0.5, g: 0.09999997, b: 1, a: 1}
-    - _Tattoo2_Color: {r: 1, g: 1, b: 1, a: 1}
-    - _Tattoo2_FlowColor: {r: 1, g: 1, b: 1, a: 1}
-    - _Tattoo2_GlowColor: {r: 0.2, g: 1, b: 0.8, a: 1}
-    - _Tattoo2_OutlineColor: {r: 0, g: 0, b: 0, a: 1}
-    - _Tattoo2_SheenColor: {r: 1, g: 1, b: 1, a: 1}
-    - _Tattoo2_SheenSet: {r: 0.85, g: 0.05, b: 0, a: 0}
-    - _Tattoo2_UVKey: {r: 0.5, g: 0.09999997, b: 1, a: 1}
-    - _Tattoo3_Color: {r: 1, g: 1, b: 1, a: 1}
-    - _Tattoo3_FlowColor: {r: 1, g: 1, b: 1, a: 1}
-    - _Tattoo3_GlowColor: {r: 0.2, g: 1, b: 0.8, a: 1}
-    - _Tattoo3_OutlineColor: {r: 0, g: 0, b: 0, a: 1}
-    - _Tattoo3_SheenColor: {r: 1, g: 1, b: 1, a: 1}
-    - _Tattoo3_SheenSet: {r: 0.85, g: 0.05, b: 0, a: 0}
-    - _Tattoo3_UVKey: {r: 0.5, g: 0.09999997, b: 1, a: 1}
     - _TouchGlow_Color: {r: 1, g: 0.4, b: 0.8, a: 1}
     - _Touch_NativeCtl: {r: 0.8, g: 3, b: 1.5, a: 1}
     - _Vtx_Fracture_Drop: {r: 0, g: 0.85, b: 0.5, a: 0.1}

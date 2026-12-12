@@ -143,11 +143,11 @@ Shader "VixForge/World Surface"
 
         [HideInInspector] s_start_MainHueShift ("Hue Shift--{reference_property:_MainHueShiftToggle,tooltip:''Turns the colour round the colour wheel.''}", Float) = 0
         [HideInInspector][ToggleUI] _MainHueShiftToggle ("Enable--{tooltip:''Turns the hue shift on.''}", Float) = 0
-        [VixForgeWideEnum(OKLab, 0, HSV, 1, Okhsv, 2)] _MainHueShiftColorSpace ("Color Space--{tooltip:''OKLab keeps the brightness even as the hue turns. HSV is the classic colour wheel. Okhsv keeps every colour as vivid as it was, so a strong red turns into an equally strong blue, and it can colour greys with Colorize.''}", Int) = 0
+        [VixForgeWideEnum(OKLab, 0, HSV, 1, Okhsv, 2)] _MainHueShiftColorSpace ("Color Space--{tooltip:''OKLab keeps the brightness even as the hue turns. HSV is the classic colour wheel. Okhsv keeps every colour as vivid as it was, so a strong red turns into an equally strong blue.''}", Int) = 0
         [VixForgeWideEnum(Hue Select, 0, Hue Shift, 1)] _MainHueShiftSelectOrShift ("Mode--{tooltip:''Hue Shift turns the colour by Shift. Hue Select sets the hue to Shift outright.''}", Int) = 1
         [ToggleUI] _MainHueShiftReplace ("Replace--{tooltip:''On, the red of the Mask blends between your colour and the shifted one. Off, it adds to the shift, so the hue changes across the mask.''}", Float) = 1
         _MainHueShift ("Shift--{tooltip:''How far round the wheel. 1 is a full turn.''}", Range(0, 1)) = 0
-        _MainHueShiftColorize ("Colorize--{condition_show:(_MainHueShiftColorSpace==2),tooltip:''Gives greys, whites and pale colours some of the hue, so the shift shows on them too. 0 only turns colour that is already there. Black always stays black.''}", Range(0, 1)) = 0
+        _MainHueShiftColorize ("Colorize--{tooltip:''Gives greys, whites and pale colours some of the hue, so the shift shows on them too. 0 only turns colour that is already there. Black stays black: to shift a black material, give it a dark colour in Color first.''}", Range(0, 1)) = 0
         _MainHueShiftSpeed ("Speed--{tooltip:''Keeps the hue turning over time.''}", Float) = 0
         [HideInInspector] _MainHueShiftSpeed_Ph ("", Float) = 0
         [ToggleUI] _MainHueALCTEnabled ("Beat Hue Run--{condition_show:(_UseAudioLink==1),tooltip:''Turns the hue in time with the music.''}", Float) = 0

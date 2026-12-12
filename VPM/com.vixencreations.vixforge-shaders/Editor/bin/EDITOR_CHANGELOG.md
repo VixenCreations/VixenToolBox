@@ -6,6 +6,15 @@
 Version history for the material inspector and the tools that ship with it. These are the editor's own version numbers, starting at 1.0.0 when the VixForge Editor was first built. They do not track the shader releases; shader changes live in the Latex Ultra and Toon changelogs.
 
 ***
+## [2.13.0] - 2026-12-11
+
+*A new Color Toggles tool for outfit colour controls.*
+
+### Added
+
+* **Color Toggles** under **Tools** in the Shader Hub puts colour controls for an outfit in your avatar's menu: a **Hue** slider, a **Color Palette** slider through colours you pick, **Brightness** and **Colorize** sliders, and an on/off toggle for each effect. Tick each material you want and pick its controls. With VRCFury they're VRCFury toggles; without it they go into your avatar's FX controller and menu. A material another toggle swaps onto the outfit gets set up too, so the controls work on it as well
+
+***
 ## [2.12.0] - 2026-12-04
 
 *Locked materials load lighter: matcap settings lock in, and tessellation stays only where it can show.*

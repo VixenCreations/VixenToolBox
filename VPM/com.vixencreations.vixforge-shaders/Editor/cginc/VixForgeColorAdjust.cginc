@@ -195,6 +195,16 @@ float3 VF_OkhsvToLin(float3 hsv)
     return outC;
 }
 
+float3 VF_CAColorizeOkhsv(float3 hsv, float colorize)
+{
+    float hs, hc;
+    sincos(hsv.x * 6.28318530718, hs, hc);
+    float2 dir = lerp(float2(0.8726, 0.4885), float2(hc, hs), saturate(hsv.y / colorize));
+    hsv.x = (dot(dir, dir) > 1.0e-8) ? frac(atan2(dir.y, dir.x) / 6.28318530718) : 0.0812;
+    hsv.y = max(hsv.y, saturate(colorize));
+    return hsv;
+}
+
 float3 VF_CAHueShiftEx(float3 col, float shift, float space, float selectOrShift, float colorize)
 {
     float3 outC;
@@ -202,32 +212,31 @@ float3 VF_CAHueShiftEx(float3 col, float shift, float space, float selectOrShift
     {
         float3 hsv = VF_LinToOkhsv(saturate(col));
         [branch] if (colorize > 1.0e-4)
-        {
-            float hs, hc;
-            sincos(hsv.x * 6.28318530718, hs, hc);
-            float2 dir = lerp(float2(0.8726, 0.4885), float2(hc, hs), saturate(hsv.y / colorize));
-            hsv.x = (dot(dir, dir) > 1.0e-8) ? frac(atan2(dir.y, dir.x) / 6.28318530718) : 0.0812;
-            hsv.y = max(hsv.y, saturate(colorize));
-        }
+            hsv = VF_CAColorizeOkhsv(hsv, colorize);
         hsv.x = frac(hsv.x * selectOrShift + shift);
         outC = VF_OkhsvToLin(hsv);
     }
-    else if (space > 0.5)
-    {
-        float3 hsv = VF_CARGBtoHSV(col);
-        hsv.x = hsv.x * selectOrShift + shift;
-        outC = VF_CAHSVtoRGB(hsv);
-    }
     else
     {
-        float3 lab = VF_CALinToOklab(col);
-        float ch = length(lab.yz);
-        lab.y = (selectOrShift > 0.5) ? lab.y : ch;
-        lab.z = (selectOrShift > 0.5) ? lab.z : 0.0;
-        float sn, cs;
-        sincos(shift * 6.28318530718, sn, cs);
-        lab.yz = float2(cs * lab.y - sn * lab.z, sn * lab.y + cs * lab.z);
-        outC = VF_OkGamutClip(VF_CAOklabToLin(lab));
+        [branch] if (colorize > 1.0e-4)
+            col = VF_OkhsvToLin(VF_CAColorizeOkhsv(VF_LinToOkhsv(saturate(col)), colorize));
+        [branch] if (space > 0.5)
+        {
+            float3 hsv = VF_CARGBtoHSV(col);
+            hsv.x = hsv.x * selectOrShift + shift;
+            outC = VF_CAHSVtoRGB(hsv);
+        }
+        else
+        {
+            float3 lab = VF_CALinToOklab(col);
+            float ch = length(lab.yz);
+            lab.y = (selectOrShift > 0.5) ? lab.y : ch;
+            lab.z = (selectOrShift > 0.5) ? lab.z : 0.0;
+            float sn, cs;
+            sincos(shift * 6.28318530718, sn, cs);
+            lab.yz = float2(cs * lab.y - sn * lab.z, sn * lab.y + cs * lab.z);
+            outC = VF_OkGamutClip(VF_CAOklabToLin(lab));
+        }
     }
     return outC;
 }

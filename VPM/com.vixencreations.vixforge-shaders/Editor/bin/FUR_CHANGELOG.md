@@ -6,6 +6,15 @@
 Version history for the Fur Pro shader. Fur Pro shares its lighting stack and toolkit with Latex Ultra, Toon and Clothing Pro, so that shared part tracks the Latex Ultra changelog. The inspector and its tools keep their own.
 
 ***
+## [2.12.0] - 2026-12-11
+
+*Hue Shift can colour whites and greys in every colour space.*
+
+### Changed
+
+* **Colorize** under **Hue Shift** now works in every **Color Space**, not only Okhsv, so whites and greys take on the hue in OKLab and HSV too. If a material in OKLab or HSV picks up a tint after this update, set its **Colorize** to 0 for the old look. Black still stays black: to shift a black material, give it a dark colour in **Color** first
+
+***
 ## [2.11.0] - 2026-12-04
 
 *Uploads get lighter: locked materials leave Unity's Standard shader out.*
