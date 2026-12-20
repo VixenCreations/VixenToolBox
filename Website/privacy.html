@@ -37,7 +37,7 @@
           "@id": "https://vixencreations.github.io/VixenToolBox/privacy.html",
           "name": "Privacy Policy",
           "url": "https://vixencreations.github.io/VixenToolBox/privacy.html",
-          "dateModified": "2026-12-07T00:00:00+00:00",
+          "dateModified": "2026-12-20T00:00:00+00:00",
           "publisher": {
             "@type": "Organization",
             "@id": "https://vixencreations.github.io/VixenToolBox/#organization",
@@ -225,7 +225,7 @@
                 <p class="text-glow-cyan" style="font-size: 1.1rem; max-width: 850px; margin: 0 auto; line-height: 1.6;">
                     What our website, the Vixens Toolbox, our shaders, VixForge Camera Pro, our Discord server and its bot, and our supporter platforms do with your information. Most of it collects nothing at all. The Discord bot is the one that keeps records, and this page says exactly what it keeps.
                 </p>
-                <p class="legal-updated">Last updated 7 December 2026. Read it with our <a href="terms.html">Terms of Service</a>.</p>
+                <p class="legal-updated">Last updated 20 December 2026. Read it with our <a href="terms.html">Terms of Service</a>.</p>
             </div>
 
             <div class="competitive-grid" style="margin-top: 2rem;">
@@ -298,7 +298,7 @@
                                     </tr>
                                     <tr>
                                         <td>Discord server and bot</td>
-                                        <td>Messages you post, DMs you send the bot (read to reply; what it remembers from them is kept encrypted, and you can turn that off), voice channel joins and leaves, your username and user ID, the member list, moderation records and warnings, a staff log of deleted and edited messages, giveaway entries, ticket transcripts, your game scores, pets, adventure saves and voice time, your PiShock link if you make one, and a one-way code for each license key you verify. No AI ever sees any of it.</td>
+                                        <td>Messages you post, DMs you send the bot (read to reply; what it remembers from them is kept encrypted, and you can turn that off), voice channel joins and leaves, your username and user ID, the member list, moderation records and warnings, a staff log of deleted and edited messages, giveaway entries, ticket transcripts, beta tester applications, your game scores, pets, adventure saves and voice time, your PiShock link if you make one, and a one-way code for each license key you verify. The bot itself uses no AI.</td>
                                         <td>A computer we run ourselves, Discord, and PiShock if you link it</td>
                                     </tr>
                                     <tr>
@@ -403,7 +403,7 @@
                         <p class="comp-text">
                             Everything you post in our Discord server is handled by Discord under the <a href="https://discord.com/privacy" target="_blank" rel="noopener">Discord Privacy Policy</a>. On top of that, our own bot, VixForge Bot, runs in the server to keep scammers and raids out, run support tickets, post updates from our GitHub projects, and chat, play games and joke around. It runs on a computer we operate ourselves. It works only in our server, and it leaves any other server it is added to.
                         </p>
-                        <p class="comp-text mt-2"><strong>No AI.</strong> The bot doesn't use artificial intelligence. Its replies come from rules and lines we wrote, and they run on the bot's own computer. Your messages are never sent to an AI service, and nothing you post is used to train anything.</p>
+                        <p class="comp-text mt-2"><strong>The bot and AI.</strong> The bot doesn't use artificial intelligence. Its replies come from rules and lines we wrote, and they run on the bot's own computer. We do sometimes use an AI assistant when we review the bot's logs to fix its replies or find a problem. It can then read the parts of the logs we're working on, with usernames, user IDs and message text. We don't train anything on what you post.</p>
                         <p class="comp-text mt-2"><strong>The message log.</strong> To review scams, raids and rule breaks after the fact, the bot keeps a log of every message posted by a person in the channels it can see, including staff messages and edits. For each message it records:</p>
                         <ul class="legal-list comp-text">
                             <li>the channel, your username, your Discord user ID and the message ID;</li>
@@ -433,7 +433,9 @@
                             <li>The bot keeps a copy of the server's audit log, the record Discord already keeps of staff and server changes (bans, role changes, deleted messages, channel edits and so on), with who made each change, who it affected and the reason. It is stored on a computer we operate, only staff can read it, and entries older than 90 days are deleted automatically.</li>
                         </ul>
 
-                        <p class="comp-text mt-2"><strong>Support tickets.</strong> When you run <code>/ticket create</code>, the bot makes a private channel named after your username that only you, the server owner, our listed staff and server administrators can see. The channel's topic holds your user ID so the bot knows whose ticket it is. When the ticket is closed, the bot saves a transcript to a text file on its computer (each message's author, user ID, text, attachment links, embed titles and descriptions, and sticker names) and then deletes the channel. Transcripts are kept until we delete them.</p>
+                        <p class="comp-text mt-2"><strong>Support tickets.</strong> When you press <strong>Open a ticket</strong> or run <code>/ticket create</code>, the bot makes a private channel named after your username that only you, the server owner, our listed staff and server administrators can see. Staff can rename it, and can add another member to help. Someone who is added can read the whole ticket, and the bot says so in the ticket when a member is added or removed. The channel's topic holds your user ID so the bot knows whose ticket it is. When the ticket is closed, the bot saves a transcript to a text file on its computer (each message's author, user ID, text, attachment links, embed titles and descriptions, and sticker names) and moves the channel to a private archive that only our staff can see. Transcripts and archived tickets are kept until we delete them.</p>
+
+                        <p class="comp-text mt-2"><strong>Beta tester applications.</strong> When you apply with <code>/apply</code> or the <strong>Apply for the beta</strong> button, the bot posts your answers in a private channel that only our staff can see, with your username, user ID, profile picture, and the dates you made your account and joined the server. The form asks things like whether you're 18 or older, your VRChat name or Joystick TV channel, how you play or stream, which devices you own and how much time you have to test. On its own computer the bot saves only your user ID, which beta you applied for, when, how many times, and a link to the staff post. Its working logs note that you applied, never your answers. If you stop partway through, nothing is sent or saved.</p>
 
                         <p class="comp-text mt-2"><strong>GitHub updates.</strong> GitHub sends news of activity in our public repositories (new code, releases, issues and pull requests) through a relay service, smee.io, and the bot posts it in a channel. The bot keeps the raw notices in files on its computer, up to 64 MB per file with the two files before it kept. They hold what GitHub sends: the public activity itself and the GitHub usernames of the people involved.</p>
 
@@ -545,6 +547,7 @@
                         <ul class="legal-list comp-text">
                             <li><strong>Keeping the Discord server safe</strong>: the message log, automatic moderation, join checks, the server snapshot, staff records, warnings and the server log (our legitimate interest in protecting members from scams, spam and raids, and in running the server well).</li>
                             <li><strong>Helping you</strong>: tickets, transcripts, emails and messages (our legitimate interest in giving support, and performing our agreement with you when you are a supporter).</li>
+                            <li><strong>Choosing beta testers</strong>: the answers you send in a beta tester application (your consent, which you can take back at any time).</li>
                             <li><strong>Running the bot's games, chat and extras</strong>: what the bot remembers from your DMs apart from the items below, scores, pets, adventure saves, voice time, Fox Coins and their history, Urban Dictionary lookups, your 18+ choice, the stop list, giveaway entries, event reminders and your PiShock link (our legitimate interest in running the features you choose to use).</li>
                             <li><strong>Mood notes, health plans and recent messages the bot remembers from your DMs</strong>: only after you say yes, and you can take it back at any time (your explicit consent).</li>
                             <li><strong>Delivering what you paid for</strong>: purchase and membership records, Discord roles and the license key claims from <code>/verify</code> (performing our agreement with you).</li>
@@ -562,8 +565,8 @@
                     </div>
                     <div class="comp-section comp-vixen">
                         <ul class="legal-list comp-text">
-                            <li><strong>The services we use</strong>, each for its own part: Discord, GitHub, smee.io, Gumroad, Jinxxy, Patreon, Ko-fi, PayPal, Cash App, Google when you use Auto Translate, and <a href="https://pishock.com/" target="_blank" rel="noopener">PiShock</a> when you link a device, under its own terms.</li>
-                            <li><strong>Our server staff</strong> see the moderation records in the staff channel, including new-account alerts, your warnings and action history, the server log, and the tickets they are added to.</li>
+                            <li><strong>The services we use</strong>, each for its own part: Discord, GitHub, smee.io, Gumroad, Jinxxy, Patreon, Ko-fi, PayPal, Cash App, Google when you use Auto Translate, the AI assistant we sometimes use to review the bot's logs, and <a href="https://pishock.com/" target="_blank" rel="noopener">PiShock</a> when you link a device, under its own terms.</li>
+                            <li><strong>Our server staff</strong> see the moderation records in the staff channel, including new-account alerts, your warnings and action history, the server log, beta tester applications, and the tickets they are added to.</li>
                             <li><strong>Other members</strong> see what the bot posts in the server, such as welcomes, leaderboards, voice time and PiShock sends.</li>
                             <li><strong>Discord</strong>, if we report an account for breaking its rules.</li>
                             <li><strong>The authorities</strong>, if the law requires it, or if it is needed to protect someone's safety.</li>
@@ -605,8 +608,12 @@
                                         <td>The current file plus two older ones, 64 MB each, oldest first.</td>
                                     </tr>
                                     <tr>
-                                        <td>Ticket transcripts</td>
+                                        <td>Archived tickets and ticket transcripts</td>
                                         <td>Until we delete them.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Beta tester applications (<code>/apply</code>)</td>
+                                        <td>Until we delete them, or you ask us to.</td>
                                     </tr>
                                     <tr>
                                         <td>Game scores, pets, adventure saves, voice time, Fox Coins balances and items, and your 18+ choice</td>
@@ -693,7 +700,7 @@
                         <ul class="legal-list comp-text">
                             <li>tell you what we hold about you and give you a copy;</li>
                             <li>correct anything that is wrong;</li>
-                            <li>delete it, including your entries in the bot's logs, server snapshot, audit log copy and AutoMod records, your ticket transcripts, your scores, pets, adventure saves, voice time, Fox Coins and their history, giveaway entries, what the bot remembers from your DMs, and your PiShock link;</li>
+                            <li>delete it, including your entries in the bot's logs, server snapshot, audit log copy and AutoMod records, your archived tickets and their transcripts, your beta tester applications, your scores, pets, adventure saves, voice time, Fox Coins and their history, giveaway entries, what the bot remembers from your DMs, and your PiShock link;</li>
                             <li>stop using it for a purpose, or take you off the supporter wall.</li>
                         </ul>
                         <p class="comp-text">
