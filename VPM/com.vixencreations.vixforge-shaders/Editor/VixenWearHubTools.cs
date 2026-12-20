@@ -173,7 +173,8 @@ public partial class VixenWearHub
                 Id = "texture-check", Title = "Texture Check", Category = ToolCatTextures,
                 WindowType = typeof(VixForgeTextureAuditWindow), FirstOpen = VixForgeTextureAudit.Open,
                 Description = "Adds up what every texture on the avatar costs in memory and ranks it the way VRChat does. "
-                    + "Fixes colour space, normal map settings, mipmaps and compression in one go. Start here if an "
+                    + "Fix All corrects colour space and shrinks oversized bent normal maps. Normal maps, mipmaps and big "
+                    + "textures get a button each, and uncompressed ones are pointed out for you to set. Start here if an "
                     + "upload was refused.",
             },
             new HubTool

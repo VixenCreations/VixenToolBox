@@ -6,6 +6,15 @@
 Version history for the Latex Ultra shader. The inspector and the tools that ship with it keep their own changelog, as does the Toon shader.
 
 ***
+## [5.12.1] - 2026-12-20
+
+*Fixes to the tools that come with the shader. The shader itself hasn't changed.*
+
+### Fixed
+
+* **Texture Check**, **Texture Uses**, **Matcap Atlas** and the **Shader Patcher** in the Shader Hub each have a fix. The **Editor** changelog has the details. You don't need to unlock or relock your materials.
+
+***
 ## [5.12.0] - 2026-12-11
 
 *Hue Shift can colour whites and greys in every colour space.*

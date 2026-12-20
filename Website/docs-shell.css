@@ -412,6 +412,65 @@
         background: linear-gradient(180deg, rgba(9, 8, 13, 0), rgba(9, 8, 13, 0.6));
     }
 
+/* Whole-window screenshots: shown uncropped, so every control is readable */
+.hub-shot {
+    margin: 0 0 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--bg);
+}
+
+    .hub-shot img, .hub-themes img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+.hub-shots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    align-items: start;
+    gap: 1rem;
+    margin: 0 0 1.25rem;
+}
+
+    .hub-shots .hub-shot {
+        margin: 0;
+    }
+
+.hub-themes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin: 0 0 1rem;
+}
+
+    .hub-themes figure {
+        margin: 0;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        background: var(--bg);
+    }
+
+    .hub-themes figcaption {
+        padding: 0.45rem 0.75rem;
+        font-size: 0.88rem;
+        color: var(--text-muted);
+    }
+
+/* Keeps a linked tool's heading clear of the sticky filter bar */
+.tool-section {
+    scroll-margin-top: 8rem;
+}
+
+@media (max-width: 900px) {
+    .tool-section {
+        scroll-margin-top: 12rem;
+    }
+}
+
 /* News and posts */
 .docs-shell .news-hero-art {
     max-height: 260px;

@@ -56,7 +56,7 @@ namespace VixForgeEditor
             }
             else
             {
-                float width = EditorGUIUtility.currentViewWidth / 2;
+                float width = Mathf.Max(60f, (position.width - 12f) / 2f);
                 foreach((Material material, string propertyName) in _textureUses)
                 {
                     GUILayout.BeginHorizontal();

@@ -228,7 +228,7 @@ namespace Vixforge.Toolkit.Diagnostics
                                       .First().Key;
             int majorityCount = values.Count(v => v.value == majorityVal);
 
-            var info = new Label($"Mismatched shader toggle properties across materials sharing a shader family break GPU Instancing and SRP Batching. Standardize '{propName}' unless intentionally toggled per renderer.");
+            var info = new Label($"These materials don't agree on '{propName}'. If they should look the same, set them all one way below. If the difference is on purpose, leave it.");
             info.style.whiteSpace = WhiteSpace.Normal;
             info.style.marginBottom = 6;
             recBox.Add(info);

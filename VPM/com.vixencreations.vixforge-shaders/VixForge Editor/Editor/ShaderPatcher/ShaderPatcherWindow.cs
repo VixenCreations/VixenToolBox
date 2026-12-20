@@ -91,9 +91,9 @@ namespace VixForgeEditor.ShaderPatcher {
 
             // Own row so a narrow window cannot squeeze the label out of the toggle.
             EditorGUI.BeginChangeCheck();
-            allowUntested = GUILayout.Toggle(allowUntested, new GUIContent(" Allow untested versions",
+            allowUntested = EditorGUILayout.ToggleLeft(new GUIContent("Allow untested versions",
                 "Lets a patch run against a version of the shader it has not been checked against. It will still refuse if any anchor is missing."),
-                s_body);
+                allowUntested, s_body);
             if (EditorGUI.EndChangeCheck()) EditorPrefs.SetBool(AllowUntestedKey, allowUntested);
 
             EditorGUILayout.Space(6);

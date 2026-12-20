@@ -255,7 +255,7 @@ Every tool lives in the Shader Hub. Open **VixenTools > Shader Hub** and pick th
 
 | Tool | What It Does |
 | --- | --- |
-| **Texture Check** | Adds up what your textures cost in memory and ranks it the way VRChat does. Fixes colour space, normal map settings, mipmaps and compression in one go. Start here if an upload was refused. |
+| **Texture Check** | Adds up what your textures cost in memory and ranks it the way VRChat does. **Fix All** corrects colour space and shrinks oversized bent normal maps. Normal maps, mipmaps and big textures get a button each, and uncompressed ones are pointed out for you to set. Start here if an upload was refused. |
 | **Texture Packer** | Combines separate greyscale maps into the channels of one texture, which is what the packed PBR and mask slots want. |
 | **Matcap Atlas** | Packs several matcaps into one texture and paints the map that says which part of the mesh gets which. Also on the **Build Atlas In Unity** button inside each matcap layer. |
 | **Texture Uses** | Every material that uses one texture. Right-click a texture in the Project window and pick *VixForge Editor > Textures > Find Uses*. |

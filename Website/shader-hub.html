@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary SEO -->
+    <title>Vixens Toolbox | The VixForge Shader Hub</title>
+    <meta name="title" content="Vixens Toolbox | The VixForge Shader Hub">
+    <meta name="description" content="A tour of the VixForge Shader Hub: every guide, panel and tool that comes with the VixForge shaders for VRChat, with a screenshot and how to use each one.">
+    <meta name="keywords" content="VixForge Shader Hub, VRChat shader tools, Unity material tools, material locking, Switchboard, Texture Check, Texture Packer, matcap atlas, decal placement, Poiyomi to VixForge, lilToon to VixForge, color toggles, preset toggle, Touch Setup, VixForge Editor, VixForge Interactive, Vixenlicous">
+    <meta name="author" content="Vixenlicous | VixForge Interactive">
+    <meta name="theme-color" content="#ff00aa">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://vixencreations.github.io/VixenToolBox/shader-hub.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://vixencreations.github.io/VixenToolBox/shader-hub.html">
+    <meta property="og:title" content="Vixens Toolbox | The VixForge Shader Hub">
+    <meta property="og:description" content="A tour of the VixForge Shader Hub: every guide, panel and tool that comes with the VixForge shaders for VRChat, with a screenshot and how to use each one.">
+    <meta property="og:image" content="https://vixencreations.github.io/VixenToolBox/banner.png">
+    <meta property="og:site_name" content="VixForge Interactive | Vixens Toolbox">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://vixencreations.github.io/VixenToolBox/shader-hub.html">
+    <meta name="twitter:title" content="Vixens Toolbox | The VixForge Shader Hub">
+    <meta name="twitter:description" content="A tour of the VixForge Shader Hub: every guide, panel and tool that comes with the VixForge shaders for VRChat, with a screenshot and how to use each one.">
+    <meta name="twitter:image" content="https://vixencreations.github.io/VixenToolBox/banner.png">
+    <meta name="twitter:site" content="@VixForge">
+
+    <!-- Structured Data for Google Rich Results -->
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "TechArticle",
+          "headline": "The VixForge Shader Hub",
+          "description": "A tour of the VixForge Shader Hub: every guide, panel and tool that comes with the VixForge shaders for VRChat, with a screenshot and how to use each one.",
+          "author": {
+            "@type": "Organization",
+            "name": "VixForge Interactive"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "VixForge Interactive"
+          },
+          "url": "https://vixencreations.github.io/VixenToolBox/shader-hub.html",
+          "image": "https://vixencreations.github.io/VixenToolBox/previews/shader-hub/home.webp",
+          "keywords": "VixForge Shader Hub, VRChat shader tools, material locking, texture packer, matcap atlas, avatar color toggles"
+        }
+    </script>
+
+    <!-- Brand entity: ties every storefront and channel to one identity -->
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "@id": "https://vixencreations.github.io/VixenToolBox/#organization",
+          "name": "VixForge Interactive",
+          "alternateName": ["VixenCreations"],
+          "url": "https://vixencreations.github.io/VixenToolBox/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://vixencreations.github.io/VixenToolBox/banner.png",
+            "width": "1200",
+            "height": "630"
+          },
+          "image": {
+            "@type": "ImageObject",
+            "url": "https://vixencreations.github.io/VixenToolBox/banner.png",
+            "width": "1200",
+            "height": "630"
+          },
+          "description": "VixForge Interactive builds avatar and world shaders with Unity editor tooling for VRChat, for Unity 2022.3 on the Built-in Render Pipeline.",
+          "founder": {
+            "@type": "Person",
+            "@id": "https://vixencreations.github.io/VixenToolBox/#founder",
+            "name": "Vixenlicious",
+            "alternateName": ["Vixenlicous"],
+            "jobTitle": "Lead Developer & Creative Director",
+            "url": "https://github.com/VixenCreations"
+          },
+          "knowsAbout": [
+            "VRChat avatar shaders",
+            "Unity 2022.3",
+            "Built-in Render Pipeline",
+            "AudioLink",
+            "VRC Light Volumes",
+            "LTCGI",
+            "VRSL",
+            "VRCFury",
+            "Modular Avatar",
+            "UdonSharp",
+            "HLSL"
+          ],
+          "sameAs": [
+            "https://x.com/VixForge",
+            "https://www.youtube.com/@vixenlicous",
+            "https://vixenlicous.gumroad.com",
+            "https://jinxxy.com/Vixenlicious",
+            "https://github.com/VixenCreations",
+            "https://www.patreon.com/cw/Vixenlicious",
+            "https://ko-fi.com/vixenlicous"
+          ]
+        }
+    </script>
+
+    <!-- Icons -->
+    <link rel="icon" href="./favicon.ico">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+
+    <!-- UI Framework -->
+    <script type="module" src="web-components.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="docs-shell.css">
+
+</head>
+
+<body class="docs-shell rail-sections-only">
+    <div class="background-art"></div>
+
+    <nav class="sidebar">
+        <div class="sidebar-brand">
+            <a href="index.html" class="brand-logo-link"><img src="banner.png" class="sidebar-brand-logo" width="1536" height="665" alt="VixForge Interactive - Shaders, Worlds, Haptics" /></a>
+            <h2 class="text-glow-cyan">VIXENS TOOLBOX</h2>
+            <div class="caption1 text-glow-pink" style="letter-spacing: 1px;">by VixForge Interactive</div>
+        </div>
+
+        <div class="nav-links">
+            <div class="nav-group-label">Toolbox</div>
+            <fluent-anchor href="index.html" class="nav-item">
+                <svg slot="start" width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M10 2.5L2 8.5H4V16.5H8V11.5H12V16.5H16V8.5H18L10 2.5Z" /></svg>
+                VPM Registry
+            </fluent-anchor>
+            <fluent-anchor href="tools.html" class="nav-item">
+                <svg slot="start" width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2ZM11 14C11 14.5523 10.5523 15 10 15C9.44772 15 9 14.5523 9 14V10C9 9.44772 9.44772 9 10 9C10.5523 9 11 9.44772 11 10V14ZM10 8C9.44772 8 9 7.55228 9 7C9 6.44772 9.44772 6 10 6C10.5523 6 11 6.44772 11 7C11 7.55228 10.5523 8 10 8Z" /></svg>
+                List of Tools
+            </fluent-anchor>
+            <fluent-anchor href="why-choose-us.html" class="nav-item">
+                <svg slot="start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                Why Choose Us?
+            </fluent-anchor>
+            <fluent-anchor href="how-to.html" class="nav-item">
+                <svg slot="start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                How To
+            </fluent-anchor>
+            <div class="nav-group-label">Studio</div>
+            <fluent-anchor href="about.html" class="nav-item">
+                <svg slot="start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                About Us
+            </fluent-anchor>
+            <fluent-anchor href="products.html" class="nav-item">
+                <svg slot="start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                Our Products
+            </fluent-anchor>
+            <fluent-anchor href="news.html" class="nav-item">
+                <svg slot="start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v13H4a2 2 0 0 0-2 2 2 2 0 0 0 2 2z"></path><path d="M18 14h-8"></path><path d="M15 18h-5"></path><path d="M10 6h8v4h-8z"></path></svg>
+                News
+            </fluent-anchor>
+            <fluent-anchor href="behind-the-forge.html" class="nav-item">
+                <svg slot="start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
+                Behind The Forge
+            </fluent-anchor>
+            <fluent-anchor href="research.html" class="nav-item">
+                <svg slot="start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"></path><path d="M8.5 2h7"></path><path d="M7 16h10"></path></svg>
+                Research
+            </fluent-anchor>
+            <div class="nav-group-label">Docs</div>
+            <fluent-anchor href="shaderdocs.html" class="nav-item">
+                <svg slot="start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M7 9.5a5.5 5.5 0 0 1 5-3"></path><circle cx="9.5" cy="9.5" r="1.2" fill="currentColor" stroke="none"></circle></svg>
+                Shader Docs
+            </fluent-anchor>
+            <fluent-anchor href="shader-hub.html" class="nav-item nav-sub active">
+                <svg slot="start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18"></path><path d="M9 9v11"></path></svg>
+                Shader Hub
+            </fluent-anchor>
+            <fluent-anchor href="bot-features.html" class="nav-item">
+                <svg slot="start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                VixForge Bot
+            </fluent-anchor>
+            <div class="nav-group-label">Updates</div>
+            <fluent-anchor href="changelog.html" class="nav-item">
+                <svg slot="start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                Toolbox Changes
+            </fluent-anchor>
+            <fluent-anchor href="shader-changelogs.html" class="nav-item">
+                <svg slot="start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                Shader Changelogs
+            </fluent-anchor>
+            <fluent-anchor href="bot-changelog.html" class="nav-item">
+                <svg slot="start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                Bot Changelog
+            </fluent-anchor>
+            <fluent-anchor href="upcoming-changes.html" class="nav-item">
+                <svg slot="start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                Upcoming Changes
+            </fluent-anchor>
+            <fluent-anchor href="planned-features.html" class="nav-item">
+                <svg slot="start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
+                Planned Features
+            </fluent-anchor>
+            <div class="nav-group-label">Policies</div>
+            <fluent-anchor href="ai-transparency.html" class="nav-item">
+                <svg slot="start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                AI Transparency
+            </fluent-anchor>
+            <fluent-anchor href="privacy.html" class="nav-item">
+                <svg slot="start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><rect x="9" y="11" width="6" height="5" rx="1"></rect><path d="M10 11V9a2 2 0 0 1 4 0v2"></path></svg>
+                Privacy Policy
+            </fluent-anchor>
+            <fluent-anchor href="terms.html" class="nav-item">
+                <svg slot="start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><polyline points="9 15 11 17 15 13"></polyline></svg>
+                Terms of Service
+            </fluent-anchor>
+        </div>
+    </nav>
+
+    <main class="main-wrapper">
+        <div class="docs-layout">
+        <div class="docs-main" data-chip-label="Show" data-search-label="Filter tools and features&hellip;">
+        <div class="col align-items-center content page-header">
+            <div class="col w-100 text-center mb-2">
+                <h1 class="text-glow-pink">The Shader Hub</h1>
+                <p class="caption1 mt-2 page-subtitle">
+                    One window in Unity with the guides, the changelogs and every tool. It comes with all of our shaders.
+                    Click any screenshot to see it full size.
+                </p>
+                <p class="caption2 mt-3 page-subtitle">
+                    Open it from <strong>VixenTools &gt; Shader Hub</strong>. These screenshots use VRChat's sample robot, so your
+                    own lists will show your meshes and materials. Looking for a setting on a material? That's in the
+                    <a href="shaderdocs.html" class="neon-link">Shader Docs</a>.
+                </p>
+            </div>
+        </div>
+
+            <section id="home" class="glass-panel shader-section tool-section">
+                <div class="row justify-content-between align-items-center tool-head">
+                    <h2 class="m-0">Home and the library</h2>
+                    <span class="shader-tag">Hub</span>
+                </div>
+                <p class="tab-desc">Open the Hub and everything is in the list on the left.</p>
+                <div class="hub-shot">
+                    <img src="previews/shader-hub/home.webp" width="1180" height="860" alt="The Shader Hub home page, with the library on the left and a button for every tool" class="preview-trigger" loading="lazy">
+                </div>
+                <h3 class="opt-group">What it does</h3>
+                <ul class="custom-list">
+                    <li><strong>Library</strong> - Every guide, tool and changelog, sorted into shelves. Click a shelf's heading to fold it.</li>
+                    <li><strong>Your shaders</strong> - The card at the top shows the version of each shader you have. Click one to see what changed in it.</li>
+                    <li><strong>Quick Launch</strong> - A button for every tool.</li>
+                    <li><strong>Lock All Materials and Unlock All Materials</strong> - Work on what you have selected, or on the whole scene when nothing is. The text beside the buttons tells you which.</li>
+                    <li><strong>Add Director Preview Rig</strong> - Puts our Director and an AudioLink in your scene, so you can play a track and watch your materials react. It shows up when AudioLink is in your project.</li>
+                </ul>
+                <h3 class="opt-group">Making room</h3>
+                <div class="hub-shot">
+                    <img src="previews/shader-hub/minimized.webp" width="1180" height="40" alt="The Shader Hub minimized to one bar" loading="lazy">
+                </div>
+                <ul class="custom-list">
+                    <li><strong>Hide Bars</strong> - Folds the header, the lock buttons and the list away, so the tool gets the space.</li>
+                    <li><strong>Move</strong> - Docks the Hub at the bottom of the editor, floats it along the bottom edge, or opens it in its own window.</li>
+                    <li><strong>Minimize</strong> - Shrinks the Hub to the single bar above. <strong>Restore</strong> brings it back as it was.</li>
+                </ul>
+                <h3 class="opt-group">How to use it</h3>
+                <ol class="custom-list">
+                    <li>Open <strong>VixenTools &gt; Shader Hub</strong>.</li>
+                    <li>Click a guide or a tool in the list.</li>
+                </ol>
+            </section>
+
+            <section id="guides" class="glass-panel shader-section tool-section">
+                <div class="row justify-content-between align-items-center tool-head">
+                    <h2 class="m-0">Guides and changelogs</h2>
+                    <span class="shader-tag">Hub</span>
+                </div>
+                <p class="tab-desc">The full guide for every shader you own, inside Unity.</p>
+                <div class="hub-shot">
+                    <img src="previews/shader-hub/guide.webp" width="1180" height="800" alt="The How To Use guide open in the Shader Hub" class="preview-trigger" loading="lazy">
+                </div>
+                <div class="hub-shot">
+                    <img src="previews/shader-hub/shader-guide.webp" width="1180" height="800" alt="The Latex Ultra guide, with its sections listed in the library" class="preview-trigger" loading="lazy">
+                </div>
+                <h3 class="opt-group">What it does</h3>
+                <ul class="custom-list">
+                    <li><strong>How To Use</strong> - Installing, the inspector, locking and uploading. It covers every VixForge shader.</li>
+                    <li><strong>A guide for each shader</strong> - Goes through that shader's inspector from top to bottom. The sections are listed under the guide, so you can jump to one.</li>
+                    <li><strong>Changelogs</strong> - One release at a time. Pick a version from the dropdown, or step through them with <strong>Newer</strong> and <strong>Older</strong>.</li>
+                </ul>
+                <div class="hub-shot">
+                    <img src="previews/shader-hub/changelog.webp" width="1180" height="800" alt="The Latex Ultra changelog in the Shader Hub, showing one release" class="preview-trigger" loading="lazy">
+                </div>
+            </section>
+
+            <section id="search" class="glass-panel shader-section tool-section">
+                <div class="row justify-content-between align-items-center tool-head">
+                    <h2 class="m-0">Search</h2>
+                    <span class="shader-tag">Hub</span>
+                </div>
+                <p class="tab-desc">One search box for every tool, guide and changelog.</p>
+                <div class="hub-shot">
+                    <img src="previews/shader-hub/search.webp" width="1180" height="760" alt="Search results for the word touch: the Touch Setup tool first, then lines from the guides" class="preview-trigger" loading="lazy">
+                </div>
+                <h3 class="opt-group">What it does</h3>
+                <ul class="custom-list">
+                    <li>Matching tools come first, then the lines from the guides and changelogs with your word highlighted.</li>
+                    <li>Click a line to open that page at that spot.</li>
+                </ul>
+                <h3 class="opt-group">How to use it</h3>
+                <ol class="custom-list">
+                    <li>Press <strong>Ctrl + F</strong> in the Hub, or click the box at the top of the list.</li>
+                    <li>Type at least two letters.</li>
+                </ol>
+            </section>
+
+            <section id="switchboard" class="glass-panel shader-section tool-section">
+                <div class="row justify-content-between align-items-center tool-head">
+                    <h2 class="m-0">Switchboard</h2>
+                    <span class="shader-tag">Materials</span>
+                </div>
+                <p class="tab-desc">Every setting on every material, one row each. Change it once and it changes everywhere.</p>
+                <div class="hub-shot">
+                    <img src="previews/shader-hub/switchboard.webp" width="1116" height="783" alt="The Switchboard listing shared settings across eight materials on four kinds of shader" class="preview-trigger" loading="lazy">
+                </div>
+                <h3 class="opt-group">What it does</h3>
+                <ul class="custom-list">
+                    <li><strong>Works across shaders</strong> - Reads VixForge materials and other known ones, such as Poiyomi, lilToon, VRChat Mobile and Unity Standard. Settings that mean the same thing in each, such as Main Color, sit together under <strong>Shared</strong>.</li>
+                    <li><strong>One value or many</strong> - Change the value on a row to set it on every unlocked material in it, or open the row to edit one material at a time.</li>
+                    <li><strong>Finds what's different</strong> - <strong>Only where materials differ</strong> lists the settings that aren't the same everywhere.</li>
+                    <li><strong>Animated (when locked)</strong> - Shows which settings each material marks Animated, and lets you tick them for the whole row.</li>
+                    <li><strong>Turn Off Power Down Everywhere</strong> - Keeps the music driving your materials while a world's video player is paused or stopped.</li>
+                </ul>
+                <h3 class="opt-group">How to use it</h3>
+                <ol class="custom-list">
+                    <li>Pick what to look at: the scene, your selection or the whole project.</li>
+                    <li>Use <strong>Find</strong>, <strong>Show</strong> and <strong>Shader</strong> to narrow the list.</li>
+                    <li>Change a value. <strong>Undo</strong> takes it back, and <strong>Save</strong> writes the materials to disk.</li>
+                </ol>
+            </section>
+
+            <section id="locking" class="glass-panel shader-section tool-section">
+                <div class="row justify-content-between align-items-center tool-head">
+                    <h2 class="m-0">Locking</h2>
+                    <span class="shader-tag">Materials</span>
+                </div>
+                <p class="tab-desc">Lock or unlock any material in the project from one list.</p>
+                <div class="hub-shot">
+                    <img src="previews/shader-hub/locking.webp" width="916" height="792" alt="The Locking tool with unlocked and locked materials grouped by shader" class="preview-trigger" loading="lazy">
+                </div>
+                <h3 class="opt-group">What it does</h3>
+                <ul class="custom-list">
+                    <li><strong>VixForge and Poiyomi together</strong> - Each material goes through its own shader's locker.</li>
+                    <li><strong>By material, shader or folder</strong> - Lock one material, everything on one shader, everything listed, or the folder you have selected.</li>
+                    <li><strong>Fix Missing Texture Maps</strong> - Switches maps back on if a material shows without them after an update.</li>
+                    <li><strong>Fix Keywords On Every Material</strong> - Repairs the materials across your project if you ever need it. It's slow on a big one.</li>
+                    <li><strong>Save Materials After Lock</strong> - Saves each material as soon as it's locked or unlocked. It's off by default, because Unity saves them with your project.</li>
+                </ul>
+                <h3 class="opt-group">How to use it</h3>
+                <ol class="custom-list">
+                    <li>Search for a material, or open a shader's group.</li>
+                    <li>Press <strong>Lock</strong> next to a material, or <strong>Lock All</strong> for the group.</li>
+                </ol>
+            </section>
+
+            <section id="translate-materials" class="glass-panel shader-section tool-section">
+                <div class="row justify-content-between align-items-center tool-head">
+                    <h2 class="m-0">Translate Materials</h2>
+                    <span class="shader-tag">Materials</span>
+                </div>
+                <p class="tab-desc">Moves an avatar or a world onto a VixForge shader.</p>
+                <div class="hub-shot">
+                    <img src="previews/shader-hub/translator.webp" width="916" height="683" alt="Translate Materials with eight materials listed and Latex Ultra picked as the target shader" class="preview-trigger" loading="lazy">
+                </div>
+                <h3 class="opt-group">What it does</h3>
+                <ul class="custom-list">
+                    <li><strong>Reads most common shaders</strong> - Unity Standard, REDSIM's Light Volume PBR, Poiyomi, lilToon, VRChat's Toon Standard, or another VixForge shader.</li>
+                    <li><strong>Your originals stay</strong> - It works on copies, and it tells you which materials it had no translation for.</li>
+                </ul>
+                <h3 class="opt-group">How to use it</h3>
+                <ol class="custom-list">
+                    <li>Unlock the materials first, then pick your avatar, or the root object of a world.</li>
+                    <li>Take out any material you want to leave alone with the <strong>x</strong> beside it.</li>
+                    <li>Pick the <strong>Target Shader</strong>, then press <strong>Apply</strong>. <strong>Apply to Copy</strong> leaves your avatar as it was beside the new one.</li>
+                </ol>
+            </section>
+
+            <section id="shader-patcher" class="glass-panel shader-section tool-section">
+                <div class="row justify-content-between align-items-center tool-head">
+                    <h2 class="m-0">Shader Patcher</h2>
+                    <span class="shader-tag">Materials</span>
+                </div>
+                <p class="tab-desc">Adds upgrades and fixes to some shaders you already own from other creators.</p>
+                <div class="hub-shot">
+                    <img src="previews/shader-hub/shader-patcher.webp" width="916" height="227" alt="The top of the Shader Patcher, with Rescan and Open Backup Folder" class="preview-trigger" loading="lazy">
+                </div>
+                <h3 class="opt-group">What it does</h3>
+                <ul class="custom-list">
+                    <li><strong>Only lists what it knows</strong> - Each entry names the asset it's for and says what the patch changes, such as HDR, reflections and VRC Light Volumes.</li>
+                    <li><strong>Always reversible</strong> - It saves a copy of the original first, and <strong>Restore Original</strong> puts it back at any time.</li>
+                </ul>
+                <h3 class="opt-group">How to use it</h3>
+                <ol class="custom-list">
+                    <li>Find your asset in the list and read what the patch does.</li>
+                    <li>Press <strong>Check Steps</strong> to see the changes first, then <strong>Patch Shader</strong>.</li>
+                </ol>
+            </section>
+
+            <section id="texture-check" class="glass-panel shader-section tool-section">
+                <div class="row justify-content-between align-items-center tool-head">
+                    <h2 class="m-0">Texture Check</h2>
+                    <span class="shader-tag">Textures</span>
+                </div>
+                <p class="tab-desc">Adds up what your textures cost in memory, and fixes the ones set up wrong. Start here if VRChat refused your upload.</p>
+                <div class="hub-shot">
+                    <img src="previews/shader-hub/texture-check.webp" width="916" height="717" alt="Texture Check showing the avatar&#x27;s texture memory, its rank and a button for each texture it can fix" class="preview-trigger" loading="lazy">
+                </div>
+                <h3 class="opt-group">What it does</h3>
+                <ul class="custom-list">
+                    <li><strong>Your rank</strong> - Shows the total and where it lands on VRChat's scale, from Excellent to Very Poor.</li>
+                    <li><strong>Upload limit</strong> - Shows how close you are to the 500 MB that VRChat refuses on PC.</li>
+                    <li><strong>Fix All</strong> - Corrects colour space and shrinks oversized bent normal maps. It only does things that can't make your avatar heavier.</li>
+                    <li><strong>One at a time</strong> - Halving a big texture, turning on mipmaps and fixing normal maps each get their own button, because they change how it looks or add memory. Each says what it costs or saves.</li>
+                </ul>
+                <h3 class="opt-group">How to use it</h3>
+                <ol class="custom-list">
+                    <li>Select your avatar, or press <strong>Whole scene</strong>.</li>
+                    <li>Press <strong>Scan</strong>.</li>
+                    <li>Press <strong>Fix All</strong>, then go through the rest.</li>
+                </ol>
+            </section>
+
+            <section id="texture-packer" class="glass-panel shader-section tool-section">
+                <div class="row justify-content-between align-items-center tool-head">
+                    <h2 class="m-0">Texture Packer</h2>
+                    <span class="shader-tag">Textures</span>
+                </div>
+                <p class="tab-desc">Combines separate black and white maps into one texture, the way the packed map and mask slots want them.</p>
+                <div class="hub-shot">
+                    <img src="previews/shader-hub/texture-packer.webp" width="972" height="835" alt="The Texture Packer with four maps wired into the red, green, blue and alpha channels of one texture" class="preview-trigger" loading="lazy">
+                </div>
+                <h3 class="opt-group">What it does</h3>
+                <ul class="custom-list">
+                    <li><strong>Wire it up</strong> - Drag from any channel of a picture to the channel you want it in. The result updates as you go.</li>
+                    <li><strong>Adjust the result</strong> - Change the size, scale, offset, rotation, hue, saturation and brightness, or blur and sharpen it with a <strong>Kernel Filter</strong>.</li>
+                    <li><strong>Pick up where you left off</strong> - <strong>Load previous project</strong> opens a texture you packed before, wires and all.</li>
+                    <li><strong>Split a texture</strong> - <strong>Export Channels</strong> saves each channel as its own file.</li>
+                </ul>
+                <h3 class="opt-group">How to use it</h3>
+                <ol class="custom-list">
+                    <li>Drop your maps into the boxes on the left.</li>
+                    <li>Drag a line from each one to <strong>R</strong>, <strong>G</strong>, <strong>B</strong> or <strong>A</strong> on the right.</li>
+                    <li>Name it and press <strong>Save</strong>.</li>
+                </ol>
+            </section>
+
+            <section id="matcap-atlas" class="glass-panel shader-section tool-section">
+                <div class="row justify-content-between align-items-center tool-head">
+                    <h2 class="m-0">Matcap Atlas</h2>
+                    <span class="shader-tag">Textures</span>
+                </div>
+                <p class="tab-desc">Puts several matcaps in one texture, so different parts of your avatar can each have their own.</p>
+                <div class="hub-shot">
+                    <img src="previews/shader-hub/matcap-atlas.webp" width="916" height="823" alt="The Matcap Atlas with four matcaps in a two by two grid and a preview of the sheet" class="preview-trigger" loading="lazy">
+                </div>
+                <h3 class="opt-group">What it does</h3>
+                <ul class="custom-list">
+                    <li><strong>Grid</strong> - Lays your matcaps out on one sheet, then sets the layer up to use it.</li>
+                    <li><strong>Section Map</strong> - Builds the map that says which part of the mesh gets which matcap.</li>
+                </ul>
+                <h3 class="opt-group">How to use it</h3>
+                <ol class="custom-list">
+                    <li>Pick the material and the matcap layer.</li>
+                    <li>Drop a matcap into each cell and press <strong>Build Atlas And Assign</strong>.</li>
+                    <li>Switch to <strong>Section Map</strong>, give each section a black and white mask, and press <strong>Build Section Map And Assign</strong>.</li>
+                </ol>
+            </section>
+
+            <section id="texture-uses" class="glass-panel shader-section tool-section">
+                <div class="row justify-content-between align-items-center tool-head">
+                    <h2 class="m-0">Texture Uses</h2>
+                    <span class="shader-tag">Textures</span>
+                </div>
+                <p class="tab-desc">Shows every material that uses a texture, and the slot it sits in.</p>
+                <div class="hub-shot">
+                    <img src="previews/shader-hub/texture-uses.webp" width="916" height="305" alt="Texture Uses listing the three materials that share one texture" class="preview-trigger" loading="lazy">
+                </div>
+                <h3 class="opt-group">What it does</h3>
+                <ul class="custom-list">
+                    <li>Handy before you delete, resize or replace a texture.</li>
+                </ul>
+                <h3 class="opt-group">How to use it</h3>
+                <ol class="custom-list">
+                    <li>Right-click a texture in the Project window.</li>
+                    <li>Pick <strong>VixForge Editor &gt; Textures &gt; Find Uses</strong>.</li>
+                    <li>Click a material to find it in your project.</li>
+                </ol>
+            </section>
+
+            <section id="decal-placement" class="glass-panel shader-section tool-section">
+                <div class="row justify-content-between align-items-center tool-head">
+                    <h2 class="m-0">Decal Placement</h2>
+                    <span class="shader-tag">Textures</span>
+                </div>
+                <p class="tab-desc">Drag a decal into place right on the texture.</p>
+                <div class="hub-shot">
+                    <img src="previews/shader-hub/decal.webp" width="916" height="676" alt="Decal Placement with a pink star being placed and turned on the robot&#x27;s texture" class="preview-trigger" loading="lazy">
+                </div>
+                <h3 class="opt-group">What it does</h3>
+                <ul class="custom-list">
+                    <li><strong>Drag to place</strong> - Drag the decal to move it, a corner or an edge to resize it, or outside it to turn it. Hold Alt to resize it evenly.</li>
+                    <li><strong>Get a closer look</strong> - Scroll to zoom, right-drag to pan, or press <strong>Frame Decal</strong> to zoom in on it.</li>
+                    <li><strong>Places Hub images too</strong> - <strong>Place Image</strong> in Hub Settings opens the same tool.</li>
+                </ul>
+                <h3 class="opt-group">How to use it</h3>
+                <ol class="custom-list">
+                    <li>Open a decal in the material's inspector and press <strong>Open Positioning Tool</strong>.</li>
+                    <li>Drag it where you want it. Esc takes back every change since you opened it.</li>
+                </ol>
+            </section>
+
+            <section id="world-lighting-check" class="glass-panel shader-section tool-section">
+                <div class="row justify-content-between align-items-center tool-head">
+                    <h2 class="m-0">World Lighting Check</h2>
+                    <span class="shader-tag">Lighting</span>
+                </div>
+                <p class="tab-desc">Finds the materials with LTCGI, Light Volumes or VRSL switched on. Those are the ones that make locking slow.</p>
+                <div class="hub-shot">
+                    <img src="previews/shader-hub/world-lighting.webp" width="916" height="384" alt="World Lighting Check listing three materials with LTCGI or Light Volumes on" class="preview-trigger" loading="lazy">
+                </div>
+                <h3 class="opt-group">What it does</h3>
+                <ul class="custom-list">
+                    <li><strong>Turn off what you don't need</strong> - The biggest time saver there is when locking drags.</li>
+                    <li><strong>Leaves world materials alone</strong> - World Surface and World Fur belong in lit worlds, so it never offers to turn these off for them.</li>
+                    <li><strong>Catches old settings</strong> - Finds materials still set up for an older version of the shader and puts them right.</li>
+                    <li><strong>Sync Realtime GI Toggle</strong> - Sets the Realtime Global Illumination toggle on every World Surface and World Fur material to match your Lighting window.</li>
+                </ul>
+                <h3 class="opt-group">How to use it</h3>
+                <ol class="custom-list">
+                    <li>Pick where to look and press <strong>Scan</strong>.</li>
+                    <li>Choose <strong>LTCGI</strong>, <strong>Light Volumes</strong> or <strong>VRSL</strong>, then press <strong>Turn Off</strong>.</li>
+                </ol>
+            </section>
+
+            <section id="lightmap-uv-fix" class="glass-panel shader-section tool-section">
+                <div class="row justify-content-between align-items-center tool-head">
+                    <h2 class="m-0">Lightmap UV Fix</h2>
+                    <span class="shader-tag">Lighting</span>
+                </div>
+                <p class="tab-desc">Fixes the models behind Unity's overlapping UVs warning.</p>
+                <div class="hub-shot">
+                    <img src="previews/shader-hub/lightmap-uv.webp" width="916" height="563" alt="Lightmap UV Fix listing five models that have no lightmap UVs yet" class="preview-trigger" loading="lazy">
+                </div>
+                <h3 class="opt-group">What it does</h3>
+                <ul class="custom-list">
+                    <li>Sets each model's lightmap UVs up for the resolution your scene bakes at.</li>
+                    <li>Shows you the full list, and what's wrong with each one, before anything changes.</li>
+                </ul>
+                <h3 class="opt-group">How to use it</h3>
+                <ol class="custom-list">
+                    <li>Pick what to look at. <strong>Flagged In Scenes</strong> needs a scene you've baked at least once.</li>
+                    <li>Press <strong>Read resolution from the scene</strong>.</li>
+                    <li>Check the list and press <strong>Fix</strong>. The models reimport, and the warning clears on your next bake.</li>
+                </ol>
+            </section>
+
+            <section id="movement-setup" class="glass-panel shader-section tool-section">
+                <div class="row justify-content-between align-items-center tool-head">
+                    <h2 class="m-0">Movement Setup</h2>
+                    <span class="shader-tag">Avatar</span>
+                </div>
+                <p class="tab-desc">Makes your materials react to how you move.</p>
+                <div class="hub-shot">
+                    <img src="previews/shader-hub/movement.webp" width="916" height="503" alt="Movement Setup on the sample robot, with Velocity and Landing on" class="preview-trigger" loading="lazy">
+                </div>
+                <h3 class="opt-group">What it does</h3>
+                <ul class="custom-list">
+                    <li><strong>Wet and Goo</strong> - Latex Ultra's liquid sloshes and flings as you move, and splashes when you land.</li>
+                    <li><strong>Velocity Smear</strong> - Stretches the outlines as you move, on every shader that has them.</li>
+                </ul>
+                <h3 class="opt-group">How to use it</h3>
+                <ol class="custom-list">
+                    <li>Pick your avatar and its FX controller, or select the avatar and press <strong>Use Selection</strong>.</li>
+                    <li>Tick the meshes you want.</li>
+                    <li>Press <strong>Build Layers</strong>. Run it again any time to rebuild.</li>
+                </ol>
+            </section>
+
+            <section id="hypno-setup" class="glass-panel shader-section tool-section">
+                <div class="row justify-content-between align-items-center tool-head">
+                    <h2 class="m-0">Hypno Setup</h2>
+                    <span class="shader-tag">Avatar</span>
+                </div>
+                <p class="tab-desc">Puts Latex Ultra's Hypno on your avatar, with a menu toggle that takes you under and brings you back.</p>
+                <div class="hub-shot">
+                    <img src="previews/shader-hub/hypno-setup.webp" width="916" height="783" alt="Hypno Setup on the sample robot, with the menu radials open" class="preview-trigger" loading="lazy">
+                </div>
+                <h3 class="opt-group">What it does</h3>
+                <ul class="custom-list">
+                    <li><strong>Only you see it</strong> - It sits at your eyes. Turn on <strong>Others Can Join</strong> to let someone who leans in close go under with you.</li>
+                    <li><strong>Your pace</strong> - Set how long it takes to go under and to wake up.</li>
+                    <li><strong>Menu radials</strong> - Tick the settings you want to change from your menu in game.</li>
+                    <li><strong>Look Through Your Eyes</strong> - Previews it in the Scene view before you upload.</li>
+                </ul>
+                <h3 class="opt-group">How to use it</h3>
+                <ol class="custom-list">
+                    <li>Pick your avatar. The head is found for you on a Humanoid rig.</li>
+                    <li>Press <strong>Attach Hypno</strong>. Run it again to update it, or press <strong>Remove From Avatar</strong> to take it off.</li>
+                </ol>
+            </section>
+
+            <section id="touch-setup" class="glass-panel shader-section tool-section">
+                <div class="row justify-content-between align-items-center tool-head">
+                    <h2 class="m-0">Touch Setup</h2>
+                    <span class="shader-tag">Avatar</span>
+                </div>
+                <p class="tab-desc">Lets hands, fingers and heads touch your materials in VRChat.</p>
+                <div class="hub-shot">
+                    <img src="previews/shader-hub/touch-setup.webp" width="916" height="566" alt="Touch Setup with the robot&#x27;s meshes ticked" class="preview-trigger" loading="lazy">
+                </div>
+                <h3 class="opt-group">What it does</h3>
+                <ul class="custom-list">
+                    <li><strong>Adds the receivers</strong> - Places VRChat contact receivers on your head, chest or hips, next to the meshes they serve.</li>
+                    <li><strong>You choose who</strong> - Allow your own touch, other people's, or both.</li>
+                    <li><strong>Preview Touch</strong> - Shows a touch in the editor, so you can tune it without going into VRChat.</li>
+                </ul>
+                <h3 class="opt-group">How to use it</h3>
+                <ol class="custom-list">
+                    <li>Pick your avatar and tick the meshes.</li>
+                    <li>Press <strong>Add Touch Receivers</strong>.</li>
+                    <li>Turn on <strong>Material Contacts</strong> under TOUCH on each material.</li>
+                    <li>It needs VRChat SDK 3.10.6 or newer.</li>
+                </ol>
+            </section>
+
+            <section id="preset-toggle" class="glass-panel shader-section tool-section">
+                <div class="row justify-content-between align-items-center tool-head">
+                    <h2 class="m-0">Preset Toggle</h2>
+                    <span class="shader-tag">Avatar</span>
+                </div>
+                <p class="tab-desc">Turns a preset into a toggle or a radial in your avatar's menu.</p>
+                <div class="hub-shot">
+                    <img src="previews/shader-hub/preset-toggle.webp" width="916" height="594" alt="Preset Toggle set to fade the robot to the Liquid Chrome preset" class="preview-trigger" loading="lazy">
+                </div>
+                <h3 class="opt-group">What it does</h3>
+                <ul class="custom-list">
+                    <li><strong>Fades in game</strong> - The material blends to the preset and back. <strong>Fade Time</strong> sets how long it takes.</li>
+                    <li><strong>Toggle or radial</strong> - A radial lets you stop anywhere between the two looks.</li>
+                    <li><strong>A picture for the icon</strong> - The menu shows a render of the preset.</li>
+                    <li><strong>Textures stay put</strong> - A toggle can't swap textures, so it lists any that the preset would have changed.</li>
+                </ul>
+                <h3 class="opt-group">How to use it</h3>
+                <ol class="custom-list">
+                    <li>Unlock the material first.</li>
+                    <li>Pick your avatar, the mesh and the preset.</li>
+                    <li>Press <strong>Add Preset Toggle</strong>.</li>
+                </ol>
+            </section>
+
+            <section id="color-toggles" class="glass-panel shader-section tool-section">
+                <div class="row justify-content-between align-items-center tool-head">
+                    <h2 class="m-0">Color Toggles</h2>
+                    <span class="shader-tag">Avatar</span>
+                </div>
+                <p class="tab-desc">Puts colour controls for an outfit in your avatar's menu.</p>
+                <div class="hub-shot">
+                    <img src="previews/shader-hub/color-toggles.webp" width="916" height="823" alt="Color Toggles with hue, brightness and a colour palette picked for two materials" class="preview-trigger" loading="lazy">
+                </div>
+                <h3 class="opt-group">What it does</h3>
+                <ul class="custom-list">
+                    <li><strong>Hue</strong> - Turns the colour round the wheel.</li>
+                    <li><strong>Color Palette</strong> - Slides through colours you pick.</li>
+                    <li><strong>Brightness and Colorize</strong> - Go from dark to light, and set how much white and grey take the hue.</li>
+                    <li><strong>Effects</strong> - Gives each effect on the material its own on and off toggle.</li>
+                    <li><strong>Works with VRCFury</strong> - With VRCFury in your project they're VRCFury toggles. Without it, they go into your avatar's own FX controller and menu.</li>
+                </ul>
+                <h3 class="opt-group">How to use it</h3>
+                <ol class="custom-list">
+                    <li>Unlock the material first.</li>
+                    <li>Pick your avatar and the outfit.</li>
+                    <li>Tick each material, then pick its controls.</li>
+                    <li>Press <strong>Add Color Controls</strong>. Run it again any time to change them.</li>
+                </ol>
+            </section>
+
+            <section id="skeleton-mask" class="glass-panel shader-section tool-section">
+                <div class="row justify-content-between align-items-center tool-head">
+                    <h2 class="m-0">Skeleton Mask</h2>
+                    <span class="shader-tag">Avatar</span>
+                </div>
+                <p class="tab-desc">Reads your avatar's bones and draws a glowing skeleton onto its body.</p>
+                <div class="hub-shot">
+                    <img src="previews/shader-hub/skeleton-mask.webp" width="916" height="621" alt="Skeleton Mask set up to bake two masks for the robot" class="preview-trigger" loading="lazy">
+                </div>
+                <h3 class="opt-group">What it does</h3>
+                <ul class="custom-list">
+                    <li><strong>The whole skeleton</strong> - Skull, spine, ribs, pelvis, arms, legs, hands and feet.</li>
+                    <li><strong>Yours to adjust</strong> - Set the bone thickness, and leave out the skull face, the back, the hands or the feet.</li>
+                    <li><strong>Ready to glow</strong> - Puts each mask into <strong>Skeleton X-Ray</strong>, or onto an emission layer.</li>
+                </ul>
+                <h3 class="opt-group">How to use it</h3>
+                <ol class="custom-list">
+                    <li>Pick your avatar and the mesh. It needs a Humanoid rig.</li>
+                    <li>Tick the materials and choose where the mask goes under <strong>Apply To</strong>.</li>
+                    <li>Press <strong>Bake Skeleton Masks</strong>.</li>
+                </ol>
+            </section>
+
+            <section id="mesh-fixes" class="glass-panel shader-section tool-section">
+                <div class="row justify-content-between align-items-center tool-head">
+                    <h2 class="m-0">Mesh Fixes</h2>
+                    <span class="shader-tag">Avatar</span>
+                </div>
+                <p class="tab-desc">Fixes for the models under your materials. Select your avatar, then press the one you need.</p>
+                <div class="hub-shot">
+                    <img src="previews/shader-hub/mesh-fixes.webp" width="916" height="146" alt="Mesh Fixes with its six buttons" class="preview-trigger" loading="lazy">
+                </div>
+                <h3 class="opt-group">What it does</h3>
+                <ul class="custom-list">
+                    <li><strong>Scan for Quad Meshes</strong> - Finds models still imported as quads and offers to reimport them. Run it if anything looks torn or shredded.</li>
+                    <li><strong>Bake Outline Normals</strong> - Stops outlines splitting at the seams of a hard-edged model.</li>
+                    <li><strong>Restore Original Meshes</strong> - Puts the model's own meshes back.</li>
+                    <li><strong>Stretch Bake</strong> - Records your avatar's rest pose, which Stretch Response needs. Put the avatar in that pose first. <strong>Remove Stretch Bake</strong> takes it off again.</li>
+                    <li><strong>Set SDF Face Direction</strong> - Lines an SDF face shadow map up with the way your avatar faces.</li>
+                    <li><strong>Check For Quad Meshes On Upload</strong> - Runs the quad scan when you press the SDK's Build button. It's on by default.</li>
+                </ul>
+            </section>
+
+            <section id="simple-mode" class="glass-panel shader-section tool-section">
+                <div class="row justify-content-between align-items-center tool-head">
+                    <h2 class="m-0">Simple Mode</h2>
+                    <span class="shader-tag">Editor</span>
+                </div>
+                <p class="tab-desc">Choose which controls the inspector shows when Simple mode is on.</p>
+                <div class="hub-shot">
+                    <img src="previews/shader-hub/simplemode.webp" width="916" height="603" alt="Simple Mode listing every section of the Toon shader with a switch for each" class="preview-trigger" loading="lazy">
+                </div>
+                <h3 class="opt-group">What it does</h3>
+                <ul class="custom-list">
+                    <li><strong>A switch for everything</strong> - Every section and every control has one. A section's switch shows or hides all of it.</li>
+                    <li><strong>Your picks follow you</strong> - They apply to every VixForge shader that has the same control.</li>
+                </ul>
+                <h3 class="opt-group">How to use it</h3>
+                <ol class="custom-list">
+                    <li>Turn on <strong>Use Simple Mode</strong>.</li>
+                    <li>Find a control and flip its switch.</li>
+                    <li><strong>Reset Simple Mode</strong> goes back to our list.</li>
+                </ol>
+            </section>
+
+            <section id="settings" class="glass-panel shader-section tool-section">
+                <div class="row justify-content-between align-items-center tool-head">
+                    <h2 class="m-0">Settings</h2>
+                    <span class="shader-tag">Editor</span>
+                </div>
+                <p class="tab-desc">Everything the material inspector lets you configure.</p>
+                <div class="hub-shot">
+                    <img src="previews/shader-hub/settings.webp" width="916" height="863" alt="The inspector settings, with language, appearance, locking, avatar and texture options" class="preview-trigger" loading="lazy">
+                </div>
+                <h3 class="opt-group">What it does</h3>
+                <ul class="custom-list">
+                    <li><strong>Inspector</strong> - The language, how big texture slots are, and whether changed values get marked.</li>
+                    <li><strong>Locking</strong> - What gets cleaned up when you lock, and whether materials lock in Play mode.</li>
+                    <li><strong>Uploads</strong> - Sets anchor overrides for you, so every mesh on your avatar is lit the same.</li>
+                    <li><strong>Textures</strong> - How the Texture Packer and the gradient editor compress what they save.</li>
+                </ul>
+            </section>
+
+            <section id="hub-settings" class="glass-panel shader-section tool-section">
+                <div class="row justify-content-between align-items-center tool-head">
+                    <h2 class="m-0">Hub Settings</h2>
+                    <span class="shader-tag">Editor</span>
+                </div>
+                <p class="tab-desc">Make the Hub your own. Your picks apply in every project on this computer.</p>
+                <div class="hub-shot">
+                    <img src="previews/shader-hub/hub-settings.webp" width="916" height="863" alt="Hub Settings with the theme, text, button and image options" class="preview-trigger" loading="lazy">
+                </div>
+                <h3 class="opt-group">What it does</h3>
+                <ul class="custom-list">
+                    <li><strong>Colours</strong> - Start from one of seven themes, then change the header, sidebar, text and buttons.</li>
+                    <li><strong>Images</strong> - Put a picture behind the Hub, its header or its sidebar, and drag it into place.</li>
+                    <li><strong>Font, size and layout</strong> - Pick a font from your project, make everything bigger or smaller, and set the sidebar's width.</li>
+                    <li><strong>Behaviour</strong> - Hide the lock buttons, skip the question before Lock All, or open the Hub when Unity starts.</li>
+                    <li><strong>Save Look</strong> - Keeps your look in a file you can share. <strong>Load Look</strong> brings one in.</li>
+                </ul>
+                <h3 class="opt-group">Themes</h3>
+                <div class="hub-themes">
+                    <figure><img src="previews/shader-hub/theme-midnight.webp" width="720" height="439" alt="The Shader Hub in the Midnight theme" class="preview-trigger" loading="lazy"><figcaption>Midnight</figcaption></figure>
+                    <figure><img src="previews/shader-hub/theme-ember.webp" width="720" height="439" alt="The Shader Hub in the Ember theme" class="preview-trigger" loading="lazy"><figcaption>Ember</figcaption></figure>
+                    <figure><img src="previews/shader-hub/theme-forest.webp" width="720" height="439" alt="The Shader Hub in the Forest theme" class="preview-trigger" loading="lazy"><figcaption>Forest</figcaption></figure>
+                    <figure><img src="previews/shader-hub/theme-rose.webp" width="720" height="439" alt="The Shader Hub in the Rose theme" class="preview-trigger" loading="lazy"><figcaption>Rose</figcaption></figure>
+                    <figure><img src="previews/shader-hub/theme-graphite.webp" width="720" height="439" alt="The Shader Hub in the Graphite theme" class="preview-trigger" loading="lazy"><figcaption>Graphite</figcaption></figure>
+                    <figure><img src="previews/shader-hub/theme-editor-grey.webp" width="720" height="439" alt="The Shader Hub in the Editor Grey theme" class="preview-trigger" loading="lazy"><figcaption>Editor Grey</figcaption></figure>
+                </div>
+            </section>
+        </div>
+        </div>
+
+            <div id="lightboxOverlay" class="lightbox-overlay">
+                <div class="lightbox-content">
+                    <span id="lightboxClose" class="lightbox-close">&times;</span>
+                    <img id="lightboxImg" class="lightbox-img" src="" alt="Expanded Preview">
+                </div>
+            </div>
+
+            <button id="jumpToTopBtn" class="jump-to-top" title="Back to top">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="19" x2="12" y2="5"></line>
+                    <polyline points="5 12 12 5 19 12"></polyline>
+                </svg>
+            </button>
+
+</main>
+
+    <script type="module" src="app.js"></script>
+    <script src="docs-shell.js" defer></script>
+</body>
+</html>

@@ -170,6 +170,10 @@
                 <svg slot="start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M7 9.5a5.5 5.5 0 0 1 5-3"></path><circle cx="9.5" cy="9.5" r="1.2" fill="currentColor" stroke="none"></circle></svg>
                 Shader Docs
             </fluent-anchor>
+            <fluent-anchor href="shader-hub.html" class="nav-item nav-sub">
+                <svg slot="start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18"></path><path d="M9 9v11"></path></svg>
+                Shader Hub
+            </fluent-anchor>
             <fluent-anchor href="bot-features.html" class="nav-item">
                 <svg slot="start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
                 VixForge Bot
@@ -234,8 +238,16 @@
                     <span class="shader-tag">Any Project</span>
                 </div>
                 <p class="tab-desc">One window in Unity for every tool in the toolbox, with its docs and changelog.</p>
-                <div class="tool-shot">
-                    <img src="previews/Flagship_HubLauncher_Preview.png" alt="Vixen Hub" class="preview-trigger" loading="lazy">
+                <div class="hub-shot">
+                    <img src="previews/toolbox/hub.webp" width="1180" height="900" alt="The Vixen Hub home page, with the library on the left and a button for every tool" class="preview-trigger" loading="lazy">
+                </div>
+                <div class="hub-shots">
+                    <div class="hub-shot">
+                        <img src="previews/toolbox/hub-tools.webp" width="1180" height="900" alt="The Hub&#x27;s All Tools page, with a card for each Unity and avatar tool" class="preview-trigger" loading="lazy">
+                    </div>
+                    <div class="hub-shot">
+                        <img src="previews/toolbox/hub-changelog.webp" width="1180" height="800" alt="The Hub&#x27;s changelog, showing one release" class="preview-trigger" loading="lazy">
+                    </div>
                 </div>
                 <h3 class="opt-group">What it does</h3>
                 <ul class="custom-list">
@@ -258,8 +270,13 @@
                     <span class="shader-tag">Avatar</span>
                 </div>
                 <p class="tab-desc">Brings a heavy PC avatar down to the Performance Rank you pick, and keeps its face and expressions intact.</p>
-                <div class="tool-shot">
-                    <img src="previews/Optimization_Suite_Preview.png" alt="Avatar Optimization Suite" class="preview-trigger" loading="lazy">
+                <div class="hub-shot">
+                    <img src="previews/toolbox/optimization-suite.webp" width="940" height="980" alt="The Optimization Suite after a scan, with the avatar&#x27;s memory and VRChat&#x27;s own performance numbers" class="preview-trigger" loading="lazy">
+                </div>
+                <div class="hub-shots">
+                    <div class="hub-shot">
+                        <img src="previews/toolbox/optimization-fixes.webp" width="940" height="980" alt="The Optimization Suite&#x27;s list of fixes, with the On Upload options under it" class="preview-trigger" loading="lazy">
+                    </div>
                 </div>
                 <h3 class="opt-group">What it does</h3>
                 <ul class="custom-list">
@@ -269,6 +286,7 @@
                     <li><strong>Tidies the rig</strong> - Folds unused end bones into their parents, and removes empty objects and switched-off components. Anything a PhysBone, constraint or animation uses is left alone.</li>
                     <li><strong>Stops the avatar vanishing</strong> - Rebuilds each mesh's bounds from its real pose, so it no longer disappears at the edge of the screen.</li>
                     <li><strong>You choose what physics goes</strong> - Every PhysBone, collider, contact and constraint is listed by depth, so you can drop the tail fluff and keep the main bones.</li>
+                    <li><strong>Fixes that only touch the upload</strong> - Tick a fix under On Upload and it runs on the copy VRChat uploads, after VRCFury and Modular Avatar have built it. The avatar in your scene stays as it is.</li>
                 </ul>
                 <h3 class="opt-group">How to use it</h3>
                 <ol class="custom-list">
@@ -284,8 +302,8 @@
                     <span class="shader-tag">Avatar</span>
                 </div>
                 <p class="tab-desc">Turns a PC avatar into a Quest one in a separate copy. Your PC avatar is never touched, so you can convert, look, and convert again.</p>
-                <div class="tool-shot">
-                    <img src="previews/Quest_Conversion_Engine_Preview.png" alt="Quest Conversion Engine" class="preview-trigger" loading="lazy">
+                <div class="hub-shot">
+                    <img src="previews/toolbox/quest-conversion.webp" width="940" height="980" alt="The Quest Conversion Engine after a scan, with the avatar&#x27;s counts and the textures it will convert" class="preview-trigger" loading="lazy">
                 </div>
                 <h3 class="opt-group">What it does</h3>
                 <ul class="custom-list">
@@ -309,8 +327,8 @@
                     <span class="shader-tag">Avatar</span>
                 </div>
                 <p class="tab-desc">Saves every PhysBone on an avatar to a file, and puts them all back on another copy of the same rig.</p>
-                <div class="tool-shot">
-                    <img src="previews/Physbone_Topology_Mapper_Preview.png" alt="PhysBone Blueprints" class="preview-trigger" loading="lazy">
+                <div class="hub-shot">
+                    <img src="previews/toolbox/physbone-blueprints.webp" width="940" height="547" alt="PhysBone Blueprints, with Save Blueprint above Apply Blueprint" class="preview-trigger" loading="lazy">
                 </div>
                 <h3 class="opt-group">What it does</h3>
                 <ul class="custom-list">
@@ -333,8 +351,16 @@
                     <span class="shader-tag">Avatar</span>
                 </div>
                 <p class="tab-desc">Finds and fixes the animator problems behind most SDK warnings, and builds toggles for you without hand-wiring.</p>
-                <div class="tool-shot">
-                    <img src="previews/Animator_Forge_Preview.png" alt="Animator Forge" class="preview-trigger" loading="lazy">
+                <div class="hub-shot">
+                    <img src="previews/toolbox/animator-doctor.webp" width="940" height="797" alt="Animator Forge&#x27;s Doctor tab listing errors and warnings, each with a fix button" class="preview-trigger" loading="lazy">
+                </div>
+                <div class="hub-shots">
+                    <div class="hub-shot">
+                        <img src="previews/toolbox/animator-forge.webp" width="940" height="665" alt="The Forge tab set up to build a Party Hat toggle" class="preview-trigger" loading="lazy">
+                    </div>
+                    <div class="hub-shot">
+                        <img src="previews/toolbox/animator-generator.webp" width="940" height="881" alt="The Generator tab making five toggles from one mesh&#x27;s blend shapes" class="preview-trigger" loading="lazy">
+                    </div>
                 </div>
                 <h3 class="opt-group">What it does</h3>
                 <ul class="custom-list">
@@ -343,12 +369,14 @@
                     <li><strong>Write Defaults</strong> - Names the states that break your avatar's Write Defaults pattern, and changes them only when you ask.</li>
                     <li><strong>The empty clip warning</strong> - Clears the SDK's "missing or empty clip" warning with a shared, harmless clip.</li>
                     <li><strong>Toggles built for you</strong> - The Forge tab builds object toggles, blendshape toggles and sliders, material swaps and exclusive outfit sets. The parameter, menu entry, FX layer and clips are all made to match your avatar.</li>
+                    <li><strong>A whole set at once</strong> - The Generator tab makes one toggle per blendshape, for accessories that show and hide their parts that way, like a piercing set. They can be VRCFury toggles that travel with the accessory, or go into your avatar's own menu.</li>
                 </ul>
                 <h3 class="opt-group">How to use it</h3>
                 <ol class="custom-list">
                     <li>Open <code>VixenTools &gt; Avatars &gt; Animator Forge</code> and pick your avatar.</li>
                     <li>On the Doctor tab, press <strong>Run Diagnostics</strong>, then <strong>Fix All Safe Issues</strong>. Look at the Write Defaults findings on their own, as they change how animations play.</li>
                     <li>On the Forge tab, name your rig, pick its type, drag in your objects and press <strong>Forge Rig</strong>.</li>
+                    <li>On the Generator tab, pick the accessory's mesh, untick what you don't need and press <strong>Generate Toggles</strong>.</li>
                 </ol>
             </section>
 
@@ -358,6 +386,9 @@
                     <span class="shader-tag">Avatar</span>
                 </div>
                 <p class="tab-desc">Finds shader toggles that disagree between your avatar's materials, and keywords left switched on.</p>
+                <div class="hub-shot">
+                    <img src="previews/toolbox/material-conflicts.webp" width="940" height="618" alt="The Material Conflict Finder listing two toggles that don&#x27;t match across the avatar&#x27;s materials" class="preview-trigger" loading="lazy">
+                </div>
                 <h3 class="opt-group">What it does</h3>
                 <ul class="custom-list">
                     <li><strong>Toggles that do not match</strong> - Lists every shader toggle set differently across your materials. Set them all off, all on, or to what most of them already use.</li>
@@ -378,8 +409,8 @@
                     <span class="shader-tag">Avatar</span>
                 </div>
                 <p class="tab-desc">Mounts props and badges onto a clean copy of your armature, so rigid attachments stop being a rigging job.</p>
-                <div class="tool-shot">
-                    <img src="previews/Accessory_Mounting_Engine_Preview.png" alt="Accessory Mounting Engine" class="preview-trigger" loading="lazy">
+                <div class="hub-shot">
+                    <img src="previews/toolbox/accessory-engine.webp" width="940" height="770" alt="The Accessory Mounting Engine with a party hat mapped to the Head bone" class="preview-trigger" loading="lazy">
                 </div>
                 <h3 class="opt-group">What it does</h3>
                 <ul class="custom-list">
@@ -403,8 +434,13 @@
                     <span class="shader-tag">Avatar</span>
                 </div>
                 <p class="tab-desc">Makes convention badges from a template: type your name and title, and it renders the textures and fills in your material. Works in the Windows and Linux editors.</p>
-                <div class="tool-shot">
-                    <img src="previews/Badge_Studio_Preview.png" alt="Vixen Badge Studio" class="preview-trigger" loading="lazy">
+                <div class="hub-shot">
+                    <img src="previews/toolbox/badge-studio.webp" width="940" height="764" alt="Badge Studio&#x27;s generator with a name and title typed in" class="preview-trigger" loading="lazy">
+                </div>
+                <div class="hub-shots">
+                    <div class="hub-shot">
+                        <img src="previews/toolbox/badge-templates.webp" width="940" height="668" alt="Badge Studio&#x27;s Template Authoring tab" class="preview-trigger" loading="lazy">
+                    </div>
                 </div>
                 <h3 class="opt-group">What it does</h3>
                 <ul class="custom-list">
@@ -429,8 +465,8 @@
                     <span class="shader-tag">Avatar</span>
                 </div>
                 <p class="tab-desc">Part of Badge Studio. Click your badge in the Scene view to get the pixel position for your text, even on curved badges.</p>
-                <div class="tool-shot">
-                    <img src="previews/Scene_UVMapper_Preview.png" alt="Live Scene UV Mapper" class="preview-trigger" loading="lazy">
+                <div class="hub-shot">
+                    <img src="previews/toolbox/badge-uv-mapper.webp" width="940" height="663" alt="The Scene UV Mapper tab with a badge picked and its pixel position below" class="preview-trigger" loading="lazy">
                 </div>
                 <h3 class="opt-group">What it does</h3>
                 <ul class="custom-list">
@@ -453,6 +489,14 @@
                     <span class="shader-tag">Avatar</span>
                 </div>
                 <p class="tab-desc">Gets your avatar dancing in MMD worlds. It builds the MMD face shapes those worlds animate from shapes your avatar already has, when you upload, so your avatar files never change. It takes over from Make It MMD and needs NDMF, which comes with Modular Avatar. VixenMMD is its own package, so it only loads in the projects you add it to.</p>
+                <div class="hub-shot">
+                    <img src="previews/toolbox/vixenmmd.webp" width="1100" height="900" alt="VixenMMD&#x27;s Auto-fill tab, ready to set up 34 morphs" class="preview-trigger" loading="lazy">
+                </div>
+                <div class="hub-shots">
+                    <div class="hub-shot">
+                        <img src="previews/toolbox/vixenmmd-morphs.webp" width="1100" height="800" alt="VixenMMD&#x27;s Morphs tab, listing each MMD shape with what it does in English" class="preview-trigger" loading="lazy">
+                    </div>
+                </div>
                 <h3 class="opt-group">What it does</h3>
                 <ul class="custom-list">
                     <li><strong>Auto-fill</strong> - Sets up most MMD morphs in one go from your face tracking shapes and visemes. Preview Changes lists everything before you Apply, and Undo takes it all back.</li>
@@ -481,8 +525,8 @@
                     <span class="shader-tag">Any Project</span>
                 </div>
                 <p class="tab-desc">Animate any material or component property with exact values and smooth curves, and watch it play in the Scene view first.</p>
-                <div class="tool-shot">
-                    <img src="previews/Animation_Workbench_Pro_Preview.png" alt="Animation Workbench Pro" class="preview-trigger" loading="lazy">
+                <div class="hub-shot">
+                    <img src="previews/toolbox/animation-workbench.webp" width="1400" height="820" alt="Animation Workbench Pro with six tracks ticked and their curves in the graph" class="preview-trigger" loading="lazy">
                 </div>
                 <h3 class="opt-group">What it does</h3>
                 <ul class="custom-list">
@@ -507,8 +551,13 @@
                     <span class="shader-tag">Any Project</span>
                 </div>
                 <p class="tab-desc">Turns the import and component settings you like into Presets, and makes them Unity's defaults so new files come in right.</p>
-                <div class="tool-shot">
-                    <img src="previews/Preset_Engine_Manager_Preview.png" alt="Pipeline Preset Manager" class="preview-trigger" loading="lazy">
+                <div class="hub-shot">
+                    <img src="previews/toolbox/preset-manager.webp" width="940" height="458" alt="The Preset Manager&#x27;s Extract From Assets tab" class="preview-trigger" loading="lazy">
+                </div>
+                <div class="hub-shots">
+                    <div class="hub-shot">
+                        <img src="previews/toolbox/preset-manager-new.webp" width="940" height="528" alt="The Preset Manager&#x27;s Create New Preset tab, with the texture rules" class="preview-trigger" loading="lazy">
+                    </div>
                 </div>
                 <h3 class="opt-group">What it does</h3>
                 <ul class="custom-list">
@@ -519,7 +568,7 @@
                 <h3 class="opt-group">How to use it</h3>
                 <ol class="custom-list">
                     <li>Open <code>VixenTools &gt; Unity Engine &gt; Pipeline Preset Manager</code>.</li>
-                    <li>Extract Presets from your selection, or build a texture rule on the authoring tab.</li>
+                    <li>Extract Presets from your selection, or build a texture rule on the Create New Preset tab.</li>
                     <li>Leave Auto-Register to Manager on if new imports should use it.</li>
                 </ol>
             </section>
@@ -548,6 +597,9 @@
                     <span class="shader-tag">Any Project</span>
                 </div>
                 <p class="tab-desc">Finds out what is quietly eating Editor memory while you work.</p>
+                <div class="hub-shot">
+                    <img src="previews/toolbox/memory-diagnostics.webp" width="940" height="219" alt="Memory Diagnostics showing two groups that grew since the snapshot" class="preview-trigger" loading="lazy">
+                </div>
                 <h3 class="opt-group">What it does</h3>
                 <ul class="custom-list">
                     <li><strong>Leak Check</strong> - Compares two snapshots and shows the textures, materials and meshes that grew in between.</li>

@@ -254,6 +254,11 @@ hr {
         opacity: 1;
     }
 
+    .nav-item.nav-sub::part(control) {
+        padding: 0.45rem 0.9rem 0.45rem 2.1rem;
+        font-size: 0.87rem;
+    }
+
 /* Main content */
 .main-wrapper {
     margin-left: 260px;

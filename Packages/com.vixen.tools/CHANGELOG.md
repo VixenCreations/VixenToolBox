@@ -5,6 +5,15 @@
 All notable changes to the VixForge project will be documented in this file.
 
 ***
+## [2.24.1] - 2026-12-20
+
+*The Material Conflict Finder explains its warnings properly.*
+
+### Fixed
+
+* The **Material Conflict Finder** tells you why a toggle that doesn't match matters: materials that should look the same won't. It used to blame GPU Instancing and SRP Batching, which have nothing to do with it.
+
+***
 ## [2.24.0] - 2026-11-27
 
 *Three new Unity Engine tools for blend shapes, missing scripts and texture compression, and an Optimization Suite that finds every uncompressed texture.*

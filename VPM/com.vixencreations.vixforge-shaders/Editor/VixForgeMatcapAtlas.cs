@@ -309,7 +309,7 @@ public class VixForgeMatcapAtlasWindow : EditorWindow
         if (_preview == null || _previewTab != _tab) return;
 
         EditorGUILayout.Space(6);
-        float width = Mathf.Min(EditorGUIUtility.currentViewWidth - 40f, _preview.width);
+        float width = Mathf.Min(position.width - 40f, _preview.width);
         float height = width * _preview.height / _preview.width;
         Rect r = GUILayoutUtility.GetRect(width, height, GUILayout.ExpandWidth(false));
         EditorGUI.DrawPreviewTexture(r, _preview, null, ScaleMode.ScaleToFit);

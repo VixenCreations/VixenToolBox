@@ -353,7 +353,7 @@ public static class VixForgeTextureAudit
                 if (ti == null) continue;
 
                 report.TextureSlotsChecked++;
-                string label = sh.GetPropertyDescription(i);
+                string label = sh.GetPropertyDescription(i).Split(new[] { "--" }, System.StringSplitOptions.None)[0].Trim();
 
                 if (prop == BentNormalProp) bentUse.Add(path); else otherUse.Add(path);
 

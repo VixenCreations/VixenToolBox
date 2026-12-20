@@ -6,6 +6,19 @@
 Version history for the material inspector and the tools that ship with it. These are the editor's own version numbers, starting at 1.0.0 when the VixForge Editor was first built. They do not track the shader releases; shader changes live in the Latex Ultra and Toon changelogs.
 
 ***
+## [2.13.1] - 2026-12-20
+
+*Small fixes to Texture Check, Texture Uses, Matcap Atlas and the Shader Patcher.*
+
+### Fixed
+
+* **Texture Check** shows only the slot's name under each texture. It used to print a string of settings after it.
+* The description of **Texture Check**, in the Hub and in How To Use, now says what **Fix All** does: it corrects colour space and shrinks oversized bent normal maps. Normal maps, mipmaps and big textures get a button each, and uncompressed ones are pointed out for you to set.
+* **Texture Uses** fits its two columns to the space it has, so the slot names are no longer cut off while the Hub's list of tools is open.
+* **Matcap Atlas** keeps its preview inside the window in the same way.
+* **Allow untested versions** in the **Shader Patcher** has a tick box, so you can see whether it's on.
+
+***
 ## [2.13.0] - 2026-12-11
 
 *A new Color Toggles tool for outfit colour controls.*

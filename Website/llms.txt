@@ -16,6 +16,7 @@
 
 - [Products and pricing](https://vixencreations.github.io/VixenToolBox/products.html): all four shaders, what each one is for, where to get it, the questions people ask before buying, the toys we test Stream Connector with, and how to support the work.
 - [Shader documentation](https://vixencreations.github.io/VixenToolBox/shaderdocs.html): what every inspector control does, section by section, in plain language.
+- [Shader Hub](https://vixencreations.github.io/VixenToolBox/shader-hub.html): the Unity window that comes with every shader, with a screenshot of each guide, panel and tool and how to use it.
 - [VPM registry and install](https://vixencreations.github.io/VixenToolBox/): adding the Vixens Toolbox to the VRChat Creator Companion.
 - [List of tools](https://vixencreations.github.io/VixenToolBox/tools.html): the editor tools in the Vixens Toolbox, including the Quest Conversion Engine and the Avatar Optimization Suite.
 
