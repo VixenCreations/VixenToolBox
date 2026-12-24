@@ -62,7 +62,49 @@
             "name": "Which VixForge shader should I use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "VixenWear Latex Ultra for latex, vinyl, rubber and anything else glossy and synthetic. VixForge Toon for cel and anime looks. VixenWear Clothing Pro for fabric, from silk and satin through to wool and fleece. VixForge Fur Pro when the whole thing is fur. They share the same lighting and the same toolkit, so whatever you learn on one carries over."
+              "text": "VixenWear Latex Ultra for latex, vinyl, rubber and anything else glossy and synthetic. VixForge Toon for cel and anime looks. VixenWear Clothing Pro for fabric, from silk and satin through to wool and fleece. VixForge Fur Pro when the whole thing is fur. For a world, VixForge World Surface covers walls, floors, props and glass, and VixForge World Fur grows real strands for rugs, moss and velvet. They share the same lighting and the same toolkit, so whatever you learn on one carries over."
+            }
+          },{
+            "@type": "Question",
+            "name": "How do I install the VixForge shaders?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "From VCC: open the VPM Registry page, click Add to VCC, then add VixForge Shaders to your project in the VRChat Creator Companion. From the download: import the package and leave it at Assets/VixForge/. Use one or the other in a project, never both."
+            }
+          },{
+            "@type": "Question",
+            "name": "Do the VixForge shaders work on Quest, Android or iOS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. On those platforms VRChat runs only its own mobile shaders, and the SDK stops an Android or iOS upload with Avatar uses unsupported shader. Keep the VixForge shaders on your PC upload, and upload a copy with VRChat mobile materials such as Toon Standard to the same avatar for Android. The Quest Conversion Engine in Vixens Toolbox makes that copy. For worlds, the Quest World Converter makes Quest copies of the materials."
+            }
+          },{
+            "@type": "Question",
+            "name": "What do people see when their VRChat Safety settings hide my shaders?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A simple stand-in that the material's Rendering Mode picks: Opaque and Cutout show as a plain toon look, Fade and Transparent as a plain see-through one. Someone who hides Custom Animations also sees your default look. Show Avatar on you shows them everything."
+            }
+          },{
+            "@type": "Question",
+            "name": "Why are my VixForge materials pink?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Usually the folder moved: the shaders look for their files at Assets/VixForge/. Or the VCC package and the download are both in the project, so remove one. Quest players can't run these shaders at all."
+            }
+          },{
+            "@type": "Question",
+            "name": "Why does my model look torn into triangles or full of holes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The model was imported keeping its quads, and these shaders need triangles. Run Scan for Quad Meshes under Mesh Fixes in the Shader Hub, or turn Keep Quads off in the model's import settings."
+            }
+          },{
+            "@type": "Question",
+            "name": "VRChat refused my avatar upload as too big. What now?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A PC avatar can be at most 200 MB to download and 500 MB once unpacked, and textures are usually most of it. Texture Check in the Shader Hub adds up your textures, shows your rank and fixes the ones set up wrong. On Android the limits are 10 MB and 40 MB."
             }
           },{
             "@type": "Question",
@@ -84,6 +126,27 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes. Effects turn on and off live, so an animation or an expression menu toggle drives them in the world. If you animate a control, tick Animated (when locked) on it before you lock the material, so it keeps responding afterwards."
+            }
+          },{
+            "@type": "Question",
+            "name": "Why isn't AudioLink reacting on my VixForge material?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The world needs AudioLink in it, and Enable under AUDIOLINK must be ticked on the material. In a world with no video player, untick Power Down on Pause/Stop, or press Turn Off Power Down Everywhere in the Shader Hub's Switchboard."
+            }
+          },{
+            "@type": "Question",
+            "name": "Do I have to lock VixForge materials before I upload?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, and the VRChat SDK's Build button does it for you on the avatar or in the world. To check the final look first, press Lock All Materials in the Shader Hub."
+            }
+          },{
+            "@type": "Question",
+            "name": "How do I set up VixForge World Surface and World Fur in a world?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Put World Surface on walls, floors and props and World Fur on rugs, moss and velvet. Mark the geometry Contribute Global Illumination, give it lightmap UVs, set Directional Mode to Directional and press Generate Lighting; the materials read the bake by themselves. Fine-tune under Baked Lighting in SHADING, and turn Light Volumes and LTCGI on only where you need them."
             }
           }]
         }
@@ -376,8 +439,10 @@
                 </p>
                 <p class="caption1" style="font-size: 0.95rem; max-width: 850px; margin: 0.8rem auto 0; color: #bfa8d2;">
                     Built-in Render Pipeline / VRChat only - it does not compile under HDRP or URP.
-                    Every world-lighting integration (Light Volumes, LTCGI, VRSL) is fail-safe: it strips or no-ops
-                    cleanly in worlds that lack the system.
+                    The shaders are for PC avatars and PC worlds: Quest, Android and iOS run only VRChat's own mobile
+                    shaders, and <a href="#faq-quest">Quest, Android and iOS</a> says how to cover them.
+                    Every world-lighting integration (Light Volumes, LTCGI, VRSL) simply does nothing in a world that
+                    doesn't have it.
                 </p>
 
                 <!-- QUICK JUMP -->
@@ -6690,17 +6755,68 @@
                     <div class="badge">FAQ</div>
                 </div>
 
-                <h3 class="text-glow-pink mb-2">Which shader should I use?</h3>
-                <p class="tab-desc mb-4">Latex Ultra for latex, vinyl, rubber and anything else glossy and synthetic. VixForge Toon for cel and anime looks. Clothing Pro for fabric, from silk and satin through to wool and fleece. Fur Pro when the whole thing is fur. They share the same lighting and the same toolkit, so whatever you learn on one carries over.</p>
+                <h3 id="faq-which-shader" class="text-glow-pink mb-2">Which shader should I use?</h3>
+                <p class="tab-desc mb-4">Latex Ultra for latex, vinyl, rubber and anything else glossy and synthetic. VixForge Toon for cel and anime looks. Clothing Pro for fabric, from silk and satin through to wool and fleece. Fur Pro when the whole thing is fur. For a world, World Surface covers walls, floors, props and glass, and World Fur grows real strands for rugs, moss and velvet. They share the same lighting and the same toolkit, so whatever you learn on one carries over.</p>
 
-                <h3 class="text-glow-pink mb-2">Can I bring my materials over from Poiyomi, lilToon or VRChat Toon Standard?</h3>
+                <h3 id="faq-install" class="text-glow-pink mb-2">How do I install the shaders?</h3>
+                <ul class="custom-list mb-4">
+                    <li class="mb-2"><strong>From VCC</strong> - Open the <a href="index.html">VPM Registry</a> page and click <strong>Add to VCC</strong>, then add <strong>VixForge Shaders</strong> to your project in the VRChat Creator Companion.</li>
+                    <li class="mb-2"><strong>From the download</strong> - Import the package into Unity. Everything lands in <code>Assets/VixForge/</code>; leave it there.</li>
+                    <li class="mb-2"><strong>One or the other</strong> - Never both in one project. Remove the VCC package before you import a download. Your materials keep working either way.</li>
+                    <li class="mb-2">Then open <code>VixenTools &gt; Shader Hub</code> for the guides and tools.</li>
+                </ul>
+
+                <h3 id="faq-quest" class="text-glow-pink mb-2">Do the shaders work on Quest, Android or iOS?</h3>
+                <p class="tab-desc mb-2">No. On those platforms VRChat runs only its own mobile shaders, and when you build for Android or iOS the SDK stops the upload with "Avatar uses unsupported shader". Keep the VixForge shaders on your PC upload and give the other platforms their own copy:</p>
+                <ol class="custom-list mb-4">
+                    <li class="mb-2">Make a copy of the avatar with VRChat's mobile materials on it. <strong>Toon Standard</strong> is the closest look. The <a href="tools.html#quest-conversion-engine">Quest Conversion Engine</a> in Vixens Toolbox makes the copy for you and leaves your PC avatar alone.</li>
+                    <li class="mb-2">Keep the armature and the Expression Parameters the same on both, so your menu and toggles line up on every platform.</li>
+                    <li class="mb-2">Switch the build target to Android and upload the copy to the same avatar, with the same Blueprint ID.</li>
+                </ol>
+                <p class="tab-desc mb-4">Worlds work the same way: World Surface and World Fur go on the PC build, and the <a href="tools.html#quest-world-converter">Quest World Converter</a> makes Quest copies of the materials for the Android build.</p>
+
+                <h3 id="faq-fallback" class="text-glow-pink mb-2">What do people see when their Safety settings hide my shaders?</h3>
+                <p class="tab-desc mb-4">A simple stand-in that your <strong>Rendering Mode</strong> picks: Opaque and Cutout show as a plain toon look, Fade and Transparent as a plain see-through one. Toggles count as Custom Animations in those settings, so someone who hides them sees your default look. If a friend says you look flat or different, ask them to use <strong>Show Avatar</strong> on you.</p>
+
+                <h3 id="faq-pink" class="text-glow-pink mb-2">Why are my materials pink?</h3>
+                <ul class="custom-list mb-4">
+                    <li class="mb-2"><strong>The folder moved</strong> - The shaders look for their files at <code>Assets/VixForge/</code>. Move the folder back there.</li>
+                    <li class="mb-2"><strong>Two copies</strong> - The VCC package and the download are both in the project. Remove one.</li>
+                    <li class="mb-2"><strong>Only for Quest players</strong> - They can't run these shaders. See <a href="#faq-quest">Quest, Android and iOS</a>.</li>
+                </ul>
+
+                <h3 id="faq-torn-mesh" class="text-glow-pink mb-2">Why does my model look torn into triangles or full of holes?</h3>
+                <p class="tab-desc mb-4">The model was imported keeping its quads, and these shaders need triangles. Open the Shader Hub, pick <strong>Mesh Fixes</strong> under <strong>Tools</strong> and press <strong>Scan for Quad Meshes</strong>. To fix it by hand, turn <strong>Keep Quads</strong> off in the model's import settings and press <strong>Apply</strong>.</p>
+
+                <h3 id="faq-upload-size" class="text-glow-pink mb-2">VRChat refused my upload as too big. What now?</h3>
+                <p class="tab-desc mb-4">A PC avatar can be at most 200 MB to download and 500 MB once unpacked, and textures are usually most of it. Run <a href="shader-hub.html#texture-check">Texture Check</a> in the Shader Hub: it adds up your textures, shows your rank and fixes the ones set up wrong. On Android the limits are 10 MB and 40 MB.</p>
+
+                <h3 id="faq-translate" class="text-glow-pink mb-2">Can I bring my materials over from Poiyomi, lilToon or VRChat Toon Standard?</h3>
                 <p class="tab-desc mb-4">Yes. The inspector translates an existing material across in one click, and it can convert a whole avatar at once. It takes a backup first and the whole thing is undoable, so you can try it and change your mind.</p>
 
-                <h3 class="text-glow-pink mb-2">Do I need AudioLink, LTCGI, VRC Light Volumes or VRSL installed?</h3>
+                <h3 id="faq-integrations" class="text-glow-pink mb-2">Do I need AudioLink, LTCGI, VRC Light Volumes or VRSL installed?</h3>
                 <p class="tab-desc mb-4">No. The shaders carry their own copies of what they need, so they work whether or not you have any of those packages. Each reaction stays off until you switch it on, and it then responds when a world actually provides the data.</p>
 
-                <h3 class="text-glow-pink mb-2">Can I switch effects on and off from an expression menu?</h3>
-                <p class="tab-desc">Yes, that is what they were built for. Effects turn on and off live, so an animation or a menu toggle drives them in the world. One thing to remember: if you animate a control, tick <strong>Animated (when locked)</strong> on it before you lock the material, so it keeps responding afterwards.</p>
+                <h3 id="faq-audiolink" class="text-glow-pink mb-2">Why isn't AudioLink reacting?</h3>
+                <ul class="custom-list mb-4">
+                    <li class="mb-2">The world needs AudioLink in it.</li>
+                    <li class="mb-2">Tick <strong>Enable</strong> under <a href="#audiolink">AUDIOLINK</a> on the material.</li>
+                    <li class="mb-2">In a world with no video player, untick <strong>Power Down on Pause/Stop</strong>, or press <strong>Turn Off Power Down Everywhere</strong> in the Shader Hub's <a href="shader-hub.html#switchboard">Switchboard</a>.</li>
+                </ul>
+
+                <h3 id="faq-toggles" class="text-glow-pink mb-2">Can I switch effects on and off from an expression menu?</h3>
+                <p class="tab-desc mb-4">Yes, that is what they were built for. Effects turn on and off live, so an animation or a menu toggle drives them in the world. One thing to remember: if you animate a control, tick <strong>Animated (when locked)</strong> on it before you lock the material, so it keeps responding afterwards.</p>
+
+                <h3 id="faq-locking" class="text-glow-pink mb-2">Do I have to lock my materials before I upload?</h3>
+                <p class="tab-desc mb-4">Yes, and it happens for you: the SDK's Build button locks every VixForge material on the avatar or in the world. To check the final look first, press <strong>Lock All Materials</strong> in the Shader Hub's <a href="shader-hub.html#locking">Locking</a> tool, and <strong>Unlock All Materials</strong> to keep editing.</p>
+
+                <h3 id="faq-world-setup" class="text-glow-pink mb-2">How do I set up World Surface and World Fur in my world?</h3>
+                <ol class="custom-list">
+                    <li class="mb-2">Put <strong>VixForge / World Surface</strong> on walls, floors and props, and <strong>VixForge / World Fur</strong> on rugs, moss and velvet.</li>
+                    <li class="mb-2">Mark your geometry <strong>Contribute Global Illumination</strong>, give it lightmap UVs, set <strong>Directional Mode</strong> to <strong>Directional</strong> in the Lighting window and press <strong>Generate Lighting</strong>. The materials read the bake by themselves. <a href="shader-hub.html#lightmap-uv-fix">Lightmap UV Fix</a> sorts out overlapping lightmap UVs.</li>
+                    <li class="mb-2">Fine-tune under <strong>Baked Lighting</strong> in <a href="#shading">SHADING</a>. Light Volumes and LTCGI start off, because they make builds slower: turn them on only where you need them, and <a href="shader-hub.html#world-lighting-check">World Lighting Check</a> lists the materials that have them on.</li>
+                    <li class="mb-2">The first lock after a bake takes a while. It is working, so let it finish.</li>
+                </ol>
             </div>
 
         </div>

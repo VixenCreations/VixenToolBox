@@ -5,6 +5,16 @@
 All notable changes to the VixForge project will be documented in this file.
 
 ***
+## [2.24.2] - 2026-12-24
+
+*The Optimization Suite's PC limits match VRChat's.*
+
+### Fixed
+
+* The **Optimization Suite** checks contacts and animators against VRChat's real PC limits for the rank you pick. It used to warn far too early: a Good avatar with 2 animators or 9 contacts was flagged when VRChat allows 4 animators and 16 contacts.
+* PhysBone transforms are flagged as **Very Poor** past 256, VRChat's Poor limit. It used to flag them past 128.
+
+***
 ## [2.24.1] - 2026-12-20
 
 *The Material Conflict Finder explains its warnings properly.*

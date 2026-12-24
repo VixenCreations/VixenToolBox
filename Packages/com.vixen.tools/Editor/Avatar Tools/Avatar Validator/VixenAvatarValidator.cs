@@ -937,21 +937,21 @@ namespace VixenTools.Editor
 
             int maxPb = 32;
             int maxContacts = 32;
-            int maxAnimators = 2;
+            int maxAnimators = 32;
 
             switch (targetRank)
             {
-                case PCPerformanceRank.Excellent: maxPb = 4; maxContacts = 4; maxAnimators = 1; break;
-                case PCPerformanceRank.Good: maxPb = 8; maxContacts = 8; maxAnimators = 1; break;
-                case PCPerformanceRank.Medium: maxPb = 16; maxContacts = 16; maxAnimators = 2; break;
+                case PCPerformanceRank.Excellent: maxPb = 4; maxContacts = 8; maxAnimators = 1; break;
+                case PCPerformanceRank.Good: maxPb = 8; maxContacts = 16; maxAnimators = 4; break;
+                case PCPerformanceRank.Medium: maxPb = 16; maxContacts = 24; maxAnimators = 16; break;
                 case PCPerformanceRank.Poor:
-                default: maxPb = 32; maxContacts = 32; maxAnimators = 2; break;
+                default: maxPb = 32; maxContacts = 32; maxAnimators = 32; break;
             }
 
             if (report.PolyCount > 70000) report.PCPerformanceWarnings.Add(new Anomaly { Description = $"<b>Very Poor:</b> Polygons ({report.PolyCount:N0} / 70,000)", ContextObject = avatarRoot });
             if (report.SkinnedMeshCount > 16) report.PCPerformanceWarnings.Add(new Anomaly { Description = $"<b>Very Poor:</b> Skinned Meshes ({report.SkinnedMeshCount} / 16)", ContextObject = avatarRoot });
             if (report.MaterialSlotCount > 32) report.PCPerformanceWarnings.Add(new Anomaly { Description = $"<b>Very Poor:</b> Material Slots ({report.MaterialSlotCount} / 32)", ContextObject = avatarRoot });
-            if (report.PBTransforms > 128) report.PCPerformanceWarnings.Add(new Anomaly { Description = $"<b>Very Poor:</b> PB Transforms ({report.PBTransforms} / 128)", ContextObject = avatarRoot });
+            if (report.PBTransforms > 256) report.PCPerformanceWarnings.Add(new Anomaly { Description = $"<b>Very Poor:</b> PB Transforms ({report.PBTransforms} / 256)", ContextObject = avatarRoot });
             if (report.BoneCount > 400) report.PCPerformanceWarnings.Add(new Anomaly { Description = $"<b>Very Poor:</b> Bones ({report.BoneCount} / 400)", ContextObject = avatarRoot });
 
             if (report.AnimatorsCount > maxAnimators) report.PCPerformanceWarnings.Add(new Anomaly { Description = $"<b>Exceeds Target:</b> Animators ({report.AnimatorsCount} / {maxAnimators})", ContextObject = avatarRoot });
