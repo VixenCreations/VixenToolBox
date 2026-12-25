@@ -959,7 +959,7 @@ public static class VixForgeSwitchboard
             {
                 if (IsOurs(m))
                 {
-                    if (name == "_Mode") VixenWearMaterials.SetupMaterialWithBlendMode(m, Mathf.RoundToInt(m.GetFloat("_Mode")));
+                    if (name == "_Mode") VixenWearMaterials.SyncBlendMode(m, Mathf.RoundToInt(m.GetFloat("_Mode")));
                     if (row.Keyworded) VixenWearMaterials.SyncKeywords(m);
                 }
                 else ShaderFamilies.AfterWrite(m, name);

@@ -92,14 +92,14 @@
             return lerp(base, r, saturate(coverage));
         }
 
-        #define VW_DPOI0(n) _Decal##n
-        #define VW_DPOI1(n) _Decal##n##1
-        #define VW_DPOI2(n) _Decal##n##2
-        #define VW_DPOI3(n) _Decal##n##3
-        #define VW_DPOIPH0(n) _Decal##n##_Ph
-        #define VW_DPOIPH1(n) _Decal##n##1_Ph
-        #define VW_DPOIPH2(n) _Decal##n##2_Ph
-        #define VW_DPOIPH3(n) _Decal##n##3_Ph
+        #define _DecalOverrideAlpha0 _DecalOverrideAlpha
+        #define _DecalBlendAlpha0 _DecalBlendAlpha
+        #define _DecalHueShiftEnabled0 _DecalHueShiftEnabled
+        #define _DecalHueShift0 _DecalHueShift
+        #define _DecalHueShiftSpeed0 _DecalHueShiftSpeed
+        #define _DecalHueShiftSpeed0_Ph _DecalHueShiftSpeed_Ph
+        #define _DecalHueShiftColorSpace0 _DecalHueShiftColorSpace
+        #define _DecalHueShiftSelectOrShift0 _DecalHueShiftSelectOrShift
 
         float vw_DecalAlphaOp(float a, float f, float mode, float weight)
         {
@@ -112,20 +112,22 @@
             return lerp(a, saturate(r), saturate(weight));
         }
 
-        #define VW_DECAL_ALPHA(idx) [branch] if (VW_DPOI##idx(OverrideAlpha) > 0.5) { \
+        //KSOEvaluateMacro
+        #define VW_DECAL_ALPHA(idx) [branch] if (_DecalOverrideAlpha##idx > 0.5) { \
             float2 _asrc = (_Decal##idx##UV < 0.5) ? finalUV : IN.uv2_MainTex; \
             _asrc = vw_DecalMirror(_asrc, _Decal##idx##Symmetry, _Decal##idx##Mirror); \
             float2 _auv = vw_DecalUV(_asrc, _Decal##idx##Pos.xy, _Decal##idx##Rot, _Decal##idx##RotSpeed, _Decal##idx##RotSpeed_Ph, _Decal##idx##Scale.xy, _Decal##idx##SideOffset); \
             float _ain = (_Decal##idx##Tiled > 0.5) ? 1.0 : ((all(_auv >= 0.0) && all(_auv <= 1.0)) ? 1.0 : 0.0); \
             float4 _atex = SAMPLE_MATCAP_TEX(_Decal##idx##Tex, sampler_linear_repeat, (_Decal##idx##Tiled > 0.5) ? frac(_auv) : saturate(_auv)); \
             float _amask = vw_MaskRead(daMask, _Decal##idx##MaskCh); \
-            float _aval = vw_DecalCoverage(_atex, _Decal##idx##CovSrc) * _Decal##idx##Color.a * VW_DPOI##idx(BlendAlpha) * _amask * _ain; \
+            float _aval = vw_DecalCoverage(_atex, _Decal##idx##CovSrc) * _Decal##idx##Color.a * _DecalBlendAlpha##idx * _amask * _ain; \
             float _aarea = _Decal##idx##OverrideAlphaMode; \
             float _aw = ((_aarea == 1 || _aarea == 3) ? _ain : 1.0) * ((_aarea > 1.5) ? _amask : 1.0) * _Decal##idx##Enabled * ctxDecal; \
-            cutoutSrc = vw_DecalAlphaOp(cutoutSrc, _aval, VW_DPOI##idx(OverrideAlpha), _aw); \
-            fadeAlpha = vw_DecalAlphaOp(fadeAlpha, _aval, VW_DPOI##idx(OverrideAlpha), _aw); \
+            cutoutSrc = vw_DecalAlphaOp(cutoutSrc, _aval, _DecalOverrideAlpha##idx, _aw); \
+            fadeAlpha = vw_DecalAlphaOp(fadeAlpha, _aval, _DecalOverrideAlpha##idx, _aw); \
         }
 
+        //KSOEvaluateMacro
         #define VW_APPLY_DECAL(idx) { \
             float2 _dsrc = (_Decal##idx##UV < 0.5) ? finalUV : IN.uv2_MainTex; \
             _dsrc = vw_DecalMirror(_dsrc, _Decal##idx##Symmetry, _Decal##idx##Mirror); \
@@ -133,10 +135,10 @@
             float _din = (_Decal##idx##Tiled > 0.5) ? 1.0 : ((all(_duv >= 0.0) && all(_duv <= 1.0)) ? 1.0 : 0.0); \
             float2 _dsmp = (_Decal##idx##Tiled > 0.5) ? frac(_duv) : saturate(_duv); \
             float4 _dtex = SAMPLE_MATCAP_TEX(_Decal##idx##Tex, sampler_linear_repeat, _dsmp); \
-            float _dcov = vw_DecalCoverage(_dtex, _Decal##idx##CovSrc) * _Decal##idx##Color.a * VW_DPOI##idx(BlendAlpha) * vw_MaskRead(dMask, _Decal##idx##MaskCh) * _din * _Decal##idx##Enabled * ctxDecal; \
+            float _dcov = vw_DecalCoverage(_dtex, _Decal##idx##CovSrc) * _Decal##idx##Color.a * _DecalBlendAlpha##idx * vw_MaskRead(dMask, _Decal##idx##MaskCh) * _din * _Decal##idx##Enabled * ctxDecal; \
             float3 _dcol = _dtex.rgb * _Decal##idx##Color.rgb; \
-            [branch] if (VW_DPOI##idx(HueShiftEnabled) > 0.5) \
-                _dcol = VF_CAHueShift(_dcol, VW_DPOI##idx(HueShift) + (VW_DPOI##idx(HueShiftSpeed) * VF_TIME + VW_DPOIPH##idx(HueShiftSpeed)) * 0.05, VW_DPOI##idx(HueShiftColorSpace), VW_DPOI##idx(HueShiftSelectOrShift)); \
+            [branch] if (_DecalHueShiftEnabled##idx > 0.5) \
+                _dcol = VF_CAHueShift(_dcol, _DecalHueShift##idx + (_DecalHueShiftSpeed##idx * VF_TIME + _DecalHueShiftSpeed##idx##_Ph) * 0.05, _DecalHueShiftColorSpace##idx, _DecalHueShiftSelectOrShift##idx); \
             o.Albedo = vw_DecalBlend(o.Albedo, _dcol, _Decal##idx##Blend, _dcov); \
             decalEmis += _dcol * (_Decal##idx##Emis * _dcov); \
             decalSmooth = saturate(decalSmooth + _Decal##idx##Smooth * _dcov); \

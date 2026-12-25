@@ -6,29 +6,12 @@
 // TOUCH: VRChat Material Contacts read by every touch reaction. Layout and rules: developer_info.md, "MATERIAL CONTACTS".
 #if !defined(VIXFORGE_WORLD)
 
-// VRChat's Material Contacts interface by its own names, under its own guard: the SDK file VRCContacts.cginc
-// (com.vrchat.base 3.10.6) declares the same, but older SDKs do not ship it. developer_info.md, "TOUCH RECEIVER PLACEMENT".
-#ifndef VRCCONTACTS_CGINC
-#define VRCCONTACTS_CGINC
-#define VRC_CONTACT_MAX_TARGETS 8
-#define VRC_CONTACT_MAX_TAGS 16
-#define VRC_CONTACT_BUFFER_SIZE 9
-#define VRC_CONTACT_SELF_INDEX VRC_CONTACT_MAX_TARGETS
-#define VRC_CONTACT_DECLARE(name) uniform float4x4 _VRChatContact_Transforms_##name[VRC_CONTACT_BUFFER_SIZE]; uniform float4 _VRChatContact_Data_##name[VRC_CONTACT_BUFFER_SIZE]
-#define VRC_CONTACT_TARGETCOUNT(name) (asint(_VRChatContact_Data_##name[VRC_CONTACT_SELF_INDEX].y))
-#define VRC_CONTACT_TRANSFORM(name, i) (_VRChatContact_Transforms_##name[i])
-#define VRC_CONTACT_TRANSFORM_SELF(name) VRC_CONTACT_TRANSFORM(name, VRC_CONTACT_SELF_INDEX)
-#define VRC_CONTACT_WORLDPOS(name, i) (_VRChatContact_Transforms_##name[i]._m03_m13_m23)
-#define VRC_CONTACT_WORLDPOS_SELF(name) VRC_CONTACT_WORLDPOS(name, VRC_CONTACT_SELF_INDEX)
-#define VRC_CONTACT_PLAYERID(name, i) (asint(_VRChatContact_Data_##name[i].x))
-#define VRC_CONTACT_PLAYERID_SELF(name) VRC_CONTACT_PLAYERID(name, VRC_CONTACT_SELF_INDEX)
-#define VRC_CONTACT_TAGS(name, i) (asuint(_VRChatContact_Data_##name[i].y))
-#define VRC_CONTACT_GET_TAG(name, i, tagIndex) ((VRC_CONTACT_TAGS(name, i) >> tagIndex) & 1)
-#endif
+// The two arrays a Write to Shaders receiver named VF_Touch fills, read directly. developer_info.md, "MATERIAL CONTACTS".
+#define VF_CONTACT_SLOTS 8
+#define VF_CONTACT_SELF VF_CONTACT_SLOTS
 
-#define VF_CONTACT_SELF VRC_CONTACT_SELF_INDEX
-
-VRC_CONTACT_DECLARE(VF_Touch);
+uniform float4x4 _VRChatContact_Transforms_VF_Touch[VF_CONTACT_SLOTS + 1];
+uniform float4   _VRChatContact_Data_VF_Touch[VF_CONTACT_SLOTS + 1];
 
 float  _UseContacts;
 float  _Contact_Hands;
@@ -76,7 +59,7 @@ float  _ColorTouch_Size;
 
 uint VF_ContactCount()
 {
-    return (uint)clamp(VRC_CONTACT_TARGETCOUNT(VF_Touch), 0, VRC_CONTACT_MAX_TARGETS);
+    return (uint)clamp(asint(_VRChatContact_Data_VF_Touch[VF_CONTACT_SELF].y), 0, VF_CONTACT_SLOTS);
 }
 
 bool VF_ContactsLive()
@@ -86,7 +69,7 @@ bool VF_ContactsLive()
 
 float3 VF_ContactPos(uint i)
 {
-    return VRC_CONTACT_WORLDPOS(VF_Touch, i);
+    return _VRChatContact_Transforms_VF_Touch[i]._m03_m13_m23;
 }
 
 // Player id in .x and tag bits in .y, read with constant indices only: a read at a loop index let the GPU flush these
@@ -94,10 +77,10 @@ float3 VF_ContactPos(uint i)
 uint2 VF_ContactWords(uint i)
 {
     uint2 w = 0u;
-    [unroll] for (uint k = 0u; k < VRC_CONTACT_MAX_TARGETS; k++)
+    [unroll] for (uint k = 0u; k < VF_CONTACT_SLOTS; k++)
     {
         uint sel = k == i ? 0xFFFFFFFFu : 0u;
-        w |= uint2((uint)VRC_CONTACT_PLAYERID(VF_Touch, k), VRC_CONTACT_TAGS(VF_Touch, k)) & sel;
+        w |= uint2((uint)asint(_VRChatContact_Data_VF_Touch[k].x), asuint(_VRChatContact_Data_VF_Touch[k].y)) & sel;
     }
     return w;
 }
@@ -118,7 +101,7 @@ bool VF_ContactCounts(uint i, uint mask)
 {
     uint2 w    = VF_ContactWords(i);
     uint  tags = w.y;
-    bool  self = tags != 0u && (tags & ~20u) == 0u && (int)w.x == VRC_CONTACT_PLAYERID_SELF(VF_Touch);
+    bool  self = tags != 0u && (tags & ~20u) == 0u && (int)w.x == asint(_VRChatContact_Data_VF_Touch[VF_CONTACT_SELF].x);
     return !self && (tags == 0u || (tags & mask) != 0u);
 }
 
@@ -323,7 +306,7 @@ float4 VF_TouchGlow(float3 wp, float alBeat)
     [branch] if (_UseContacts > 0.5 && _UseTouchGlow > 0.5 && n > 0u && (_TouchGlow_Strength + _AL_TouchGlow > 0.0 || _TouchGlow_Emis > 0.5))
     {
         uint  mask  = VF_ContactTagMask();
-        int   selfId = VRC_CONTACT_PLAYERID_SELF(VF_Touch);
+        int   selfId = asint(_VRChatContact_Data_VF_Touch[VF_CONTACT_SELF].x);
         float reach = _Contact_Reach * 0.01;
         float t     = _TouchGlow_Speed * VF_TIME + _TouchGlow_Speed_Ph;
         float space = max(_TouchGlow_Spacing, 0.1) * 0.01;

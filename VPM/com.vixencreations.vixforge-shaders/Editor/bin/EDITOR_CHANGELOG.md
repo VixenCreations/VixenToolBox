@@ -6,6 +6,19 @@
 Version history for the material inspector and the tools that ship with it. These are the editor's own version numbers, starting at 1.0.0 when the VixForge Editor was first built. They do not track the shader releases; shader changes live in the Latex Ultra and Toon changelogs.
 
 ***
+## [2.13.2] - 2026-12-24
+
+*The VRChat Fallback Shader you pick now stays put, and How To Use covers Quest, Android and iOS.*
+
+### Added
+
+* **How To Use** has a new part on Quest, Android and iOS, and on what other players see when their Safety settings hide your shaders.
+
+### Fixed
+
+* **VRChat Fallback Shader** keeps the shader you pick, also when you switch the material to another VixForge shader. Any change to the material used to set it back to the one **Rendering Mode** picks.
+
+***
 ## [2.13.1] - 2026-12-20
 
 *Small fixes to Texture Check, Texture Uses, Matcap Atlas and the Shader Patcher.*

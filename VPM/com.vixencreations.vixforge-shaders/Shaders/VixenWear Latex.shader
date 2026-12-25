@@ -1278,7 +1278,7 @@ Shader "VixenWear/Latex Ultra"
         _Drip_WorldFlow ("Gravity Flow--{tooltip:''At 0 the streaks run down the texture. Turn it up and they run down in the world instead, so they stay vertical however the UVs are laid out and however you tilt.''}", Range(0, 1)) = 0
         [HideInInspector] m_end_drip_streaks ("", Float) = 0
 
-        [HideInInspector] m_start_drip_droplets ("Droplets--{condition_show:(_UseDrip==1),tooltip:''Real water droplets: they swell on downward-facing wet areas, pinch off, fall away and dry out. PC only, and simply absent on Quest.''}", Float) = 0
+        [HideInInspector] m_start_drip_droplets ("Droplets--{condition_show:(_UseDrip==1),tooltip:''Real water droplets: they swell on downward-facing wet areas, pinch off, fall away and dry out.''}", Float) = 0
         _Drip3D_Strength ("Amount--{tooltip:''How much the drips stand off the surface as real shapes.''}", Range(0, 1)) = 0
         _Drip3D_Scale ("Scale--{tooltip:''How big those standing drops are.''}", Range(0, 20)) = 8.0
         _Drip3D_Sheen ("Glassiness--{tooltip:''How glassy they look.''}", Range(0, 1)) = 0.8

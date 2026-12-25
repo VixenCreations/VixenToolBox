@@ -6,6 +6,19 @@
 Version history for the World Fur shader. World Fur shares its lighting stack and toolkit with Latex Ultra, Toon, Clothing Pro and Fur Pro, so that shared part tracks the Latex Ultra changelog. The inspector and its tools keep their own.
 
 ***
+## [1.10.2] - 2026-12-24
+
+*Decals now lock to their settings, so a material with decals is smaller and loads faster.*
+
+### Heads up
+
+* **Unlock and lock your materials with Decals again.** A material you locked before this update keeps its old locked shader. Press **Unlock All Materials** at the top of the Hub, then **Lock All Materials**, or unlock them and upload, which locks them for you.
+
+### Fixed
+
+* Locking now bakes every **Decals** setting into the shader. They were left live before, so each decal you used kept all of its blend modes and hue shift options in the locked shader, which made the avatar slower to load for everyone around you.
+
+***
 ## [1.10.1] - 2026-12-20
 
 *Fixes to the tools that come with the shader. The shader itself hasn't changed.*

@@ -63,9 +63,8 @@ ThryEditor brought in work by other people, and it keeps their credit here:
   from vrcfury.com.
 - **ProTV** by ArchiTechVR. The Director can take its music from ProTV.
 - **UdonSharp** by MerlinVR. The Director's world scripts are written in it.
-- **VRChat Material Contacts**, in the VRChat SDK. TOUCH reads what a contact receiver with Write to Shaders
-  writes, in the layout the SDK's `VRCContacts.cginc` sets out. The shaders declare it themselves, so nothing
-  from the SDK ships. creators.vrchat.com/common-components/contacts.
+- **VRChat Material Contacts**, in the VRChat SDK. TOUCH reads the two arrays a contact receiver with Write to
+  Shaders fills, with code of our own, so nothing from the SDK ships. creators.vrchat.com/common-components/contacts.
 - **Translate Materials** reads materials made for Unity Standard, REDSIM's Light Volume PBR, Poiyomi, lilToon
   and VRChat's Toon Standard, and the packed map setup button reads the Poiyomi and Mochie Metallic Maps layout.
   The lilToon decal conversion follows lilToon's own decal placement, github.com/lilxyzw/lilToon.

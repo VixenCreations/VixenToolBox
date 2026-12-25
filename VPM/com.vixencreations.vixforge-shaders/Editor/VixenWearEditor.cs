@@ -623,6 +623,19 @@ public static class VixenWearMaterials
             material.SetInt("_AlphaForceOpaque", blendMode == 0 ? 1 : 0);
     }
 
+    public static void SyncBlendMode(Material material, int blendMode)
+    {
+        if (material == null) return;
+        string picked = material.GetTag("VRCFallback", false, "");
+        SetupMaterialWithBlendMode(material, blendMode);
+        if (!IsBlendModeFallback(picked)) material.SetOverrideTag("VRCFallback", picked);
+    }
+
+    public static bool IsBlendModeFallback(string tag)
+    {
+        return string.IsNullOrEmpty(tag) || tag == "ToonDoubleSided" || tag == "ToonCutoutDoubleSided" || tag == "ToonTransparentDoubleSided";
+    }
+
 }
 
 public static class VixenWearTextureKeywords
@@ -870,7 +883,7 @@ public class VixenWearLatexEditor : VixForgeEditor.ShaderEditor
                 bool known = s_lastMode.TryGetValue(m, out int prev);
                 if (!known || prev != mode)
                 {
-                    VixenWearMaterials.SetupMaterialWithBlendMode(m, mode);
+                    VixenWearMaterials.SyncBlendMode(m, mode);
                     if (known && m.HasProperty("_AlphaToMask"))
                         m.SetInt("_AlphaToMask", mode == 1 ? 1 : 0);
                     s_lastMode[m] = mode;
@@ -889,7 +902,7 @@ public class VixenWearLatexEditor : VixForgeEditor.ShaderEditor
         if (material.HasProperty("_Mode"))
         {
             int q = material.renderQueue;
-            VixenWearMaterials.SetupMaterialWithBlendMode(material, (int)material.GetFloat("_Mode"));
+            VixenWearMaterials.SyncBlendMode(material, (int)material.GetFloat("_Mode"));
             material.renderQueue = q;
         }
     }
@@ -902,7 +915,12 @@ public class VixenWearLatexEditor : VixForgeEditor.ShaderEditor
         if (!IsLocked(material))
         {
             if (material.HasProperty("_Mode"))
-                VixenWearMaterials.SetupMaterialWithBlendMode(material, (int)material.GetFloat("_Mode"));
+            {
+                if (VixenWearBuildPreprocessor.IsVixenWearShaderOrLocked(oldShader))
+                    VixenWearMaterials.SyncBlendMode(material, (int)material.GetFloat("_Mode"));
+                else
+                    VixenWearMaterials.SetupMaterialWithBlendMode(material, (int)material.GetFloat("_Mode"));
+            }
             // Swapping onto a world shader is the moment the material first has a Global Illumination
             // mode to hold, so let the one place that owns that decision set it.
             VixForgeEditor.ShaderEditor.SyncGlobalIlluminationFlags(material);

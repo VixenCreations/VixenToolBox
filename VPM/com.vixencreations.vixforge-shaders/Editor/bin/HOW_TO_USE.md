@@ -34,6 +34,8 @@ All three cover materials that only appear inside toggle/material-swap animation
 
 **Poiyomi materials lock and unlock too**, through Poiyomi's own locker, from **Lock All Materials**, the Hub's **Locking** tool, the right-click **Lock** and **Unlock** items and the **Switchboard**. Shaders that do not lock, such as lilToon, are left as they are.
 
+**PC only.** VRChat lets avatars on Quest, Android and iOS use only its own **VRChat/Mobile** shaders, so the VixForge shaders go on your PC upload. **Quest, Android and iOS**, under **Before You Upload**, says how to cover the other platforms.
+
 ---
 
 ## 1. Installation
@@ -236,6 +238,20 @@ the clip later or driving it from an OSC app. Right-click the property, then **A
 locked)**. The label turns a different colour so you can see which ones are marked. To mark a setting on many
 materials at once, tick it in the **Animated** column of the **Switchboard** (under **Tools** in the Shader Hub).
 
+### Quest, Android and iOS
+
+On Quest, Android and iOS, VRChat runs only its own **VRChat/Mobile** shaders. With the build target set to Android or iOS, the SDK stops the upload with "Avatar uses unsupported shader" if anything else is on the avatar. So keep VixForge for your PC upload and give the other platforms their own copy:
+
+1. Make a copy of the avatar and put **VRChat/Mobile** materials on it. **Toon Standard** is the closest look. The **Quest Conversion Engine** in Vixens Toolbox makes that copy for you and leaves your PC avatar alone.
+2. Keep the armature and the Expression Parameters asset the same on both, so your menu and toggles line up on every platform.
+3. Switch the build target to Android and upload the copy to the same avatar, with the same Blueprint ID.
+
+World Surface and World Fur are for the PC build of a world too. For the Android build, give the world Quest copies of its materials: the **Quest World Converter** in Vixens Toolbox makes them.
+
+### When Someone's Safety Settings Hide Your Shaders
+
+Each player decides whose custom shaders they see. When they hide yours, VRChat draws a simple stand-in that the **Rendering Mode** picks for you: Opaque and Cutout show as a plain toon look, Fade and Transparent as a plain see-through one. Toggles count as Custom Animations there, so a player who hides those sees your default look. **Show Avatar** on you shows them everything.
+
 ---
 
 ## 9. Tools
@@ -302,6 +318,12 @@ Your model was imported keeping its quads. Open the Hub, pick **Mesh Fixes** und
 To do it by hand: select the model file in your Project, and in the Inspector under **Model > Geometry** turn **Keep Quads** OFF, then hit **Apply**.
 
 These shaders need triangles. Some shaders do not, which is why the same model can look fine on another shader and wrong on this one.
+
+**"Avatar uses unsupported shader" when you build for Android or iOS**
+Those platforms only run VRChat's own mobile shaders. See **Quest, Android and iOS** under **Before You Upload**.
+
+**A friend sees a plain or different look**
+Their Safety settings decide what they see of you. See **When Someone's Safety Settings Hide Your Shaders** under **Before You Upload**.
 
 **Shader error: cannot open include file**
 The package isn't at `Assets/VixForge/`. Either move it there, or open the shader in `Shaders/` and point its `#include` lines at your install location.

@@ -104,5 +104,6 @@ The **Presets** button at the top of the inspector has looks tuned on each shade
 ## Good to know
 
 * **Lock your materials before you upload.** The SDK's Build button locks every material in the scene for you, or use **Lock All Materials** in the Shader Hub.
+* **For the PC build.** The Android build of your world needs Quest copies of its materials, and the **Quest World Converter** in Vixens Toolbox makes them. **How To Use** has more under **Quest, Android and iOS**.
 * **Triangle meshes only.** If a model looks torn, run **Scan for Quad Meshes** with **Mesh Fixes** in the Shader Hub, or turn off **Keep Quads** in its import settings.
 * Everything else, from **BASE** to **DEBUG TOOLS**, works as the **How To Use** and **Latex Ultra** pages describe.
