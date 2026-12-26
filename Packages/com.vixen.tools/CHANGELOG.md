@@ -5,6 +5,19 @@
 All notable changes to the VixForge project will be documented in this file.
 
 ***
+## [2.25.0] - Unreleased
+
+*A new Animated Tag Audit finds the toggles and Animated tags that make other players freeze when your avatar loads.*
+
+### Added
+
+* **Animated Tag Audit** under **VixenTools > Avatars**. When Poiyomi or VixForge locks a material, every property marked Animated keeps its shader code, and every player builds that code when your avatar loads. Too much of it makes them freeze for a moment.
+  * **Tags** lists every Animated tag on your locked-shader materials and the VRCFury toggle or animation that drives it, and shows which avatars share each material. Tags nothing drives, and tags whose toggles change nothing, are flagged. Tick the ones you don't need and press **Clear Ticked Tags**. Ctrl+Z puts them back.
+  * **Toggle Cost** finds toggles that set a value the materials already have, toggles set to all meshes when only a few meshes use the property, properties several toggles drive (each one costs an animator layer), and meshes that carry more than one locked-shader material.
+  * **Code Cost** measures how much shader code each group of tags keeps on a VixForge material, and **Measure All** ranks every VixForge material on the avatar by the code its tags keep. It works on copies and removes them after.
+* The **Optimization Suite** warns you about tags nothing drives and toggles that change nothing, and **OPEN AUDIT** takes you straight to them.
+
+***
 ## [2.24.2] - 2026-12-24
 
 *The Optimization Suite's PC limits match VRChat's.*

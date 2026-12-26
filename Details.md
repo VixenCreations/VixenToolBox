@@ -97,6 +97,15 @@ Everything lives under the **VixenTools** menu in Unity.
 * Toggles your animations or VRCFury fight over, read from the animator layers and VRCFury clips.
 * Locked materials are read through their original keywords, so a locked avatar doesn't report false conflicts.
 
+### Animated Tag Audit
+
+`VixenTools/Avatars/Animated Tag Audit`. When Poiyomi or VixForge locks a material, every property marked Animated keeps its shader code, and every player builds that code when your avatar loads. Too much of it makes them freeze for a moment. Pick your avatar and press **Scan Avatar**. Other avatars in your open scenes are read too, because they can share materials.
+
+* **Tags:** every Animated tag on each material, and the VRCFury toggle or animation that drives it. Tags nothing drives, and tags whose toggles change nothing, are flagged. Tick the ones you don't need and press **Clear Ticked Tags**. It asks first, names every avatar that shares the material, and Ctrl+Z puts the tags back. A locked material drops the code when you unlock it and lock it again.
+* **Toggle Cost:** toggles that set a value the materials already have, toggles set to all meshes when only a few meshes use the property, properties several toggles drive (each one gets its own animator layer), and meshes that carry more than one locked-shader material, where only the tag can keep one of them out of a toggle.
+* **Code Cost:** pick a VixForge material and press **Measure**. It copies the material, locks the copies with and without each group of tags, and tells you how much code each group keeps. **Measure All** does every VixForge material on the avatar with and without its tags and lists the ones that keep the most code first. The copies are removed when it's done. Each group takes 10 seconds to a minute (big body materials are the slow ones), and Unity is busy until it finishes.
+* The **Optimization Suite** warns about tags nothing drives and toggles that change nothing, with an **OPEN AUDIT** button.
+
 ### PhysBone Blueprints
 
 `VixenTools/Avatars/PhysBone Blueprints`. **Save Blueprint** records every PhysBone on an avatar by its bone path, as Unity Presets in one asset. **Apply Blueprint** finds the same bones on another avatar, adds any missing PhysBones and applies the saved settings. Handy after a Quest conversion or an optimization pass.

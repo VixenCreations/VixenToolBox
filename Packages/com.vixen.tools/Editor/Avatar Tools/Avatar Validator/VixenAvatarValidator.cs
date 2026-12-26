@@ -1009,6 +1009,7 @@ namespace VixenTools.Editor
             CheckAnyStateTransitions(descriptor, report);
             CheckDeadAnimationBindings(avatarRoot, descriptor, report);
             CheckGrabPasses(allMaterials, report);
+            CheckAnimatedTags(avatarRoot, report);
             AddBuildTimeNotice(avatarRoot, report);
 
             return report;
@@ -1479,6 +1480,32 @@ namespace VixenTools.Editor
                 report.PBComponents = s.physBone.Value.componentCount;
                 report.PBTransforms = s.physBone.Value.transformCount;
             }
+        }
+
+        private static void CheckAnimatedTags(GameObject avatarRoot, ValidationReport report)
+        {
+            TagScanResult scan;
+            try { scan = AnimatedTagScanner.Scan(avatarRoot); }
+            catch (System.Exception e)
+            {
+                Debug.LogWarning($"[Vixen Toolbox] The Animated tag check was skipped: {e.Message}");
+                return;
+            }
+            int unused = scan.UnusedCount;
+            int noOps = scan.NoOps.Select(n => n.Driver.GroupKey).Distinct().Count();
+            if (unused == 0 && noOps == 0) return;
+
+            var parts = new List<string>();
+            if (unused > 0) parts.Add($"{unused} Animated tag{(unused == 1 ? "" : "s")} on locked-shader materials that nothing drives");
+            if (noOps > 0) parts.Add($"{noOps} toggle{(noOps == 1 ? " that changes" : "s that change")} nothing");
+            var root = avatarRoot;
+            report.PCPerformanceWarnings.Add(new Anomaly
+            {
+                Description = $"<b>Load freeze:</b> {string.Join(" and ", parts)}. Each one keeps shader code that every player compiles when your avatar loads.",
+                ContextObject = avatarRoot,
+                AutoFix = () => AnimatedTagAudit.Open(root),
+                FixLabel = "OPEN AUDIT"
+            });
         }
 
         private static void AddBuildTimeNotice(GameObject avatarRoot, ValidationReport report)

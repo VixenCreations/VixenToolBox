@@ -43,6 +43,7 @@ The Hub shows the tools your project can use: avatar projects get the avatar too
 * **Quest Conversion Engine:** makes a Quest copy of your avatar and leaves the original alone.
 * **Animator Forge:** finds problems in your animator, and builds toggles, sliders and swaps for you.
 * **Material Conflict Finder:** finds materials whose toggles disagree and settles them.
+* **Animated Tag Audit:** finds the toggles and Animated tags that make other players freeze when your avatar loads.
 * **PhysBone Blueprints:** saves an avatar's PhysBones and puts them back on another one.
 * **Accessory Mounting Engine:** mounts accessories onto a clean copy of your armature.
 * **VixenMMD:** gives your avatar MMD blend shapes, built from its face tracking shapes, so it dances in MMD worlds. It's its own package, `com.vixencreations.vixen-mmd`, so add it next to the toolbox in the Creator Companion.

@@ -403,6 +403,26 @@
                 </ol>
             </section>
 
+            <section id="animated-tag-audit" class="glass-panel shader-section tool-section">
+                <div class="row justify-content-between align-items-center tool-head">
+                    <h2 class="m-0">Animated Tag Audit</h2>
+                    <span class="shader-tag">Avatar</span>
+                </div>
+                <p class="tab-desc">Finds the toggles and Animated tags that make other players freeze for a moment when your avatar loads. It works with Poiyomi and VixForge materials.</p>
+                <h3 class="opt-group">What it does</h3>
+                <ul class="custom-list">
+                    <li><strong>Tags</strong> - Lists every Animated tag on your locked-shader materials and what drives it. Tags nothing drives, and tags whose toggles change nothing, are flagged. You see which avatars share each material.</li>
+                    <li><strong>Toggle Cost</strong> - Finds toggles that set a value the materials already have, toggles set to all meshes when only a few meshes use the property, properties that several toggles drive, and meshes that carry more than one locked-shader material.</li>
+                    <li><strong>Code Cost</strong> - Measures how much shader code each group of tags keeps on a VixForge material, and <strong>Measure All</strong> ranks every VixForge material on the avatar by it. It works on copies and removes them after, so your material isn't touched.</li>
+                    <li><strong>Optimization Suite</strong> - The Suite warns you when an avatar has tags nothing drives or toggles that change nothing, with a button that opens the audit.</li>
+                </ul>
+                <h3 class="opt-group">How to use it</h3>
+                <ol class="custom-list">
+                    <li>Open <code>VixenTools &gt; Avatars &gt; Animated Tag Audit</code>, pick your avatar and press <strong>Scan Avatar</strong>.</li>
+                    <li>On the Tags tab, tick the tags you don't need and press <strong>Clear Ticked Tags</strong>. Ctrl+Z puts them back. If the material is locked, unlock it and lock it again.</li>
+                </ol>
+            </section>
+
             <section id="accessory-mounting-engine" class="glass-panel shader-section tool-section">
                 <div class="row justify-content-between align-items-center tool-head">
                     <h2 class="m-0">Accessory Mounting Engine</h2>

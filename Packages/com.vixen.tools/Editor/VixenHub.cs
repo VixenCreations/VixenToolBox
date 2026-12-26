@@ -530,6 +530,7 @@ namespace VixenTools.Editor
             list.Add(MenuTool(GroupAvatar, "Quest Conversion Engine", "VixenTools/Avatars/Quest Conversion Engine", "Makes a Quest copy of your avatar and leaves the original alone."));
             list.Add(MenuTool(GroupAvatar, "Animator Forge", "VixenTools/Avatars/Animator Forge", "Finds problems in your animator, and builds toggles, sliders, swaps and exclusive groups for you."));
             list.Add(MenuTool(GroupAvatar, "Material Conflict Finder", "VixenTools/Avatars/Material Conflict Finder", "Finds materials whose toggles disagree and keywords left switched on, then settles them."));
+            list.Add(MenuTool(GroupAvatar, "Animated Tag Audit", AnimatedTagAudit.MenuPath, "Finds the toggles and Animated tags that make other players freeze when your avatar loads."));
             list.Add(MenuTool(GroupAvatar, "PhysBone Blueprints", "VixenTools/Avatars/PhysBone Blueprints", "Saves an avatar's PhysBones and puts them back on another one."));
             list.Add(MenuTool(GroupAvatar, "Accessory Mounting Engine", "VixenTools/Avatars/Accessory Engine", "Mounts accessories onto a clean copy of your armature."));
             list.Add(MenuTool(GroupAvatar, "Badge Studio", "VixenTools/Avatars/Badge Studio", "Builds VRChat convention badges, Furality included."));

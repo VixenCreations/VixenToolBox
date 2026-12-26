@@ -1,0 +1,219 @@
+.ata-root {
+    background-color: #121217;
+    flex-grow: 1;
+    padding-bottom: 8px;
+}
+
+.ata-header {
+    background-color: rgba(28, 28, 36, 0.95);
+    border-bottom-width: 2px;
+    border-bottom-color: #00e5ff;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+}
+
+.ata-header-title {
+    font-size: 15px;
+    -unity-font-style: bold;
+    color: #00f0ff;
+    letter-spacing: 1px;
+}
+
+.ata-header-subtitle {
+    font-size: 11px;
+    color: #b2b2bf;
+    margin-top: 2px;
+    white-space: normal;
+}
+
+.ata-target {
+    margin: 0 12px 4px 12px;
+}
+
+.ata-btn-main {
+    height: 30px;
+    -unity-font-style: bold;
+    border-radius: 4px;
+    margin: 6px 12px;
+    background-color: rgba(0, 229, 255, 0.15);
+    border-color: #00e5ff;
+    color: #00e5ff;
+}
+
+.ata-btn-main:hover {
+    background-color: #00e5ff;
+    color: #121217;
+}
+
+.ata-tabs {
+    flex-direction: row;
+    margin: 4px 12px 6px 12px;
+}
+
+.ata-tab {
+    flex-grow: 1;
+    height: 24px;
+    margin: 0 2px;
+    border-radius: 3px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #d2d2d2;
+}
+
+.ata-tab:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.ata-tab-on {
+    background-color: rgba(0, 229, 255, 0.18);
+    border-color: #00e5ff;
+    color: #00e5ff;
+    -unity-font-style: bold;
+}
+
+.ata-scroll {
+    flex-grow: 1;
+    padding: 0 12px;
+}
+
+.ata-summary {
+    background-color: rgba(0, 229, 255, 0.05);
+    border-width: 1px;
+    border-color: rgba(0, 229, 255, 0.2);
+    border-radius: 4px;
+    padding: 8px;
+    margin-bottom: 8px;
+}
+
+.ata-section {
+    margin-top: 10px;
+    margin-bottom: 4px;
+}
+
+.ata-section-title {
+    -unity-font-style: bold;
+    color: #33e5ff;
+    margin-bottom: 2px;
+}
+
+.ata-panel {
+    background-color: rgba(35, 35, 45, 0.6);
+    border-radius: 4px;
+    border-left-width: 3px;
+    border-left-color: #3a3a48;
+    padding: 8px;
+    margin-bottom: 6px;
+}
+
+.ata-panel-warn {
+    border-left-color: #ffe147;
+}
+
+.ata-row {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+}
+
+.ata-data-row {
+    flex-direction: row;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 3px 6px;
+    margin-bottom: 2px;
+    border-radius: 2px;
+}
+
+.ata-grow {
+    flex-grow: 1;
+}
+
+.ata-link {
+    -unity-font-style: bold;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    color: #e6e6ef;
+    padding-left: 0;
+}
+
+.ata-link:hover {
+    color: #00e5ff;
+}
+
+.ata-chip {
+    font-size: 10px;
+    color: #b2b2bf;
+    background-color: rgba(255, 255, 255, 0.07);
+    border-radius: 8px;
+    padding: 1px 6px;
+    margin-left: 4px;
+}
+
+.ata-prop {
+    min-width: 170px;
+    max-width: 240px;
+    color: #e6e6ef;
+    white-space: normal;
+    margin-right: 6px;
+}
+
+.ata-status-ok {
+    flex-grow: 1;
+    flex-shrink: 1;
+    color: #9fd8a8;
+    white-space: normal;
+}
+
+.ata-status-warn {
+    flex-grow: 1;
+    flex-shrink: 1;
+    color: #ffcf4a;
+    white-space: normal;
+}
+
+.ata-text {
+    color: #d2d2d2;
+    white-space: normal;
+}
+
+.ata-mini {
+    font-size: 10px;
+    color: #999999;
+    white-space: normal;
+    margin-bottom: 2px;
+}
+
+.ata-warn-text {
+    color: #ffcf4a;
+}
+
+.ata-info-text {
+    color: #7fc8ff;
+}
+
+.ata-hint {
+    color: #b2b2bf;
+    white-space: normal;
+    margin-top: 8px;
+}
+
+.ata-btn-fix {
+    height: 22px;
+    margin-left: auto;
+    background-color: rgba(255, 170, 0, 0.15);
+    border-color: #ffaa00;
+    color: #ffaa00;
+    border-radius: 3px;
+}
+
+.ata-btn-fix:hover {
+    background-color: #ffaa00;
+    color: #121217;
+}
+
+.ata-btn-small {
+    height: 18px;
+    font-size: 10px;
+    border-radius: 3px;
+}
