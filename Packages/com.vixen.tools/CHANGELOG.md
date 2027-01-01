@@ -16,6 +16,7 @@ All notable changes to the VixForge project will be documented in this file.
   * **Toggle Cost** finds toggles that set a value the materials already have, toggles set to all meshes when only a few meshes use the property, properties several toggles drive (each one costs an animator layer), and meshes that carry more than one locked-shader material.
   * **Code Cost** measures how much shader code each group of tags keeps on a VixForge material, and **Measure All** ranks every VixForge material on the avatar by the code its tags keep. It works on copies and removes them after.
 * The **Optimization Suite** warns you about tags nothing drives and toggles that change nothing, and **OPEN AUDIT** takes you straight to them.
+* The **World Engine** finds glowing VixForge world materials whose glow never reaches your baked lighting, because their Global Illumination is None, or Realtime in a scene with Realtime Global Illumination off. Its fix sets them to Baked; bake again to see the glow.
 
 ***
 ## [2.24.2] - 2026-12-24

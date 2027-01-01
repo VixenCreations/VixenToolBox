@@ -3618,6 +3618,21 @@ namespace VixenTools.Editor
                     "There is a Light Probe Group in this scene, but no probe data has been baked. Bake your lighting so moving objects pick it up.",
                     "#ffaa00", null);
             }
+
+            VixenEmissionBakeCheck.ReadSceneGI(out bool sceneBakedGI, out bool sceneRealtimeGI);
+            if (sceneBakedGI)
+            {
+                foreach (var finding in VixenEmissionBakeCheck.Find(GetCachedObjects<Renderer>(true), sceneRealtimeGI))
+                {
+                    Material glowing = finding.Material;
+                    string why = finding.Reason == VixenEmissionBakeCheck.Reason.Realtime
+                        ? "its Global Illumination is Realtime and this scene has Realtime Global Illumination off"
+                        : "its Global Illumination is None";
+                    LogDiagnostic("LIGHTING & GI", "Glow Left Out Of The Bake",
+                        $"'{glowing.name}' glows on {finding.RendererCount} object(s) set to Contribute GI, but {why}, so the glow never reaches your baked lighting. Set its Global Illumination to Baked, then bake again.",
+                        "#ffaa00", glowing, () => VixenEmissionBakeCheck.SetBaked(glowing));
+                }
+            }
         }
 
         private void AuditParticleVolumesEcosystem()
