@@ -5,7 +5,7 @@
 All notable changes to the VixForge project will be documented in this file.
 
 ***
-## [2.25.0] - Unreleased
+## [2.25.0] - 2027-01-01
 
 *A new Animated Tag Audit finds the toggles and Animated tags that make other players freeze when your avatar loads.*
 
